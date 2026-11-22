@@ -63,6 +63,6 @@ when it starts, when it is blocked, and when it finishes.
 
     Production deploy is the user's, at the handover.
 13. **Never use the user as the test harness.** Don't ask the user to look at a screen, reload a page, open DevTools or send screenshots to tell you whether something works.
-    - If your browser can't show the app, switch to the next route in ROSTER.md *Seeing the app*: the built-in browser, then Claude in Chrome, then the Playwright persistent profile.
+    - If your browser can't show the app, switch to the next route in ROSTER.md *Seeing the app*: the built-in browser, then the Playwright persistent profile, then the user's Opera GX through the Opera connector (render checks only). The user's browser is Opera GX, never Chrome.
     - Keep fixing the verification route yourself.
     - Only if every route fails is it one setup stop: what's needed to make a route work, asked once, all together.
