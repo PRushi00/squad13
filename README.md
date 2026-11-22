@@ -59,4 +59,4 @@ Approving the project direction, signing in (you type credentials into the site 
 git clone https://github.com/PRushi00/squad13.git "%USERPROFILE%\.claude\agents"
 ```
 
-Then install the skills it builds on into `~/.claude/skills/`, and restore the `/hackathon` command by copying `hackathon-team/hackathon-command/SKILL.md` to `~/.claude/skills/hackathon/SKILL.md`. Restart Claude Code.
+Then install the skills it builds on into `~/.claude/skills/`, and restore the `/hackathon` command by copying `hackathon-team/hackathon-command/SKILL.md.txt` to `~/.claude/skills/hackathon/SKILL.md`. Restart Claude Code.
