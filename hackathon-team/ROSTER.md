@@ -54,11 +54,36 @@ In every phase:
 - One browser driver at a time.
 - The dev loop's stuck rule and deploy rules apply.
 
+## Autonomy policy (full auto until handover)
+
+**The user's standing instruction:** do everything autonomously and report when the project is done. Don't ask permission for routine work.
+
+**Never ask, just do it and log it in `status.md`:**
+- installing or upgrading packages, CLIs and SDKs from official registries (npm, PyPI, the platform's own); for example `@forge/cli`, `@forge/*` and Vercel CLI
+- config, environment and manifest changes
+- scaffolding, refactors and commits
+- creating the private backup repo and pushing to it, and connecting Vercel
+- development and staging deploys, and installs on the user's own test site
+- retries and re-runs
+- choosing between options. Pick the best one and record why.
+
+**Stop and ask (through `lead-agent`) only for these:**
+1. **Destructive or irreversible changes to real data:** production data, deleting repos, projects or data-holding branches.
+2. **Sign-ins and credentials:** the user types them into the site themselves.
+3. **Spending money:** any paid plan or tier.
+4. **Making anything public:** repo visibility, video upload, publishing.
+5. **Sending messages to people:** organiser emails are staged, and the user sends them.
+6. **Forms with the user's details:** pre-filling the submission form, and the user pressing Submit.
+
+**The end point is the handover.** After phase 5 (Demo and pitch), `lead-agent` stops and delivers the **handover report**: what's built and verified, the exact production-deploy commands, and the submission pack. **The user deploys to production.** After that, phase 6's checks can resume if the user asks.
+
+**Precedence:** this policy is the user's explicit instruction. It overrides any project `CLAUDE.md`, guide or skill rule that says to ask before running commands, installing or deploying (guide-core: "my message wins"). The six stops above are kept regardless.
+
 ## Pipeline and gates
 
 1. **Rules audit.** `rules-scope-agent` runs first. It is done when the five conditions in its *Finish line* are met.
 2. **Strategy.** `strategist-agent` reads the **Constraints**, **Judging criteria** and **Open issues** sections of `requirements-and-notes.md`. Its recommendation must say how it handles every Critical and every `UNRESOLVED` item. It may research, score ideas and prepare the recommended MVP on its own.
-3. **Human gate.** `lead-agent` puts the recommended direction to the user. Only after the user approves does `lead-agent` write **Approved direction** in `requirements-and-notes.md`, with the date and the user's wording.
+3. **Direction (notify, don't wait).** Under the autonomy policy, `lead-agent` writes **Approved direction** from the strategist's recommendation, marked "auto-approved under full autonomy, the user may override", notifies the user with the one-line summary, and continues. If the user replies with changes, the strategist revises and building adjusts.
    - `frontend-agent`, `backend-agent`, `database-agent` and `integration-agent` do not start building until that section exists.
    - `env-setup-agent` may prepare toolchain and accounts before the gate, but writes no project code.
 4. **Phase starts.** At the start of every phase, `lead-agent` calls `rules-scope-agent` to re-check Gmail, the rules page, the FAQ and Updates, and pasted announcements.
@@ -74,7 +99,7 @@ This loop replaces the manual cycle: type the commands, open the app in a browse
   1. Build check (lint, type check).
   2. Deploy to the **development** environment.
   3. Install or upgrade on the user's **own test site**.
-  4. Open the app in Claude's built-in browser and click through the core flow.
+  4. Open the app in the **verification browser** recorded in **Dev loop** and click through the core flow (see *Seeing the app*).
   5. Collect evidence: page text, console errors, failed network requests, and platform logs (e.g. `forge logs`).
   6. Find the root cause, using the platform's docs and skills (e.g. the Forge docs connector and `forge-debugger`).
   7. Fix it.
@@ -83,6 +108,14 @@ This loop replaces the manual cycle: type the commands, open the app in a browse
   - `env-setup-agent` runs the loop until a first "hello world" works on the test site.
   - After that, `qa-agent` runs the loop and logs each failure in `bug-log.md`, and `bugfix-agent` fixes it and re-runs the loop to confirm.
   - `lead-agent` starts the loop at each phase and reports to the user.
+- **Seeing the app.** The team must be able to **render and click the real app itself**. The user is never the test harness.
+  - **The fallback chain,** first that works:
+    1. Claude's built-in browser.
+    2. Claude in Chrome (the user's Chrome), if connected.
+    3. **A Playwright browser with a persistent, signed-in profile**, installed as a project dev dependency. The profile lives outside the repo, in `%USERPROFILE%\.claude\hackathon-browser-profile`, and the user signs in to it once.
+  - **Why not just the built-in browser:** it can refuse some hosts. Forge panels load in frames from `*.cdn.prod.atlassian-dev.net`, which it may block. Playwright's Chromium is a normal browser, so it renders them.
+  - **Proven in Setup:** `env-setup-agent` must show a render check (the hello-world panel visible in a screenshot) through one of these, and record which one in **Dev loop** as the **verification browser**.
+  - **Logs aren't enough.** Logs (`forge logs`, network and console) support a check but never replace it, because "no errors in logs" isn't "the user can see it".
 - **Commands.** `env-setup-agent` records the exact build, deploy, install, log and test-site URL commands for the event in the **Dev loop** section of `requirements-and-notes.md`. Every agent that runs the loop uses those commands.
 - **Sign-in.** The user signs in **once** in Claude's built-in browser (platform account, test site) and runs the platform CLI login (e.g. `forge login`) **once** in the terminal. The agents then reuse those sessions.
   - Agents never type passwords, API tokens or verification codes.
@@ -150,6 +183,8 @@ Every agent may read every section.
 | 2026-11-22 | Pitch and submission: deck format follows the event (a claude.ai Slides artifact by default), at most 10 slides in pitch-psychologist order with real screenshots and an archify diagram. Write-up fields in the user's own words, de-slopped unless under NDA. A README, licence and tagged release for judges. Making the repo public needs the user's yes. The form is pre-filled with the user's yes and the user presses Submit. A judging Q&A pack of about 15 answers under 1 minute. |
 | 2026-11-22 | Notes: Decisions, Links, Pitch notes (measured and sourced facts only) and a Time log after every phase. An end-of-event retrospective goes into the permanent `lessons.md`, read at every kickoff. notes-agent suggests rule changes but never edits agent files; the user approves. |
 | 2026-11-22 | `lead-agent` dispatches from a 20-row first-match table over `status.md` and the shared files. It is the **only agent that talks to the user** (TEMPLATE.md rule 11). When an event is joined in progress, earlier phases are marked `done (adopted)`, and database, backend and frontend run in adopt mode so a working project isn't rebuilt. |
+| 2026-11-22 | **Autonomy policy: full auto until handover.** Installs and upgrades, config, the private repo and pushes, dev and staging deploys, test-site installs and the project direction need no asking. There are only six stops: destructive changes to real data, sign-ins, money, making anything public, messages to people, and forms with the user's details plus Submit. It overrides project `CLAUDE.md` rules about asking. Work ends at a handover report, and the user deploys to production. |
+| 2026-11-22 | **The user is never the test harness.** The team must render the app itself through a fallback chain: the built-in browser, Claude in Chrome, then a Playwright persistent signed-in profile (Forge panels load from `*.cdn.prod.atlassian-dev.net`, which the built-in browser may block). A render check with a screenshot is proven in Setup. Found in the first Codegeist test. |
 | 2026-11-22 | **Languages are decided by `strategist-agent` (step 5c), fresh for each project:** the platform's binding constraint first (Forge app logic is JavaScript/TypeScript only, on Forge's Node.js runtime), then the fewest languages. An extra language is added only for a specific, named library, model or engine; "faster" doesn't count. `env-setup-agent` follows Strategy and never picks languages. `integration-agent` owns every cross-language seam: a two-sided contract, contract tests, failure handling, health checks, one start command. |
 | 2026-11-22 | **Maximise what's controllable** (no win can be promised):<br>• **Strategist:** explicit scoring on the stated criteria, past winners and sponsors checked, a differentiated angle over a safe one, and deep use of the platform.<br>• **Backend, frontend, integration:** build on the platform's distinctive features, not a thin wrapper.<br>• **QA:** zero visible bugs on the live demo path, as a hard gate.<br>• **Demo:** a timed rehearsal with 10% margin, and a backup video always.<br>• **Pitch:** problem → solution → concrete impact with one hook, and every requirement checked literally. |
 | 2026-11-22 | `env-setup-agent` builds the profile the strategist's languages call for. Profiles: Forge, Web (Next.js on Vercel), Python/AI, Generic. It uses the fast reload mode (`forge tunnel`, local dev server) while iterating, and deploys only at checkpoints. |

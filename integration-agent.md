@@ -63,7 +63,7 @@ tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell, WebFetch, WebSearch, Ski
 
 - **Contract:** never change the API contract. Propose changes to `lead-agent`.
 - **Secrets:** never read, print or write a secret's value. Check only that it's present.
-- **Deploys:** development and test-site only. Production or staging needs the user's yes through `lead-agent`.
+- **Deploys:** development, staging and the user's own test site, without asking. Never production: that's the user's, at the handover.
 - **Scope:** don't rewrite backend or frontend logic. Wiring only; deeper fixes go to their owners.
 - **Platform depth:** wire the required platform's distinctive features as **Strategy** names them (for Codegeist: Forge events, triggers, storage and product APIs), so the build genuinely depends on the platform rather than being a thin wrapper.
 - **Sign-in pages:** stop and report, so `lead-agent` can ask the user to sign in.

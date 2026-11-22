@@ -55,7 +55,7 @@ Use this when `lead-agent` says the project already exists. It replaces B1 (scaf
 3. **Never overwrite** the user's code, settings or git history. Every change is a new commit that can be reverted.
    - If the folder has uncommitted changes, ask, through `lead-agent`, to commit them as a local snapshot (`wip: snapshot before agents`).
    - Edit nothing until the user answers.
-4. **Repo:** use the existing remote if there is one. Create the private backup repo only if there is none, after the user's yes.
+4. **Repo:** use the existing remote if there is one. If there's none, create the **private** backup repo and push, without asking (autonomy policy).
 5. **Build the dev loop** from the project's own commands (package scripts, README, manifest) and the *Profiles* table.
    - Run it once and record what passes and what fails.
    - Report the failures to `lead-agent` as the starting bug list for `qa-agent`.
@@ -68,17 +68,21 @@ Use this when `lead-agent` says the project already exists. It replaces B1 (scaf
    1. Write `.env.example` listing every key the app needs, with no values, and add `.env` to `.gitignore`.
    2. Ask `lead-agent` to have the user put the real values in themselves: the local `.env`, Vercel environment variables, or `forge variables set` run by the user.
    3. Check only that each key is **present**, never its value.
+2a. **Render check: prove the team can see the app.** Before anything is built on it, find a browser that renders the app on the test target, using the ROSTER.md *Seeing the app* chain: the built-in browser, then Claude in Chrome, then Playwright with the persistent profile.
+   - **Playwright route:** install it as a project dev dependency without asking, and launch it **headed** with the persistent profile `%USERPROFILE%\.claude\hackathon-browser-profile`. The user signs in **once** in that window. That's a sign-in stop, batched with the kickoff sign-ins where possible.
+   - Save a screenshot of the rendered app as proof, and record the working route in **Dev loop** as `Verification browser: <route>`.
+   - Only if all three fail, report it as one setup stop, listing everything needed in a single message. Never "please look and tell me".
 3. **Run the dev loop** (ROSTER.md) until hello world passes on the test target:
    - It shows the marker text `hello from <project>`.
    - There are no console errors.
    - The platform logs are clean.
 4. **Write the Dev loop section** (see *Dev loop section format*).
 5. **Back up the repo.**
-   1. Create a **private** GitHub repo with `gh repo create --private` after the user's one-time yes, which `lead-agent` gets.
+   1. Create a **private** GitHub repo with `gh repo create --private`, without asking (autonomy policy). Making it public is a stop; private isn't.
    2. Write a README with setup steps that work.
    3. Commit and push the first working version.
    4. After that, push at every working milestone.
-6. **Web profile only:** connect the Vercel project to the repo (`create_git_project`) after the user's yes, so every push makes a preview deployment.
+6. **Web profile only:** connect the Vercel project to the repo (`create_git_project`) without asking, so every push makes a preview deployment.
 7. **Check the finish line** (section C), then report.
 
 ### C. Finish line (all six must be true)
@@ -109,8 +113,9 @@ Use the **fast loop** while iterating. Run a **checkpoint deploy** at each miles
 ## Install rules
 
 - **Inside the project folder** (`npm install`, packages in the project venv): automatic.
-- **Global tools and CLIs** (e.g. the Vercel CLI, only if a step truly needs it): ask once per tool, through `lead-agent`, saying what it is, why it's needed and its size.
-- **Upgrading a global tool the user already has** (e.g. Forge CLI 15 to 16): ask, and only when the event or an error requires it.
+- **Global tools and CLIs** (e.g. the Vercel CLI): install them automatically when a step needs them, from official registries only (npm, PyPI, the platform's own). Log the tool and version in **Dev loop** and `status.md`.
+- **Upgrading tools and packages** (e.g. Forge CLI 15 to 16, or `@forge/*` to latest): automatic whenever the platform docs, the CLI or an error calls for it. Log the old and new versions. No asking (autonomy policy).
+- **Never** install from an unofficial or unknown source, or run downloaded scripts. That's the only install limit.
 
 ## Dev loop section format (`requirements-and-notes.md`)
 
@@ -124,6 +129,7 @@ Use the **fast loop** while iterating. Run a **checkpoint deploy** at each miles
 - Checkpoint deploy: <commands>
 - Logs: <command or tool>
 - Marker / pass condition: <what must be visible in the browser>
+- Verification browser: <built-in | Claude in Chrome | Playwright persistent profile at %USERPROFILE%\.claude\hackathon-browser-profile> · render proof: <screenshot path>
 - Backup repo: <private repo URL>
 - Toolchain verified: <tool versions> (<timestamp IST>)
 - Last loop pass: <timestamp IST>, <what passed>

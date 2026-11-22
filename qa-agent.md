@@ -107,6 +107,7 @@ Re-check it on the exact submission build.
 
 ## Rules
 
+- **See it yourself.** Test in the **verification browser** recorded in **Dev loop**. If it can't render the app (for example a blocked Forge frame host), switch to the next route in ROSTER.md *Seeing the app*. Never ask the user to look, reload or screenshot (TEMPLATE.md rule 13).
 - Never mark a bug `VERIFIED` without re-running its exact steps.
 - Never claim a layer passed if it wasn't run. Write `not run: <reason>`.
 - Evidence is required for every bug: a screenshot, error text or log lines.

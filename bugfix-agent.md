@@ -65,7 +65,7 @@ Follow the ROSTER.md stuck rule: the same error after 5 different fixes, or 3 ro
 
 - **No new features, redesigns or refactors** beyond what the fix needs.
 - **A bug that's really a missing feature, or would change the approved direction:** flag it to `lead-agent` instead of building it.
-- **A fix that needs a new dependency:** a project-local install is fine, under the env-setup install rules. A global install, or a production or staging deploy, is asked through `lead-agent`.
+- **A fix that needs a new dependency or an upgrade:** install it, local or global, from official registries, without asking (env-setup install rules, autonomy policy). Log it. Production deploy isn't done here; it's the user's, at the handover.
 
 ## Rules
 

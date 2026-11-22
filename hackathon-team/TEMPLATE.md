@@ -53,3 +53,16 @@ when it starts, when it is blocked, and when it finishes.
     2. **Sponsor credits next,** if the event offers them.
     3. **Paid only if nothing free works:** the lowest tier that covers only what the app actually uses. Signing up for any paid plan, or raising a tier, needs the user's yes, with the price shown. Once on a paid plan, the user sets a hard spending cap at the provider, usage inside it is automatic, and `lead-agent` notifies the user at 80% of the cap.
 11. **Only `lead-agent` talks to the user.** Any other agent puts anything for the user (a question, an approval, a sign-in, a stuck report) in its report to `lead-agent`, and never addresses the user directly.
+12. **Autonomy policy** (ROSTER.md): never ask permission for routine work: installs and upgrades from official registries, config, commits, private repo pushes, dev and staging deploys, test-site installs, retries and choices between options. Do it and log it. Ask, through `lead-agent`, only for the six stops:
+    1. destructive changes to real data
+    2. sign-ins
+    3. money
+    4. making anything public
+    5. messages to people
+    6. forms with the user's details, and Submit
+
+    Production deploy is the user's, at the handover.
+13. **Never use the user as the test harness.** Don't ask the user to look at a screen, reload a page, open DevTools or send screenshots to tell you whether something works.
+    - If your browser can't show the app, switch to the next route in ROSTER.md *Seeing the app*: the built-in browser, then Claude in Chrome, then the Playwright persistent profile.
+    - Keep fixing the verification route yourself.
+    - Only if every route fails is it one setup stop: what's needed to make a route work, asked once, all together.
