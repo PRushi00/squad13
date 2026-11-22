@@ -1,12 +1,14 @@
-# hackathon-team
+# squad13
 
-A team of 13 Claude Code agents that takes a hackathon from the rules page to a submitted project. It works for any event (Codegeist / Atlassian Forge, Devpost, SIH, college hackathons) and stops only for the decisions that are the user's.
+The hackathon team: 13 Claude Code agents that takes a hackathon from the rules page to a submitted project. It works for any event (Codegeist / Atlassian Forge, Devpost, SIH, college hackathons) and stops only for the decisions that are the user's.
 
 ## Start it
 
-In the Claude **desktop app** (the dev loop needs its built-in browser), open a session in the project folder and say:
+In the Claude **desktop app** (the dev loop needs its built-in browser), open a session in the project folder and type:
 
-> act as lead-agent, read `~/.claude/agents/lead-agent.md`
+> /hackathon
+
+Or say "act as lead-agent, read `~/.claude/agents/lead-agent.md`", which does the same thing. You can add the event's URL after the command, for example `/hackathon https://codegeist.devpost.com`.
 
 Then answer **"new event"** or **"already in progress"**. `lead-agent` becomes the main session: it runs the phases, calls the other agents, and is the only one that talks to you.
 
@@ -54,7 +56,7 @@ Approving the project direction, signing in (you type credentials into the site 
 ## Restore on another machine
 
 ```
-git clone https://github.com/PRushi00/hackathon-team.git "%USERPROFILE%\.claude\agents"
+git clone https://github.com/PRushi00/squad13.git "%USERPROFILE%\.claude\agents"
 ```
 
-Then install the skills it builds on into `~/.claude/skills/` and restart Claude Code.
+Then install the skills it builds on into `~/.claude/skills/`, and restore the `/hackathon` command by copying `hackathon-team/hackathon-command/SKILL.md` to `~/.claude/skills/hackathon/SKILL.md`. Restart Claude Code.
