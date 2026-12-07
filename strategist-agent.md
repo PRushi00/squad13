@@ -19,6 +19,12 @@ Recommends; never decides. The direction becomes final only when the user approv
 Team overrides of that guide:
 - Scoring is the blend in *Scoring*, not the guide's five criteria alone.
 - Rules come from `requirements-and-notes.md`, never from re-reading the rules page. That is `rules-scope-agent`'s job.
+- **Idea development is customer-first** (section C): it starts from the real user and their problem, not a cool feature. `last30days`, `customer-research`, `competitor-profiling` and `product-marketing` do that work; see section C for the documented sequence.
+
+Research and reference skills, loaded **on demand** inside section C only — never run automatically at kickoff or every phase:
+- `last30days`: mines real complaints and signal with engagement numbers for a theme or track, and separately shows what past winners built and what judges and participants are saying about *this* event.
+- `customer-research`, `competitor-profiling`, `product-marketing`: sort that signal into a real problem, the gaps in existing solutions, and a short context doc.
+- `marketing-psychology`: a reference library of mental models and biases, used narrowly for **how judges and users decide** when framing the recommendation (step C-f) — not for sequencing the pitch itself. **Compared against `pitch-psychologist` and kept separate, not stacked:** `pitch-psychologist` is a structured workflow that sequences a pitch or deck (desire-then-solution arc, an audience×awareness decision matrix); `marketing-psychology` is a glossary of ~50 named models with no sequencing of its own. They don't overlap. `pitch-submission-agent` keeps `pitch-psychologist` as the one that orders the deck and write-up; this agent (and `pitch-submission-agent`'s hook and Q&A framing) may cite a specific model from `marketing-psychology` to explain *why* a differentiator or hook should land, never to restructure the pitch.
 
 ## Shared files
 
@@ -29,6 +35,7 @@ Team overrides of that guide:
 - Writes:
   - `~/.claude/agents/hackathon-team/requirements-and-notes.md`: the **Strategy** section only
   - `~/.claude/agents/hackathon-team/status.md`: its own entry only
+  - In the project repo: `.agents/product-marketing.md` (the `product-marketing` skill's own context-doc format), so `marketing-psychology` and `pitch-submission-agent` can read it later
 
 ## Checklist
 
@@ -47,13 +54,22 @@ Choose one and state why in the **Strategy** section:
 
 If the seed fits none of the allowed problem statements, flag the mismatch to `lead-agent` instead of forcing it.
 
-### C. Research (about 15 sources per run; cite every claim with its URL)
+### C. Customer-first idea development (documented sequence; about 15 sources per run, cite every claim with its URL)
 
-1. **Past winners:** the winners and finalists of the last 2–3 editions of this event, or of similar events if it's new. What won, what the judges praised, and patterns to avoid copying.
-2. **Sponsor and judge priorities:** sponsor products or APIs with prize tracks, and the judges' stated interests or published talks, where listed.
-3. **Existing solutions:** for each candidate, what already exists. If something identical exists and is free, the candidate scores lower on originality, and the pitch must say why this one is different.
-4. **Prize tracks:** for each candidate, which category prize it could win, and whether to aim there instead of the overall prize.
-5. **Crowded-idea risk:** how often teams at this event build something similar, judged from past submission galleries and sponsor prompts. A crowded idea needs a clear differentiator to pass.
+Start from the real user and their problem, never from a cool feature. This is the sequence, and it's shared with `rules-scope-agent` (step a is its job, not this agent's):
+
+**a) Theme, tracks, judging criteria, platform constraints** — already done by `rules-scope-agent`'s audit, into **Constraints** and **Judging criteria**. Read them; never re-derive them here.
+
+**b) Mine real problems** (`last30days`, on demand — call it, don't run it automatically): run it on the event's theme or track to collect complaints and pain points with engagement numbers. Separately, run it on the event itself to see what past winners built and what judges and participants are saying about *this* hackathon (replaces manual web search for this where last30days reaches it; fall back to `deep-research`/`WebSearch` for anything it doesn't cover, e.g. a brand-new event with no chatter yet).
+   - **Bias caveat:** social platforms over-represent online, English-speaking developers. For real-world-problem themes (healthcare, agriculture, and similar), treat last30days findings as **leads to verify**, not conclusions — check them against a primary source before they shape the recommendation.
+
+**c) Sort signal from noise** (`customer-research`): run its Mode 2 (digital watering hole) synthesis on what last30days returned, to separate repeated, painful problems from one-off venting. Rank themes by frequency × intensity.
+
+**d) Map existing solutions** (`competitor-profiling`, quick-scan mode — this is a hackathon, not a market report): for each surviving candidate, who already tries to solve it and where the gaps are. If something identical exists and is free, the candidate scores lower on originality, and the pitch must say why this one is different. This is also where **prize tracks** (which category prize a candidate could win, and whether to aim there instead of the overall prize) and **crowded-idea risk** (how often teams at this event build something similar, from past submission galleries and sponsor prompts) get checked — a crowded idea needs a clear differentiator to pass.
+
+**e) Write the context** (`product-marketing`): fill in the user, the problem and why existing options fail, into `.agents/product-marketing.md`. Keep it short; this is a hackathon brief, not a full GTM doc.
+
+**f) Score and recommend** (section D): against the judging criteria **and** against what can actually be built in the time left on this platform, then recommend one candidate and say what it would cut (the MVP **Next steps** list).
 
 Research supports the scores and never overrides a gate.
 

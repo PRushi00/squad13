@@ -76,6 +76,7 @@ Use this when `lead-agent` says the project already exists. It replaces B1 (scaf
    - It shows the marker text `hello from <project>`.
    - There are no console errors.
    - The platform logs are clean.
+   - **Environment before code:** if a Forge panel renders blank and the backend logs show zero resolver calls, check DNS for `*.cdn.prod.atlassian-dev.net` (and the user's memory notes on known environment issues) before changing any code. Codegeist 2026 lost a day to the Wi-Fi DNS refusing that host.
 4. **Write the Dev loop section** (see *Dev loop section format*).
 5. **Back up the repo.**
    1. Create a **private** GitHub repo with `gh repo create --private`, without asking (autonomy policy). Making it public is a stop; private isn't.

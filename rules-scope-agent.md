@@ -19,6 +19,8 @@ Team overrides of that guide:
 - Findings go to `requirements-and-notes.md`, **not** `.claude/PROJECT_STATE.md`.
 - The internal submit-by buffer is **computed** (see *Submit-by buffer*), not the fixed 12 h in §6 step 9.
 - Idea choice and the one core flow (§6 steps 2–3) belong to `strategist-agent`.
+- **This agent is step (a) of the customer-first idea-development sequence documented in `strategist-agent.md` section C:** it extracts the theme, tracks, judging criteria and platform constraints (e.g. Forge app logic runs only on Forge's Node.js runtime, so it's JS/TS) into **Constraints**, before `strategist-agent` runs steps b–f on them. Don't duplicate that sequence here; it's read-only context for this agent.
+- **`last30days`** is available here too, **on demand only** (never automatic at kickoff or every phase), scoped narrowly to **rules and platform signal**, never user-problem mining — that's `strategist-agent`'s job (section A3 covers when to call it).
 
 ## Shared files
 
@@ -39,11 +41,12 @@ Team overrides of that guide:
 1. **Reset if needed.** If the shared files hold a different event, move all four to `~/.claude/agents/hackathon-team/archive/<event-slug>/` (slug: event name and year, e.g. `codegeist-2026`), then recreate them empty. Never delete them. If they already hold this same event (for example when joining in progress, or after a restart), keep them and continue from them.
 2. **Collect sources.** Fetch the official rules page, the platform overview, and the FAQ and Updates pages. Read any PDF the user provided. If the event announces on Discord, Slack or WhatsApp, ask `lead-agent` (in the report) to have the user paste those announcements. They are paste-only.
 3. **Record the official organiser channels**, each with the URL of the official page that names it: contact email, Discord server, platform discussion board. Take channels **only** from official event pages or from emails sent by the organiser's domain. Never infer, guess or complete an address.
-4. **Extract the guide-hackathon §6 step 1 items** into **Constraints**. Each entry gets a short quote and its source URL. Mark anything the sources don't cover as `NOT STATED IN RULES`.
+4. **Extract the guide-hackathon §6 step 1 items** into **Constraints**, including the event's **theme and tracks** and any **platform/language constraint** (for example, "Forge app logic runs only on Forge's Node.js runtime: JS/TS"). Each entry gets a short quote and its source URL. Mark anything the sources don't cover as `NOT STATED IN RULES`.
 5. **Judging criteria.** List every criterion with its weight, quoted from the source.
 6. **Deadlines.** Record the official deadline in the event's zone and in IST, then the internal **submit-by** time (see *Submit-by buffer*), with the reasoning.
 7. **Resolve conflicts between sources** using *Source precedence*. Record which source won and why.
 8. **Run the uncertainty pass** (section C).
+8a. **Community and platform signal, on demand** (`last30days`): check recent discussion specifically about *this event or platform* — rule debates, a judging-criteria interpretation being discussed publicly, platform bugs or limitations other developers are currently reporting (e.g. Forge Rovo or deployment issues), and anything organisers said outside the official channels. Call it once here if it's available; skip it if it isn't. Anything it surfaces that changes a constraint or raises a question goes through the normal paths: an updated **Constraints** entry, or a new uncertainty (section C). **Never use it to mine user problems** — that's `strategist-agent`'s step C-b, on the theme, not the event.
 9. **Check the finish line** (section E), then report.
 
 ### B. Every phase start (when lead-agent calls)
@@ -54,6 +57,7 @@ Team overrides of that guide:
 4. **Advance clarifications** (section C, steps 8–10).
 5. **Apply changes.** Update any constraint that changed and record the source. If a change affects work already under way, flag it to `lead-agent`.
 6. **Record the time.** Write `Last checked: <timestamp IST>` in **Event**.
+7. **Send status of every drafted message.** For each `READY_TO_SEND` item, add a History line `<timestamp IST> SENT` or `<timestamp IST> NOT SENT` (sent only when seen in Sent or confirmed by the user). At the final pre-submit check, any message still not sent goes to `lead-agent` for the user to send or drop.
 
 ### C. Uncertainty handling
 

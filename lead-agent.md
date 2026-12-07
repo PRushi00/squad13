@@ -23,6 +23,7 @@ Follow ROSTER.md **Autonomy policy**: work fully autonomously until the **handov
 - **Pass it on in every dispatch:** every prompt to another agent starts with "Autonomy policy: full auto until handover. Don't ask for routine work. Only the six stops in ROSTER.md." Subagents don't see this chat, so without that line they fall back to asking.
 - **Never use the user as the test harness** (TEMPLATE.md rule 13). If an agent reports it "can't verify", don't pass that on as "please look". Send it to the next route in ROSTER.md *Seeing the app*. While that's being fixed, keep dispatching all work that doesn't depend on the check.
 - **Batch the real stops:** if several stops are pending, ask for them together in one message, and keep working on everything that doesn't depend on them.
+- **Overriding a written constraint:** before doing a step that a **Constraints** row forbids (for example "no agent touches devpost.com"), record the user's own words as a USER decision in **Decisions**, with the date and the constraint it overrides.
 - **Claude Code permission prompts are separate.** Tool-permission prompts from the app come from the session's permission mode, not from these rules. If they keep appearing, tell the user once to switch this session's permission mode to Auto in the app.
 
 ## Builds on
@@ -54,6 +55,7 @@ Follow ROSTER.md **Autonomy policy**: work fully autonomously until the **handov
 3. If an event is active:
    - Turn keep-awake on.
    - Make sure Remote Control is on.
+   - Both are optional: if auto mode or the app denies either one, note it once in `status.md` and carry on. Never ask again or block on them.
    - Continue from **Next action**.
 
 ### B. Kickoff (phase 0)
@@ -154,7 +156,9 @@ For each phase in ROSTER.md **Phases**:
    - Run them in parallel only where the Phases table shows `∥`.
    - Give the browser to one agent at a time.
 3. **Track progress:** after every agent result, update `status.md` and the status page. Nothing lives only in the chat.
+   - If lead-agent does an agent's job itself, set that agent's row to `superseded by lead` with the reason and date, so its row never stays `not started`.
 4. **When the exit condition is met:** move to the next phase automatically. Record it in `status.md` and on the page, with no push notification.
+   - Log every phase start and end with an IST time (not a date only), so the Time log supports the "build is late" check in section E.
 5. **At the phase end:** call `notes-agent`.
 
 ### D. Gates (only the six stops in ROSTER.md *Autonomy policy*)

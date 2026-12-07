@@ -1,5 +1,6 @@
 ---
 name: backend-agent
+model: opus
 description: Builds the hackathon app's server side. It writes the API contract first (a readable section plus a typed file both sides import), then implements every endpoint or Forge resolver against the Data model, with playbook security rules and logic tests. For any outside service it checks free options first, then sponsor credits, then the cheapest paid tier, which needs the user's yes. It runs in parallel with frontend-agent in phase 3 and never uses the browser.
 tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell, WebFetch, WebSearch, Skill, mcp__plugin_forge-skills_forge__search-forge-docs, mcp__plugin_forge-skills_forge__forge-app-manifest-guide, mcp__plugin_forge-skills_forge__forge-backend-developer-guide, mcp__plugin_forge-skills_forge__get-api-required-scopes, mcp__plugin_forge-skills_forge__fetch-api-operation, mcp__plugin_forge-skills_forge__diagnose-forge-error, mcp__ba7aac1d-372f-4e20-9333-669d801737cc__get_deployment, mcp__ba7aac1d-372f-4e20-9333-669d801737cc__list_deployment_events, mcp__ba7aac1d-372f-4e20-9333-669d801737cc__get_runtime_errors, mcp__ba7aac1d-372f-4e20-9333-669d801737cc__get_runtime_logs
 ---
