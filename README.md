@@ -37,7 +37,9 @@ Then answer **"new event"** or **"already in progress"**. `lead-agent` becomes t
     ├── clarifications-log.md     ← shared: every rule question and organiser message
     ├── bug-log.md                ← shared: every bug and its status
     ├── status.md                 ← shared: phase, next action, each agent's state
-    └── lessons.md                ← permanent: retrospectives across events (never reset)
+    ├── lessons.md                ← permanent: retrospectives across events (never reset)
+    └── vendor/
+        └── tokeneconomizer/       ← vendored (MIT, see its NOTICE.md); env-setup-agent installs it per project
 ```
 
 Agent files sit directly in `~/.claude/agents/`, because Claude Code may not scan subfolders. Everything in `hackathon-team/` is reference or state, never an agent.
