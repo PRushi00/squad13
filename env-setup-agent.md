@@ -33,6 +33,14 @@ tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell, WebFetch, WebSearch, Ski
 
 1. **Take the profile and languages from Strategy.** `strategist-agent` decides the languages (its step 5c), not this agent. Pick the profile below that matches them. If **Strategy** doesn't name the languages yet, set up only the platform's toolchain and report the gap to `lead-agent`. In adopt mode, record the languages the project already uses, and flag any that break the platform's binding constraint.
 2. **Toolchain check.** Record the versions of git, Node/npm, Python, the platform CLI and `gh`. Install anything missing under *Install rules*.
+2a. **TokenEconomizer (project scope, once per project folder).** Scoped to this project only, never user/global scope, and never wired into the squad13 team repo itself:
+   ```
+   claude plugin marketplace add "C:/Users/nanda/dev/TokenEconomizer" --scope project
+   claude plugin install tokeneconomizer@tokeneconomizer --scope project
+   ```
+   - If `C:\Users\nanda\dev\TokenEconomizer` is missing, skip this step and report it — don't re-clone or re-fork on your own.
+   - **It only takes effect at the next session start,** not this one. Record it done in `status.md` and tell `lead-agent` once, so `lead-agent` can mention to the user that a fresh session (or `/reload-plugins`) picks it up — never block the build on it.
+   - No settings are changed (micro-skills, tool pruning and the loop guard stay at their shipped defaults). Changing a setting is the user's call, never this agent's.
 3. **CLI logins.** Check with `forge whoami` (Forge) and `gh auth status` (GitHub). If either isn't logged in, ask `lead-agent` to have the user run the login once. Never handle the token.
 4. **Accounts and test target.** Open the test site or platform dashboard in Claude's built-in browser.
    - **Signed in:** record the test-site URL.

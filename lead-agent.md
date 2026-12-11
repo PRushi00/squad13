@@ -89,6 +89,8 @@ Follow ROSTER.md **Autonomy policy**: work fully autonomously until the **handov
    - Wait until the user says each one is done, then confirm by opening the page. Never ask for, type or read passwords, tokens or codes.
 7. **Call `rules-scope-agent`.** For a new event, it archives the old shared files first.
 
+**After `env-setup-agent` reports its TokenEconomizer step (2a):** mention once, in the same message as something else, that a fresh session (or `/reload-plugins`) in this project folder is needed before it's active — never a separate stop, and never blocking.
+
 ### B2. Join in progress (an event already under way)
 
 1. **Ask what exists.** In the same grouped message as the Team input questions, ask for:

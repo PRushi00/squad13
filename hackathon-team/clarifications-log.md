@@ -1,154 +1,82 @@
-# Clarifications log - Atlassian Codegeist 2026
+# Clarifications log - Open Agentic Web Challenge (2027)
 Append-only. Writer: rules-scope-agent. Only the Status and History lines of earlier entries may change.
 
-Shared message M1 covers CLR-002, CLR-003, CLR-004 and CLR-005. It is one message, so there are no duplicates.
+Channel for all four: manual (handed to user). The organiser's address is NOT verified (no organiser email recorded). Verified channel: the Devpost discussion forum, per https://cognizant-agenticweb.devpost.com/updates (lead first-hand, 10 Dec 2026). The user posts it; this agent cannot post. Slack is paste-only and is not used.
 
-M1 channel: manual (handed to user). No verified email exists, because the rules-page address was unreadable and Gmail is disconnected. Options for the user:
-- (a) The rules-page "For questions" email, once the user has read it on the live page. This is the formal "written request for clarification".
-- (b) A public post on the Atlassian Developer Community with the tag codegeist-2026 (verified at https://community.developer.atlassian.com/t/heads-up-developers-codegeist-2026-is-officially-open/103506).
+Batch message M1 covers CLR-002 (Critical, drafted at once), CLR-001, CLR-003 and CLR-004 (Medium). One post, so no duplicates.
 
-M1 text:
+M1 text (for the forum, post as one thread):
 ---
-Subject: [Codegeist 2026] Rules clarification: AI assistants, judge test sites, Marketplace copy, post-deadline fixes (CLR-002 to CLR-005)
+Subject: Open Agentic Web Challenge: four rules clarifications
 
-Hello Codegeist team,
+Hello organisers,
 
-I have four questions about the Codegeist 2026 Official Rules.
+I have four questions about the Open Agentic Web Challenge. Each quotes the rules or the 24 Nov office hour.
 
-1. AI coding assistants. The rules allow open source and authorised third-party tools, and state that "All Submissions remain the intellectual property of the individuals or organizations that developed them." They do not mention AI coding assistants. May an entrant use an AI coding assistant to suggest or draft code, provided the entrant directs the work, reviews and understands all of it, and owns the result?
+1. Judges' tokens and free testing. The rules say the project must be "free and unrestricted for judges" until judging ends. The 24 Nov office hour says judges pay for their own tokens and that the app "shouldn't supply tokens at all". Does "free and unrestricted" mean that the site's non-AI features must work with no key, while AI features ask the judge for their own key?
 
-2. Judges' test environment. The app must install "in a judge's test environment via an installation link". Which Atlassian Cloud plan will the judges' Jira sites be on (Free, Standard or Premium), and will Rovo be enabled on them?
+2. Stage Two criteria. The rules list four equally weighted criteria: Technological Implementation, Design, Potential Impact, and Quality of the Idea. The 24 Nov office hour lists five, including community contribution. Which list applies, and what weight does each criterion carry?
 
-3. Marketplace bonus. The Best Marketplace Published App bonus requires an app that is "published or submitted for listing". Atlassian's documentation says an app submitted for listing cannot be shared through an installation link. May the judges' installation link point to a separate, unlisted copy of the same app?
+3. Validation and actions file. The office hour says an actions.json is required when agents act on the site, and that a validation script is in skills/agentify-website/scripts. Which script is the official Stage One check? What is the required path and format of actions.json? When will the simpler official validator be released?
 
-4. Changes after the deadline. The rules allow a Submission to be modified after the Submission Period only to remove infringing, personal or inappropriate material. Does this also mean that the app deployment behind the installation link must not be updated, for example with a bug fix, between the deadline and the end of judging?
+4. Edits after the deadline. May entrants change the live site or the public repository between the deadline (11 Jan 2027, 08:00 PT) and the end of judging, for example to fix a bug? Or must the submitted version stay unchanged?
 
 Thank you.
 ---
-Before sending, the user should check the quoted phrases against the live rules page. They come from search snippets.
+Before posting, the user should check each quoted phrase against the live rules page and the office-hour summary.
 
-### CLR-001: Official rules not read first-hand
+### CLR-002: Judges' LLM tokens versus "free and unrestricted" testing
 - Risk: Critical
 - Status: READY_TO_SEND
-- Rule text and source: whole page, https://codegeist2026.devpost.com/rules (HTTP 403 bot check; not bypassed)
-- Conflict or gap: every rules constraint comes from search-engine snippets of the official page or from third-party summaries. Snippets can be cut short or paraphrased.
-- Working reading: the strictest reading of each snippet or summary, as written in Constraints C1 to C27.
-- Affects: all agents; pitch-submission-agent, demo-agent and lead-agent most
-- Channel and recipient: the user (not an organiser). The user opens the pages in their own browser.
-- Message: "Please open https://codegeist2026.devpost.com/rules in your normal browser, select all, and save the text as C:\Users\nanda\dev\stillfixed\notes\rules-raw.txt. Do the same for the FAQ and Updates tabs if they exist. Please also copy the email address from the 'For questions' line, and tell me whether the Devpost page names a Discord or discussion board."
-- History:
-  - 22 Nov 2026 IST: drafted and handed to the user through lead-agent
-- Organiser response: n/a
-- Decision: pending
-
-### CLR-002: Use of AI coding assistants
-- Risk: Critical
-- Status: READY_TO_SEND
-- Rule text and source: "All Submissions remain the intellectual property of the individuals or organizations that developed them." (https://codegeist2026.devpost.com/rules, snippet). The user's 13 Nov rules summary says: "The Official Rules do not expressly describe generative AI or AI coding assistants by name" (notes/01-platform.md section 7.1).
-- Conflict or gap: no rule says whether AI-assisted code counts as the entrant's own work. Winners are verified.
-- Working reading: allowed only if the user makes the product decisions, reviews and can explain every line, and owns all rights, with a decision record kept in notes/. This already matches project CLAUDE.md, so no work is blocked.
-- Affects: lead-agent, backend-agent, frontend-agent, database-agent, integration-agent, notes-agent, pitch-submission-agent
-- Channel and recipient: manual (handed to user). Rules email (unverified address) or the forum tag codegeist-2026 (verified at the announcement URL above).
+- Rule text and source: "free and unrestricted for judges" until judging ends (rules, https://cognizant-agenticweb.devpost.com/rules, lead first-hand paste 9 Dec); "Your app shouldn't supply tokens at all"; "judges pay for their own tokens" (office hour 24 Nov, item 17, https://cognizant-agenticweb.devpost.com/updates/47965-office-hour-nov-24-9am-pt-q-a-summary)
+- Conflict or gap: whether a judge without a key can test the core flow. The spec's default-inference path (spec §4, fd872b9) conflicts in spirit with "no tokens from the app".
+- Working reading: the core flow runs with no key. AI features ask the visitor for a BYOK key. No publisher-paid token path.
+- Affects: strategist-agent (core flow), backend-agent, frontend-agent, demo-agent, pitch-submission-agent, qa-agent
+- Channel and recipient: Devpost discussion forum, manual (handed to user). Verified at https://cognizant-agenticweb.devpost.com/updates
 - Message: M1, question 1
 - History:
-  - 22 Nov 2026 IST: drafted; handed to the user (Gmail disconnected, no verified email)
+  - 10 Dec 2026 IST: drafted; handed to the user through lead-agent (manual channel, not sent)
 - Organiser response: none yet
-- Decision: pending
+- Decision: pending. Working reading in force.
 
-### CLR-003: Judges' test environment (plan, Rovo)
+### CLR-001: Stage Two criteria (four or five) and weights
 - Risk: Medium
 - Status: READY_TO_SEND
-- Rule text and source: the app must install "in a judge's test environment via an installation link" (rules as quoted on https://community.developer.atlassian.com/t/codegeist-2026-swap-a-10-minute-install-test-my-link-in-your-site-yours-in-mine/103885). No plan is named anywhere (thread 103715; no organiser reply).
-- Conflict or gap: unknown Jira plan; unknown whether Rovo is on. The Rovo assistant and the Best Agents bonus depend on it.
-- Working reading: judges use Jira Free without Rovo. The core flow (Ask, Act) must work fully without Rovo. Rovo features are labelled in the setup steps and video as needing Rovo.
-- Affects: backend-agent, frontend-agent, demo-agent, pitch-submission-agent
-- Channel and recipient: as M1
+- Rule text and source: "equally weighted" criteria: Technological Implementation, Design, Potential Impact, Quality of the Idea (rules, lead paste 9 Dec). Five criteria, including community contribution (office hour 24 Nov, item 1)
+- Conflict or gap: four or five criteria; the weight per criterion
+- Working reading: five criteria at 20% each, community contribution covered
+- Affects: strategist-agent, pitch-submission-agent, demo-agent
+- Channel and recipient: Devpost discussion forum, manual (handed to user)
 - Message: M1, question 2
 - History:
-  - 22 Nov 2026 IST: drafted; handed to the user
+  - 10 Dec 2026 IST: drafted; batched with CLR-002 (handed to the user, not sent)
 - Organiser response: none yet
-- Decision: pending
+- Decision: pending. Working reading in force.
 
-### CLR-004: Marketplace bonus versus the install link
+### CLR-003: Official Stage One validator and actions.json
 - Risk: Medium
 - Status: READY_TO_SEND
-- Rule text and source: "published or submitted for listing", with the listing link or the Marketplace review ticket (https://codegeist2026.devpost.com/, snippet). Atlassian docs: an app submitted for listing cannot be shared by install link (notes/01-platform.md section 5.4).
-- Conflict or gap: whether a separate unlisted copy is acceptable as the judged app.
-- Working reading: if a listing goes ahead, judges get a separate unlisted copy with identical code. Decision by 10 Dec, per BLUEPRINT.
-- Affects: lead-agent, integration-agent, pitch-submission-agent
-- Channel and recipient: as M1
+- Rule text and source: "an automated script filters out invalid submissions first"; "an official simpler validator is planned before the deadline" (office hour 24 Nov, items 1 and 11). "if agents act on the site, an actions.json" (item 10). Repo: skills/agentify-website/scripts holds build_network.mjs, check_partner.mjs, serve_site.mjs (tree-main.txt, local)
+- Conflict or gap: which script is the official check; actions.json path and schema are not in the repo (no actions.json in the tree); whether judges check the six §6 interoperability checks of the spec
+- Working reading: run check_partner.mjs and the spec §6 checks; include actions.json at the site base; re-run when the official validator is released
+- Affects: integration-agent, backend-agent, env-setup-agent, qa-agent
+- Channel and recipient: Devpost discussion forum, manual (handed to user)
 - Message: M1, question 3
 - History:
-  - 22 Nov 2026 IST: drafted; handed to the user
+  - 10 Dec 2026 IST: drafted; batched with CLR-002 (handed to the user, not sent)
 - Organiser response: none yet
-- Decision: pending
+- Decision: pending. Working reading in force.
 
-### CLR-005: Production deploys after the deadline
+### CLR-004: Edits after the deadline
 - Risk: Medium
 - Status: READY_TO_SEND
-- Rule text and source: Sponsor and Devpost "may permit you to modify part of your Submission after the Submission Period" to remove infringing, personal or inappropriate material (https://codegeist2026.devpost.com/rules, snippet)
-- Conflict or gap: the rules do not say whether the live app behind the install link counts as part of the frozen Submission.
-- Working reading: no production deploys from 23 Dec 2026 1:30 AM IST until judging ends on 3 Feb 2027. The production app and install link must stay working, unchanged.
-- Affects: lead-agent, qa-agent, bugfix-agent, integration-agent
-- Channel and recipient: as M1
+- Rule text and source: "you can edit your submission right up to the deadline" (office hour 24 Nov, headline). "The site must stay live until one week after judging ends: 25 Jan 2027" (item 9). Post-deadline edits: NOT STATED IN RULES for this event
+- Conflict or gap: whether the live site and repo may change between 11 Jan 08:00 PT and 25 Jan 2027
+- Working reading: submitted text frozen at the deadline. Live site unchanged except outage fixes
+- Affects: lead-agent, qa-agent, bugfix-agent
+- Channel and recipient: Devpost discussion forum, manual (handed to user)
 - Message: M1, question 4
 - History:
-  - 22 Nov 2026 IST: drafted; handed to the user
+  - 10 Dec 2026 IST: drafted; batched with CLR-002 (handed to the user, not sent)
 - Organiser response: none yet
-- Decision: pending
-
-### CLR-006: Tie-break method
-- Risk: Low
-- Status: UNRESOLVED
-- Rule text and source: if tied "on all applicable criteria, the panel of Judges will vote" (rules, snippet). A third-party summary says ties are compared criterion by criterion, Technological Implementation first (github.com/JannetEkka/DSProjects/issues/86).
-- Conflict or gap: whether the criteria are compared in order before the judges vote.
-- Working reading: Technological Implementation decides first. Prioritising it costs nothing.
-- Affects: strategist-agent, pitch-submission-agent
-- Channel and recipient: not sent (Low; may ride along with a later message)
-- Message: none
-- History:
-  - 22 Nov 2026 IST: logged; not sent
-- Organiser response: n/a
-- Decision: strict reading in force
-
-### CLR-007: Video host and length
-- Risk: Low
-- Status: UNRESOLVED
-- Rule text and source: "The video portion of the Submission should be less than five (5) minutes. Judges are not required to watch beyond five minutes." YouTube, publicly viewable (rules, snippet). The "3 minutes" figure was another entrant's advice.
-- Conflict or gap: whether Vimeo is also accepted. The 3-versus-5-minute question is settled by the snippet.
-- Working reading: public YouTube video, at most 4:59. The main story lands by 3:00, which BLUEPRINT already plans for.
-- Affects: demo-agent, pitch-submission-agent
-- Channel and recipient: not sent (Low)
-- Message: none
-- History:
-  - 22 Nov 2026 IST: logged; not sent
-- Organiser response: n/a
-- Decision: strict reading in force
-
-### CLR-008: "Students only" eligibility field versus the rules text
-- Risk: Low
-- Status: UNRESOLVED
-- Rule text and source: "Individuals who are at least the age of majority where they reside as of the time of entry" (rules, snippet). A third-party report says Devpost's eligibility field reads "Students only" (github.com/helenkwok/grounding-climate/issues/2).
-- Conflict or gap: the two readings differ.
-- Working reading: the user must meet both: a current student, and at least 18 (India) at the time of entry. The user's student status is in CLAUDE.md. Their age is not recorded and must be confirmed by the user.
-- Affects: lead-agent
-- Channel and recipient: not sent (only the user can confirm)
-- Message: none
-- History:
-  - 22 Nov 2026 IST: logged; question passed to the user through lead-agent
-- Organiser response: n/a
-- Decision: pending the user's confirmation
-
-### CLR-009: Teamwork Graph bonus, read and/or write
-- Risk: Low
-- Status: UNRESOLVED
-- Rule text and source: "connects data into Teamwork Graph and/or consumes data from the Teamwork Graph API" (user's docx summary). Another summary says "An app can't do both" (github.com/JannetEkka/DSProjects/issues/86).
-- Conflict or gap: whether doing both is allowed. This only matters if the TWG stretch item is built.
-- Working reading: reading the graph alone qualifies. Do not also build a connector.
-- Affects: strategist-agent, backend-agent
-- Channel and recipient: not sent (Low)
-- Message: none
-- History:
-  - 22 Nov 2026 IST: logged; not sent
-- Organiser response: n/a
-- Decision: strict reading in force
+- Decision: pending. Working reading in force.
