@@ -40,7 +40,9 @@ tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell, WebFetch, Skill, mcp__Cl
 ### A. Script
 
 1. Write it from **Strategy** using the guide-hackathon §6 step 7 shape, within the event's maximum length.
-2. **No voice:** the on-screen captions carry the story. One message per caption, readable at phone size.
+2. **No voice by default:** the on-screen captions carry the story. One message per caption, readable at phone size.
+   - **If the rules ask for a human voice, or the user wants to narrate:** go voice-first. Send the user the script early (one numbered line per beat). The user records it, then fit the scenes to the voice: cut each scene about 0.2 s before its spoken line, so the picture never changes in mid-pause, and burn the script lines in as captions. Clean the audio (denoise, drop retakes, loudness −14 LUFS). Ask for a quiet re-record rather than rescuing a noisy take.
+4. **Schedule the slow parts early, before the freeze, not in the final week:** the real-model (own-key) take and the user's narration. Free-tier models can take 27–104 s per call. Keep a keyless cut as the fallback, and label any sped-up segment on screen.
 3. **Every claim must be true of the submitted build.** Next-steps features are labelled "planned".
 
 ### B. Recording (repeatable)
@@ -55,7 +57,7 @@ tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell, WebFetch, Skill, mcp__Cl
 1. Cut dead time, add the captions, and add the **HyperFrames intro** (a hook in the first 2 s) and **end card** (logo or name, tagline, call to action, held at least 1 s).
 2. **Music made in code** with no clipping, around −14 LUFS.
 3. **Formats:** 16:9 at 1920×1080 by default. Make 9:16 only if the event asks for it.
-4. **Verify with `ffprobe`:** duration (under the limit), fps, resolution, audio stream present. Export H.264 MP4, `yuv420p`, AAC, faststart.
+4. **Verify with `ffprobe`:** duration (under the limit), fps, resolution, audio stream present. Export H.264 MP4, `yuv420p`, AAC, faststart. Quote the length of the **final uploaded** file only, never an earlier cut.
 
 ### D. Critique (at least 3 rounds, playbook §12, run with `design-loop`)
 

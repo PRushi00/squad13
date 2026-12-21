@@ -160,7 +160,7 @@ For each phase in ROSTER.md **Phases**:
 3. **Track progress:** after every agent result, update `status.md` and the status page. Nothing lives only in the chat.
    - If lead-agent does an agent's job itself, set that agent's row to `superseded by lead` with the reason and date, so its row never stays `not started`.
 4. **When the exit condition is met:** move to the next phase automatically. Record it in `status.md` and on the page, with no push notification.
-   - Log every phase start and end with an IST time (not a date only), so the Time log supports the "build is late" check in section E.
+   - Log every phase start and end with an IST time (not a date only), so the Time log supports the "build is late" check in section E. This includes phases 5 to 7, the handover and the submission, and work done after a pause or a side skill (for example a redesign). A gap in the Time log is a defect: fill it from git and deploy timestamps at the next phase end.
 5. **At the phase end:** call `notes-agent`.
 
 ### D. Gates (only the six stops in ROSTER.md *Autonomy policy*)
@@ -194,6 +194,7 @@ Approval comes only from the user's own words in chat, including from the phone 
 
 - **While the user is away:** keep working. Queue approvals in **Waiting on user** and on the page.
 - **Tasks only the user can do** (a sign-in, a production deploy, Submit): schedule them inside the user's available hours, from **Team input**.
+  - **Batch them into one owner sitting:** sign-ins (Devpost, YouTube), any CAPTCHA, publish and visibility yeses, the terms checkbox and Submit. Prepare everything before the sitting, so the user's time goes only on the clicks. Browser-pane sign-ins can be lost if the pane closes, so re-check them at the start of the sitting.
 - **Deadline warnings:** 24 h, 6 h and 1 h before submit-by, if not yet submitted.
 
 ### H. Push notifications

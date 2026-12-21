@@ -35,6 +35,7 @@ Records; never decides. Everything it writes comes from what actually happened: 
 
    No estimates. A number without a source isn't recorded.
 4. **Time log:** record the phase's start and end (IST), time spent, and the time left to submit-by, so `lead-agent` can run its "build is late" check.
+5. **Conflicting sources:** when `status.md`, a log and a commit or deploy timestamp disagree (a time, a count, a length), record both values with their sources and flag the conflict. Never pick one silently. Resolve it later from the primary source (git, the deploy, `ffprobe` on the final file) and note how.
 
 ### B. End of the event (the retrospective)
 

@@ -49,7 +49,7 @@ Fixes bugs; never grades its own fixes. Only `qa-agent` marks a bug `VERIFIED`.
    - Moved or merged code keeps its error handling and validation.
 4. **Add a regression test for logic bugs** (calculations, data handling, API responses, state changes). It must fail before the fix and pass after it. Pure layout and cosmetic fixes skip the test, and qa's browser check covers them.
 5. **Run the dev loop** (the **Dev loop** commands): lint and build, the fast loop or a checkpoint deploy, then the bug's steps in Claude's browser. Confirm the bug is gone and the core flow still runs.
-6. **Commit one bug per commit:** `fix(BUG-nnn): <title>`, with the root cause in the body. Then push to the backup repo.
+6. **Commit one bug per commit:** `fix(BUG-nnn): <title>`, with the root cause in the body. Then push to the backup repo. When the fix is deployed, put the commit hash and the deploy ID at the top of the verification log and in the bug's History line.
 7. **Hand it back:** set `FIXED (awaiting retest)`, with a History line giving the commit and the cause. Then report to `lead-agent`, so `qa-agent` re-tests and runs the regression check.
 
 ### C. Stuck

@@ -2,6 +2,9 @@
 
 Permanent. It's never archived or reset. `notes-agent` appends one entry per event at its end, and `lead-agent` and `strategist-agent` read the **Top 3 lessons** of every entry at each kickoff. Suggested rule changes are applied only after the user approves them.
 
+## Standing USER instructions (read at every kickoff, every project)
+- **Critique everything, before building (USER, 11 Dec 2026, Open Agentic Web Challenge):** "whenever we are doing it, every critique needs to be done on everything, okay, from the next project onwards." Before the direction gate, run a hostile critic round, as a judge trying to reject the entry, on EVERY part: the idea and its real-world need, why this platform or architecture is required, technical claims (is the "test" or "proof" real or theatre?), security (threat model, prompt injection, trust and signatures), the hostile or uncooperative party case, demo feasibility inside the time limit, reusable ecosystem value, and the pitch wording. Use an independent critic agent plus the user's outside reviewers (Gemini, ChatGPT) when offered. Every point is resolved (built, re-scoped, re-worded, or accepted as a stated limit) before any build agent starts. Repeat a shorter critic round after Build and before Demo and pitch. APPROVED by the user; still to be written into strategist-agent.md and lead-agent.md at this event's retrospective.
+
 ## Atlassian Codegeist 2026, 14 Nov to 7 Dec 2026 (entry submitted 7 Dec; submission period closes 22 Dec 2026 12:00 PT; judging 5 Jan to 3 Feb 2027; results not known)
 ### Top 3 lessons
 1. Check the environment before the code: the blank Forge panel on 22 Nov was local DNS refusing `*.cdn.prod.atlassian-dev.net`, not an app bug, and the same symptom came back on 4 Dec with its cause never confirmed.
@@ -57,3 +60,61 @@ Permanent. It's never archived or reset. `notes-agent` appends one entry per eve
 | `lead-agent.md` | Phase starts and ends are logged with IST times, not dates only; the Time log then supports the "build is late" check | Most Time log rows are "not recorded" or dates only |
 | `lead-agent.md` | When the lead does an agent's job, the agent's status row says "superseded by lead" with the reason | demo-agent and pitch-submission-agent stayed "not started" in status.md |
 | `lead-agent.md` (phone access) | Keep-awake and Remote Control are optional when auto mode denies them, not a required setup | Both denied for the whole event (status.md row 37) |
+
+## Pending rule suggestions (notes-agent, 14 Dec 2026; for the end-of-event retrospective; not applied)
+- qa-agent and bugfix-agent: write the git commit hash and deploy IDs into the top of every production suite log.
+- lead-agent: record a start clock time (IST) for every phase in status.md.
+- notes-agent: when status.md and the log timestamps disagree, record both and flag the conflict; lead reconciles from `vercel inspect` and git.
+
+## Open Agentic Web Challenge, 9 to 21 Dec 2026 (submitted 21 Dec; results not known)
+Project: Handover Desk. Submitted on Devpost 21 Dec 2026 (project 1357800). Internal submit-by 9 Jan 2027 14:30 IST; official 11 Jan 2027 21:30 IST.
+### Top 3 lessons
+1. Re-read the submission against the live site on the day you fill the form. On 21 Dec the write-up still had the old tagline, a "private repo" placeholder, hyphenated codes the site had dropped, and a "BYOK untested" line, although BYOK was tested on 17 Dec.
+2. Put the Devpost-only requirements in the submission template from day one: the "how the project follows the open agentic web specifications" section (asked for in the final reminder, missing until 21 Dec), plain text with no markdown, and a real site screenshot as the thumbnail, not a placeholder.
+3. Take the real-model run and the final video take early, with the owner present. Free-tier model calls took 27 to 104 s for a first call, the runtime's 90 s per-message deadline cut handoffs, and the owner's first narration take was too noisy and had to be re-recorded.
+### Per phase
+| Phase | Worked | Didn't | Time (planned → actual) |
+|---|---|---|---|
+| 0. Kickoff | Team input and rules audit recorded with a source per row | Detail not recorded in the Time log | No planned figure; 9 Dec ~23:00 to 10 Dec 12:45 IST, about 13 h 45 min |
+| 1. Strategy | Owner approved the direction on 10 Dec; round 5 competitor check done before the build | Farming idea scrapped by the owner; an auto-approved direction was revoked by the owner about 20 min later; a payroll idea failed the real-world gap test | No planned figure; about 30 min for rounds 1 and 2; rounds 3 to 5 not timed |
+| 2. Setup | Three Vercel sites and the private repo live on 11 Dec | Env-setup run stopped mid-deploy on 11 Dec; Chrome Local Network Access blocked the public proof | No planned figure; about 16 h 27 min up to 11 Dec 05:52 IST, including the stop (upper bound) |
+| 3. Build | Gates 1 (7/7), 2 (11/11) and 3 (7/7) passed on 11 Dec; drill and signatures ran on the deployed origins | Build end clock not recorded; a provider write window took 8.3 s on Slow 4G (found in Verify) | Not timed |
+| 4. Verify | Four QA rounds; 31 bugs logged, 29 verified and 2 closed as test artifacts; zero open on 14 Dec | Long-context agents stalled twice after restarts; a CRLF checkout broke a gate; the deploy time in agent reports (10:30 IST) did not match the logs (09:31 IST) | 11 to 14 Dec; start clock not recorded; ended 14 Dec 10:31 IST |
+| 5. Demo and pitch | Keyless cut 104.5 s (14 Dec); voice-first edit on the owner's narration; YouTube video public | Owner's first narration take too noisy, re-recorded; script cut from 263 to 182 words; alignment fix (cut 0.2 s before each spoken line); free-tier real-model footage slow | 14 Dec 10:31 to 12:24 IST team side (about 1 h 54 min); 14 to 21 Dec not timed |
+| 6. Submit | Devpost project filled and submitted in one owner session on 21 Dec; repo made public after a clean secret scan; test material removed from production | reCAPTCHA needs the owner present; spec-compliance section missing until 21 Dec; stale text on the last day; an interrupted browser session lost its sign-in (the upload survived as a draft) | Not timed; about 19 days before the internal submit-by (date only) |
+### Stuck loops
+- Desk agent dropped the partner question's required fields (OBS-001, real-model run, 17 Dec) → weak free model did not copy the fields → fixed in code by sending the object unchanged (c238286); verified on production in test 4.
+- Partner refused a 13-character hash prefix, which it requires at 12 (17 Dec) → model copied an on-screen prefix with an extra character → fixed by accepting 12 to 16 hex characters and using the first 12 (7033f93); verified on production in test 4.
+- Groq gpt-oss-120b returned empty replies from the desk agent (OBS-002, 17 Dec) → model behaviour, not our code → unresolved; model dropped for the video.
+- First model call 27 to 104 s on free tiers, past the runtime's 90 s per-message deadline (vendored runtime, not changed) → handoffs completed on the next message; step 4 skipped in one run → unresolved for a smooth live take.
+- Chrome Local Network Access blocked the public https client from the local mock router (11 Dec) → flag in the test browser only (0d6a533); product code unchanged.
+- Idle HTTPS connections stalled past the runtime's 10 s bridge handshake (Gate 2) → keep-warm GET after consent → not proven on the owner's network; remains a demo risk.
+- CRLF checkout changed the published network.json and failed gate 1 check 1 → deploys now come from a clean LF worktree of HEAD → fixed.
+- Provider CLS 0.342 from 25 px loading lines → per-width min-height (77abd81) → CLS 0 on 14 Dec; a client CLS regression of 0.327 on 18 Dec → fixed in 1843132.
+- Provider write window blank for 8.3 s on Slow 4G (BUG-028): it imported a store module of about 75 KB → item titles moved to a module with no imports → about 2.0 s after.
+- Gate 1 against a local client fails 2 of 7 checks (manifest served over http; runtime copies the BYOK key into a cookie on loopback hosts) → not a leak on production → unresolved in the check; run it against the deployed https origins only.
+- Long-context agents stalled after restarts (Verify) → fresh agents with tight briefs finished cleanly → fixed by process.
+- Write-up stale on the last day (old tagline, placeholder, codes, "BYOK untested") → re-read against the live site before the form → fixed on 21 Dec.
+### Rule issues and organiser answers
+- Office hour FAQ (17 Dec): the submitted URL must serve agent-manifest.json; keep the site live 11 Jan to at least 18 Jan; a visitor's key must go straight to the provider or the entry is disqualified (checked in code and by the official checker); entrants must be of legal adult age; sped-up video segments must be labelled; synthetic data is fine if labelled; a no-key demo mode is fine if visitors can enter a key.
+- Stage 1 checker (conformance/check_site.mjs) released 16 Dec; PASS on all three sites on 17 Dec, 18 Dec and 21 Dec.
+- Devpost final reminder asked for "a description of how your project follows the open agentic web specifications". Not in the write-up until 21 Dec.
+- Devpost reCAPTCHA appears when a project is created and must be solved by the owner.
+- Devpost employee checkbox has no "No" option (CLR-007); answered truthfully.
+- Forum topic 46157 (CLR-003) answered by an organiser (CLR-009, Manager label, confirmed 14 Dec). The rules page blocks fetches; rules were read in the browser.
+- YouTube: the subtitles page pre-ticks "make this the default for my channel" (untick it); description links stay unclickable until the channel completes phone verification. The "AI use" question was unanswered after upload; the lead set it to "No" on 21 Dec (real screen recording, the owner's own voice). Resolved.
+### Judges' view (if known)
+- Not known at 21 Dec. No judge feedback, scores or organiser feedback appear in any source. Our own measures only: Stage 1 PASS on three sites, Lighthouse 100 (18 Dec), unit tests 61/61 (21 Dec). These are not judges' results.
+### Suggested rule changes (for the user to approve)
+| Agent file | Change | Reason |
+|---|---|---|
+| `TEMPLATE.md` and `pitch-submission-agent.md` | Add a required "how this project follows the open agentic web specifications" section to the submission template from the first draft. Add two checks: plain text with no markdown in form fields, and a real site screenshot as the thumbnail. | Final Devpost reminder; the section was missing until 21 Dec |
+| `pitch-submission-agent.md` | Before any form is filled, re-read every field against the live site and the current repo, and flag each stale phrase (tagline, placeholders, codes, "untested" lines) | Stale text on 21 Dec |
+| `pitch-submission-agent.md` (Devpost and YouTube steps) | Devpost: schedule the owner for reCAPTCHA and sign-in. YouTube: untick the subtitles default, answer the altered-content AI question deliberately, and note the phone-verification limit on description links | Devpost and YouTube lessons, 21 Dec |
+| `demo-agent.md` | Schedule the real-model take and the owner's narration before the freeze, not in the last week. Keep a keyless cut. Label sped-up segments. Check the final length against the uploaded file, not an earlier cut. | Free-tier latency 27 to 104 s; narration retakes; 109.3 s cut versus 1:45 public video |
+| `lead-agent.md` | Record clock times at every phase start and end, including phases 5 to 7. The Time log had no entries from 15 to 21 Dec, so the build-late check had no data. | Time log gap |
+| `lead-agent.md` | Batch owner-presence steps (reCAPTCHA, sign-in, publish, Submit) into one owner session | Interrupted session cost the sign-in |
+| `qa-agent.md` and `bugfix-agent.md` (carried from the 14 Dec pending list) | Write the commit hash and deploy IDs at the top of every production suite log | Verify timeline mismatch (10:30 vs 09:31 IST) |
+| `notes-agent.md` (carried from 14 Dec) | When status.md and log timestamps disagree, record both and flag the conflict | Same mismatch |
+
+**Applied 21 Dec 2026 (user said "Apply them"):** pitch-submission-agent (spec section, plain text, stale-text pass, images everywhere, owner sitting, YouTube settings, uploaded-length check), demo-agent (voice-first option, slow parts early, keyless fallback, uploaded-length only), lead-agent (Time log for every phase incl. 5-7, batched owner sitting), qa-agent (log stamps; key and HTTPS checks on deployed origins only), bugfix-agent (commit and deploy ID in verification logs), notes-agent (record and flag conflicting sources). TEMPLATE.md unchanged: it is the agent-file template; the submission template lives in pitch-submission-agent.

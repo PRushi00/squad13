@@ -41,6 +41,8 @@ Team overrides of the playbook:
 ### A. Each round
 
 1. **Prepare.** Read **Dev loop** for the test target and commands. Confirm the latest build is deployed or running there.
+   - **Stamp every suite log:** its first lines give the commit hash, the deploy ID of each site under test, the target URLs and the IST start time, so results can be tied to an exact build.
+   - **Run key-handling and HTTPS checks against the deployed https origins.** On localhost the runtime may copy the visitor's key into a cookie (by design, loopback only) and pages are served over http, so those checks fail locally for reasons that don't apply to production. A local failure there is noted, not logged as a bug, unless it also fails on the deployed site.
 2. **Run the layers due this round** (see *Test layers*). The core flow comes first, and if it fails, log it as Critical before anything else.
 3. **Log every failure** (see *Bug entry format*). Check the log first so the same bug isn't logged twice.
 4. **Re-test every `FIXED (awaiting retest)` bug** with its exact steps and width.

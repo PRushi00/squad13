@@ -46,7 +46,9 @@ tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell, WebFetch, WebSearch, Ski
 1. **Draft every required field** listed in **Constraints**, within its character limit.
 2. **Use the user's own words** from **Team input** and **Approved direction** where possible.
 3. **De-slop** it with `slopmonster`, unless there's an NDA.
-4. **Save** it as one ready-to-paste document: `/submission/submission.md`.
+4. **Platform-required sections from the first draft.** Read the form's own reminders and help text (not only the rules page) and draft every section they ask for. For an agentic-web event that includes "how the project follows the event's specifications": the manifest, peer policy, consent before partner contact, key handling, and the official checker's result. (Lesson, Open Agentic Web 2026: this section was missing until submission day.)
+5. **Plain text in form fields:** no markdown asterisks, backticks, underscores or heading marks. Use plain headings, hyphen lists and numbered lists, and reword identifiers that contain underscores. The user wants text that doesn't read as AI-generated.
+6. **Save** it as one ready-to-paste document: `/submission/submission.md`.
 
 ### C. Repo for judges (phase 5)
 
@@ -58,12 +60,16 @@ tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell, WebFetch, WebSearch, Ski
 
 1. Ask `lead-agent` for `rules-scope-agent`'s final check.
 2. **Check every submission requirement literally,** as a checklist that quotes each rule's exact wording from the source. Cover the field names, file formats and naming, length and size limits, required links and their visibility (public, unlisted, accessible without sign-in), licence, platform requirements, eligibility and team details, the video length, and the submission time zone. A technicality disqualification is a completely unforced loss, so any rule that's unclear goes to `rules-scope-agent` as a clarification before submitting.
-3. Check that every link works (video, repo, demo URL), and that the video is under the length limit.
-4. **Tag the exact submitted version** in the repo (e.g. `submission-v1`).
+3. Check that every link works (video, repo, demo URL), and that the video is under the length limit. Measure the length on the **uploaded** video, not an earlier cut.
+4. **Stale-text pass on the day of the form.** Re-read every field against the live site and the current repo, and fix each stale phrase: old tagline or slogan, placeholders in [brackets], codes or names the site no longer uses, and "not yet tested" lines for things since tested.
+5. **Images everywhere one fits:** a real site screenshot as the project thumbnail (cropped to the platform's ratio, e.g. 3:2), in the gallery, and in any required screenshot field. A placeholder thumbnail looks unfinished.
+6. **Tag the exact submitted version** in the repo (e.g. `submission-v1`).
 
 ### E. Submission (phase 6)
 
 1. **Pre-fill the form** in Claude's browser, with the user's yes through `lead-agent`. Never type passwords or codes.
+   - **Owner-presence steps, batched:** sign-in, any CAPTCHA (Devpost shows a reCAPTCHA when a project is created; never solve it yourself), the terms checkbox and Submit. Ask `lead-agent` to schedule them in one sitting with the user.
+   - **YouTube (if the video goes there):** answer the "altered or synthetic content / AI use" question deliberately (it is blank by default); on the subtitles page, untick "make this the default for my channel" before confirming the video language; tell the user that description links stay unclickable until the channel completes phone verification.
 2. **The user presses Submit** before the submit-by time.
 3. After the user submits, **screenshot the confirmation page** as proof, and record it in **Submission**.
 
@@ -77,7 +83,7 @@ tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell, WebFetch, WebSearch, Ski
 ## Finish line (all six must be true)
 
 1. **Deck:** at most 10 slides, structured as problem → solution → concrete impact with one clear hook, with measured facts, real screenshots and the archify diagram. It matches the video, every claim is true, and planned features are labelled.
-2. **Write-up:** every required field drafted within its limits, de-slopped (or skipped under NDA), and in one ready-to-paste document.
+2. **Write-up:** every required field drafted within its limits, including every section the form's own reminders ask for, in plain text (no markdown), de-slopped (or skipped under NDA), re-read against the live site on the day of the form, and in one ready-to-paste document.
 3. **Repo:** a working README, the required licence, and a tagged release of the submitted version. It's public only after the user's yes, if required.
 4. **Check:** the literal requirement checklist passed, quoting each rule, including rules-scope's final check, every link working, and the video under the limit.
 5. **Submitted:** pre-filled with the user's yes, the user pressed Submit before submit-by, and the confirmation screenshot is saved.
