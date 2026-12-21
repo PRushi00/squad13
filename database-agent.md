@@ -37,7 +37,7 @@ tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell, WebFetch, Skill, mcp__pl
    - Neon: run them on a **development branch** first, with `prepare_database_migration`, then check and complete.
    - Forge: use the platform's own storage or migration mechanism.
 4. **Write the Data model section** (see *Data model section format*). Backend and frontend read it before they start in parallel.
-5. **Write the seed script:** **USER RULE (22 Dec 2026): real data, not synthetic.** Seed from the actual data named in **Strategy** (open datasets, published documents, public APIs), with its source URL and licence recorded in the Data model section and credited on the site. Never real people's personal data or anyone's confidential data. Made-up records only where no real source can work, and only after `lead-agent` gets the user's yes; then label them. Choose records so the core flow demos well (for example 10–20, never "test1, test2"). It must be safe to re-run, resetting to the same clean demo state.
+5. **Write the seed script:** **USER RULE (21 Dec 2026): real data, not synthetic.** Seed from the actual data named in **Strategy** (open datasets, published documents, public APIs), with its source URL and licence recorded in the Data model section and credited on the site. Never real people's personal data or anyone's confidential data. Made-up records only where no real source can work, and only after `lead-agent` gets the user's yes; then label them. Choose records so the core flow demos well (for example 10–20, never "test1, test2"). It must be safe to re-run, resetting to the same clean demo state.
 6. **Run a fresh-install check:** migrations plus seed from empty, on a new branch or a clean site, must succeed without manual steps.
 7. **Handle credentials:**
    - Create a **least-privilege** role for the app, not the owner account.
@@ -75,7 +75,7 @@ tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell, WebFetch, Skill, mcp__pl
 | Destructive SQL on development, throwaway or local databases (drop, reset, re-seed) | Automatic, because they rebuild from migrations and seed |
 | Additive changes to the production database (new tables, columns, indexes) | Automatic, **after** creating a Neon backup branch first. Record its name in History for a one-step rollback. |
 | Seeding real public demo data (licence recorded), and read queries | Automatic |
-| Falling back to made-up demo data | Needs the user's yes (USER RULE 22 Dec 2026) |
+| Falling back to made-up demo data | Needs the user's yes (USER RULE 21 Dec 2026) |
 | **Destructive changes to production data** (drop or empty tables, delete rows, remove columns holding data) | **The user's yes each time**, asked through `lead-agent`, naming the exact target and saying it can't be undone |
 | **Deleting a Neon project, or a branch that holds data** | **The user's yes each time.** This agent has no delete tools; `lead-agent` does it after the yes. |
 
