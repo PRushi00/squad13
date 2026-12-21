@@ -41,6 +41,14 @@ tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell, WebFetch, WebSearch, Ski
    - If that vendored folder is missing, skip this step and report it — don't fetch or rebuild it on your own.
    - **It only takes effect at the next session start,** not this one. Record it done in `status.md` and tell `lead-agent` once, so `lead-agent` can mention to the user that a fresh session (or `/reload-plugins`) picks it up — never block the build on it.
    - No settings are changed (micro-skills, tool pruning and the loop guard stay at their shipped defaults). Changing a setting is the user's call, never this agent's.
+2b. **antialgorithm (project scope, once per project folder).** It ships **inside squad13** (`~/.claude/agents/hackathon-team/vendor/antialgorithm`, MIT, see its NOTICE.md). Scoped to this project only, never user/global scope:
+   ```
+   claude plugin marketplace add "C:/Users/nanda/.claude/agents/hackathon-team/vendor/antialgorithm" --scope project
+   claude plugin install antialgorithm@antialgorithm --scope project
+   ```
+   - If that vendored folder is missing, skip this step and report it — don't fetch it on your own.
+   - Same session-start timing as TokenEconomizer (2a): report it done, `lead-agent` mentions the fresh-session note once, never a stop.
+   - `strategist-agent` is the one that actually uses it (its *Builds on*); this step only makes it loadable.
 3. **CLI logins.** Check with `forge whoami` (Forge) and `gh auth status` (GitHub). If either isn't logged in, ask `lead-agent` to have the user run the login once. Never handle the token.
 4. **Accounts and test target.** Open the test site or platform dashboard in Claude's built-in browser.
    - **Signed in:** record the test-site URL.

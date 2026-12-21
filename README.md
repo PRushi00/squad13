@@ -39,7 +39,8 @@ Then answer **"new event"** or **"already in progress"**. `lead-agent` becomes t
     ├── status.md                 ← shared: phase, next action, each agent's state
     ├── lessons.md                ← permanent: retrospectives across events (never reset)
     └── vendor/
-        └── tokeneconomizer/       ← vendored (MIT, see its NOTICE.md); env-setup-agent installs it per project
+        ├── tokeneconomizer/       ← vendored (MIT, see its NOTICE.md); env-setup-agent installs it per project
+        └── antialgorithm/         ← vendored (MIT, see its NOTICE.md); strategist-agent uses it when naming the idea/MVP
 ```
 
 Agent files sit directly in `~/.claude/agents/`, because Claude Code may not scan subfolders. Everything in `hackathon-team/` is reference or state, never an agent.
