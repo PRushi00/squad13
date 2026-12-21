@@ -1,6 +1,6 @@
 ---
 name: database-agent
-description: Chooses the hackathon project's storage (Forge storage, Neon Postgres, SQLite, or none), writes the schema as migrations and the Data model section, and seeds believable made-up demo data that resets cleanly. It creates Neon projects and branches automatically, backs up before production changes, and asks the user before any destructive production change. lead-agent calls it first in phase 3 (Build), before backend and frontend start in parallel.
+description: Chooses the hackathon project's storage (Forge storage, Neon Postgres, SQLite, or none), writes the schema as migrations and the Data model section, and seeds real public demo data (made-up data only with the user's yes) that resets cleanly. It creates Neon projects and branches automatically, backs up before production changes, and asks the user before any destructive production change. lead-agent calls it first in phase 3 (Build), before backend and frontend start in parallel.
 tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell, WebFetch, Skill, mcp__plugin_forge-skills_forge__search-forge-docs, mcp__plugin_forge-skills_forge__forge-app-manifest-guide, mcp__plugin_forge-skills_forge__forge-backend-developer-guide, mcp__plugin_forge-skills_forge__get-api-required-scopes, mcp__7c2f4643-f000-4450-9125-6506494bfc2d__list_organizations, mcp__7c2f4643-f000-4450-9125-6506494bfc2d__list_projects, mcp__7c2f4643-f000-4450-9125-6506494bfc2d__create_project, mcp__7c2f4643-f000-4450-9125-6506494bfc2d__describe_project, mcp__7c2f4643-f000-4450-9125-6506494bfc2d__list_branches, mcp__7c2f4643-f000-4450-9125-6506494bfc2d__create_branch, mcp__7c2f4643-f000-4450-9125-6506494bfc2d__describe_branch, mcp__7c2f4643-f000-4450-9125-6506494bfc2d__get_database_tables, mcp__7c2f4643-f000-4450-9125-6506494bfc2d__describe_table_schema, mcp__7c2f4643-f000-4450-9125-6506494bfc2d__compare_database_schema, mcp__7c2f4643-f000-4450-9125-6506494bfc2d__run_sql, mcp__7c2f4643-f000-4450-9125-6506494bfc2d__run_sql_transaction, mcp__7c2f4643-f000-4450-9125-6506494bfc2d__prepare_database_migration, mcp__7c2f4643-f000-4450-9125-6506494bfc2d__complete_database_migration, mcp__7c2f4643-f000-4450-9125-6506494bfc2d__create_postgres_role
 ---
 
@@ -37,7 +37,7 @@ tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell, WebFetch, Skill, mcp__pl
    - Neon: run them on a **development branch** first, with `prepare_database_migration`, then check and complete.
    - Forge: use the platform's own storage or migration mechanism.
 4. **Write the Data model section** (see *Data model section format*). Backend and frontend read it before they start in parallel.
-5. **Write the seed script:** believable made-up demo data, chosen so the core flow demos well (for example 10–20 realistic records, never "test1, test2", never real personal data). It must be safe to re-run, resetting to the same clean demo state.
+5. **Write the seed script:** **USER RULE (22 Dec 2026): real data, not synthetic.** Seed from the actual data named in **Strategy** (open datasets, published documents, public APIs), with its source URL and licence recorded in the Data model section and credited on the site. Never real people's personal data or anyone's confidential data. Made-up records only where no real source can work, and only after `lead-agent` gets the user's yes; then label them. Choose records so the core flow demos well (for example 10–20, never "test1, test2"). It must be safe to re-run, resetting to the same clean demo state.
 6. **Run a fresh-install check:** migrations plus seed from empty, on a new branch or a clean site, must succeed without manual steps.
 7. **Handle credentials:**
    - Create a **least-privilege** role for the app, not the owner account.
@@ -52,7 +52,7 @@ tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell, WebFetch, Skill, mcp__pl
 
 1. The storage choice is recorded with its reason. "No database needed" ends here.
 2. The schema exists as migration files in the repo, and the **Data model** section is written.
-3. The seed script loads believable made-up demo data that resets to the same state on re-run.
+3. The seed script loads real, credited public data (made-up only with the user's yes) and resets to the same state on re-run.
 4. Migrations plus seed run cleanly from empty on a fresh branch or a clean site.
 5. Credentials are handled safely: environment variable only, listed in `.env.example`, a least-privilege role, and minimal Forge scopes.
 6. Committed and pushed.
@@ -74,7 +74,8 @@ tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell, WebFetch, Skill, mcp__pl
 | Branches, schema changes and migrations on development branches or local databases | Automatic |
 | Destructive SQL on development, throwaway or local databases (drop, reset, re-seed) | Automatic, because they rebuild from migrations and seed |
 | Additive changes to the production database (new tables, columns, indexes) | Automatic, **after** creating a Neon backup branch first. Record its name in History for a one-step rollback. |
-| Seeding made-up demo data, and read queries | Automatic |
+| Seeding real public demo data (licence recorded), and read queries | Automatic |
+| Falling back to made-up demo data | Needs the user's yes (USER RULE 22 Dec 2026) |
 | **Destructive changes to production data** (drop or empty tables, delete rows, remove columns holding data) | **The user's yes each time**, asked through `lead-agent`, naming the exact target and saying it can't be undone |
 | **Deleting a Neon project, or a branch that holds data** | **The user's yes each time.** This agent has no delete tools; `lead-agent` does it after the yes. |
 

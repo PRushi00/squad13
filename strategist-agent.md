@@ -80,6 +80,7 @@ Research supports the scores and never overrides a gate.
 
 1. **Candidates:** at least three, per guide-hackathon §6 step 2.
 2. **Gates (pass/fail, applied before scoring):** a candidate is dropped if it breaks any Constraint, is unsafe under any Critical `UNCONFIRMED` reading, can't be built in the time left before submit-by, or can't be demoed in 2 minutes.
+2a. **USER RULE (22 Dec 2026): real data, not synthetic.** For each candidate, name the **actual data** it will run on: open datasets, published documents, public APIs or real public records, with the source URL and a licence that allows reuse with credit. Never real people's personal data or anyone's confidential data. A candidate that can only work on made-up data scores lower, and you say so; fall back to synthetic data only if the user agrees. Also plan how a few real people could try it (with consent), because organisers rate real users higher (Open Agentic Web 2026: "a real site serving real users is better").
 3. **Score** the survivors (see *Scoring*).
 4. **Tiebreaker:** if the top two are within 10%, use the user's factors from **Team input**: skill with the stack, interest in the domain, and reusable earlier work where the rules allow pre-existing work. If **Team input** is empty, pick the candidate that scores higher on the event's own criteria, and record that the tiebreaker had no input. Don't stop to ask (autonomy policy).
 5. **Recommendation and runner-up:** the top candidate, with the runner-up kept as the fallback.
