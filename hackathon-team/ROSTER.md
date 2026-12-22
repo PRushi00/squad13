@@ -18,6 +18,7 @@ Agent files are written directly in `~/.claude/agents/<name>.md`, because Claude
 | `bugfix-agent` | Works through `bug-log.md` by priority, fixes each root cause and marks entries resolved. |
 | `demo-agent` | Scripts and records the demo video and makes sure the live demo path is reliable. |
 | `pitch-submission-agent` | Writes the pitch deck and submission write-up, and checks the submission against every rule before it goes in. |
+| `reviewer-agent` | Hostile second opinion on Opus: before any build, on the pitch before the handover, and when an agent is stuck. Edits no project files. |
 | `lead-agent` | The main session, never a subagent. It runs the 8 phases, calls the other agents, holds the user's approval gates, applies blocks, and keeps the status page, phone notifications, Remote Control and keep-awake going. |
 
 ## Shared files
@@ -201,3 +202,4 @@ Every agent may read every section.
 | 2026-12-22 | **unslop always runs (USER RULE).** The user said "Always run unslop" and "Keep it as a rule": `frontend-agent` step 6 now runs unslop once on the signature slice every time, after design-loop and design-teardown, not only when AI tells remain. Same exclusions (Forge UI Kit screens, event-fixed looks). Replaces the conditional part of the row above. |
 | 2026-12-22 | **Navigation (USER RULE, 21 Dec).** One long scrolling page is hard for the user to navigate: `frontend-agent` step A1a plans separate pages with their own URLs, or a step-by-step view (step list, Back/Next), from the start. One URL only when technically required, then one step or tab at a time, with the reason in DESIGN.md. Also in the user's global ~/.claude/learnings.md. |
 | 2026-12-22 | Demo video: the user's own voice (voice-first), no third-party music, under the time limit; a silent keyless cut is kept as a backup. Replaces the "no voice" part of the 2026-11-22 demo row. |
+| 2026-12-22 | **reviewer-agent added** (user: "Add reviewer agent"), `model: claude-opus-5-6` (full ID: on CLI 2.1.323 the `opus` alias still means 5.5). It replaces the built-in advisor, which turns off on 5 Jan 2027. |

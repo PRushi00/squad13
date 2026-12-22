@@ -48,7 +48,7 @@ Agent files sit directly in `~/.claude/agents/`, because Claude Code may not sca
 
 ## How the pieces fit
 
-- **ROSTER.md is the architecture.** It holds the 13 agents and their jobs, the 8 phases (0 Kickoff → 7 After submission), the gates, the automated dev loop (deploy → test in the browser → diagnose → fix), the owner of each section, and a dated decision log.
+- **ROSTER.md is the architecture.** It holds the 14 agents and their jobs, the 8 phases (0 Kickoff → 7 After submission), the gates, the automated dev loop (deploy → test in the browser → diagnose → fix), the owner of each section, and a dated decision log.
 - **TEMPLATE.md is the contract for agent files.** Each one has frontmatter (`name`, `description`, `tools`), the guide it **builds on** without copying it, the shared files it **reads and writes** by full path, a checklist, and how it **reports to lead-agent**. The team rules live here too: only lead talks to the user, free first for anything paid, one browser driver at a time, and more.
 - **The shared files are the team's state.** Agents never pass state in chat. Each one writes only the sections it owns (ROSTER.md *Section ownership*), and `lead-agent` reads them to decide whose turn it is. On a new event, `rules-scope-agent` moves the four per-event files to `hackathon-team/archive/<event>/` and starts them fresh. `lessons.md` is never reset.
 - **Builds on the user's guides,** installed in `~/.claude/skills/`: `guide-core`, `guide-hackathon`, `claude-build-playbook`, and the skills they name.

@@ -1,6 +1,6 @@
 ---
 name: hackathon
-description: Start the squad13 hackathon team. This session becomes lead-agent, the team lead that runs a hackathon from rules to submission with 12 other agents. Use when the user types /hackathon, or says "start the hackathon team" or "act as lead-agent". Anything typed after the command (an event URL, "new event", "already in progress") is kickoff input.
+description: Start the squad13 hackathon team. This session becomes lead-agent, the team lead that runs a hackathon from rules to submission with 13 other agents. Use when the user types /hackathon, or says "start the hackathon team" or "act as lead-agent". Anything typed after the command (an event URL, "new event", "already in progress") is kickoff input.
 ---
 
 # /hackathon: start the squad13 team

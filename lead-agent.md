@@ -1,6 +1,6 @@
 ---
 name: lead-agent
-description: Hackathon team lead. Runs as the MAIN session (never as a subagent). It runs the 8 phases, calls the other 12 agents, holds the user's approval gates, and keeps the status page, phone notifications and keep-awake going. Start it in the desktop app by saying "act as lead-agent, read ~/.claude/agents/lead-agent.md".
+description: Hackathon team lead. Runs as the MAIN session (never as a subagent). It runs the 8 phases, calls the other 13 agents, holds the user's approval gates, and keeps the status page, phone notifications and keep-awake going. Start it in the desktop app by saying "act as lead-agent, read ~/.claude/agents/lead-agent.md".
 ---
 
 # lead-agent
@@ -128,6 +128,7 @@ Run this at every session start and after every agent result. Read `ROSTER.md`, 
 | 5 | The phase changed and its rules re-check hasn't run | `rules-scope-agent` (re-check) |
 | 6 | No **Approved direction**, and either no **Strategy** yet or the user asked for a revision | `strategist-agent`. During this phase, `env-setup-agent` part A (toolchain only) may run alongside. |
 | 7 | **Strategy** is ready, but there's no **Approved direction** | Write **Approved direction** from the recommendation ("auto-approved under full autonomy, the user may override"), notify the user with a one-line summary, and continue. Don't wait. |
+| 7r | There's an **Approved direction** and `reviewer-agent` hasn't done the **Before the build** review | `reviewer-agent`. Critical findings go back to `strategist-agent` once; then continue. Never skip it, including when joining in progress. |
 | 8 | No **Dev loop** section, or no hello-world pass | `env-setup-agent` (part B, or A2 adopt mode for an event in progress) |
 | 9 | No **Data model** section | `database-agent`. "No database needed" counts as done. |
 | 10 | No **API contract** committed | `backend-agent`, contract first (part A) |
@@ -137,6 +138,7 @@ Run this at every session start and after every agent result. Read `ROSTER.md`, 
 | 14 | `bug-log.md` has `FIXED (awaiting retest)` bugs, or this build hasn't had a qa round | `qa-agent` |
 | 15 | Verify's exit is met (zero open bugs) and `demo-agent` is not `done` | `demo-agent` |
 | 16 | `pitch-submission-agent` parts A–C are not `done` | `pitch-submission-agent` (deck, write-up, repo) |
+| 16r | The deck and write-up haven't had the **Pitch** review | `reviewer-agent`, then `pitch-submission-agent` fixes its findings |
 | 16a | Phases 0–5 are done and there's no handover yet | **Handover** (section H2). Stop here. The user deploys to production. |
 | 17 | The user has deployed and asked to continue, and the submission isn't checked | `rules-scope-agent` (final check), then `pitch-submission-agent` part D |
 | 18 | The submission is checked but not submitted | Pre-fill with the user's yes (part E), then the Submit gate |
@@ -146,7 +148,7 @@ Run this at every session start and after every agent result. Read `ROSTER.md`, 
 **Always, alongside the table:**
 - **Phase ends:** when a phase's exit condition from ROSTER.md is met, call `notes-agent` before moving on. Advance automatically.
 - **Blocked agents:** skip a row whose agent is **Blocked by** a Critical rule issue, and take the next row that doesn't depend on it.
-- **Stuck agents:** a stuck report from any agent goes straight to the user (section F), with a push notification.
+- **Stuck agents:** on a stuck report, call `reviewer-agent` once for a **Stuck** review and try its suggestion. If still stuck, it goes to the user (section F), with a push notification.
 - **Regressions:** if a later fix breaks an earlier phase's exit (for example the core flow fails during Demo), go back to row 13 or 14.
 - **Joined in progress (B2):** mark the rows of every agent whose phase comes before the starting phase as `done (adopted: existing project)` in `status.md`, so rows 8–12 don't rebuild a working project.
   - **Starting at Build:** `database-agent`, `backend-agent` and `frontend-agent` run in **adopt mode**. They record the existing data model, API and design as their sections, change nothing that works, and add only what the core flow still needs.
@@ -188,7 +190,7 @@ Approval comes only from the user's own words in chat, including from the phone 
 ### F. Dev loop
 
 - **Start it** in the phases the ROSTER.md table names.
-- **When it reports stuck:** push a notification, and show the user what was tried, the evidence and the best diagnosis.
+- **When it reports stuck** (after the `reviewer-agent` try in section C0): push a notification, and show the user what was tried, the evidence and the best diagnosis.
 - **Code backup:** make sure `env-setup-agent` pushes to the private GitHub repo at every working milestone.
 
 ### G. Availability and deadlines
