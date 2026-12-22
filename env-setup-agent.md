@@ -49,6 +49,15 @@ tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell, WebFetch, WebSearch, Ski
    - If that vendored folder is missing, skip this step and report it — don't fetch it on your own.
    - Same session-start timing as TokenEconomizer (2a): report it done, `lead-agent` mentions the fresh-session note once, never a stop.
    - `strategist-agent` is the one that actually uses it (its *Builds on*); this step only makes it loadable.
+2c. **unslop (project scope, once per project folder).** It ships **inside squad13** (`~/.claude/agents/hackathon-team/vendor/unslop`, CC BY 4.0 — Damir Sokolovsky, see its NOTICE.md). It's a **plain skill, not a plugin** (no marketplace manifest), so it can't be installed via `claude plugin install`; it's only loadable from a `.claude/skills/` folder. To keep it project-scoped rather than machine-wide:
+   ```
+   mkdir -p .claude/skills
+   cp -r "C:/Users/nanda/.claude/agents/hackathon-team/vendor/unslop" .claude/skills/unslop
+   ```
+   - If `.claude/skills/unslop` already exists in this project, leave it as is.
+   - If the vendored source is missing, skip this step and report it — don't fetch it on your own.
+   - `.claude/skills/` is project-local, so this never touches the machine-wide `~/.claude/skills/`.
+   - `frontend-agent` is the one that actually uses it (its *Builds on*); this step only makes it loadable. Takes effect at the next session start, same as 2a/2b.
 3. **CLI logins.** Check with `forge whoami` (Forge) and `gh auth status` (GitHub). If either isn't logged in, ask `lead-agent` to have the user run the login once. Never handle the token.
 4. **Accounts and test target.** Open the test site or platform dashboard in Claude's built-in browser.
    - **Signed in:** record the test-site URL.
