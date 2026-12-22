@@ -1,10 +1,10 @@
 # unslop (vendored)
 
-Mirrored from a local install of the `unslop` skill.
-Created by Damir Sokolovsky (@heydamir, https://heydamir.design/unslop), who started the
-Unslopping series on X. Licensed CC BY 4.0 — this credit must stay in any copy or adaptation
-(see SKILL.md's own notice, which repeats this requirement).
+Mirrored from the copy vendored in the sitecraft repo (vendor/unslop). Original skill by
+Damir Sokolovsky (https://x.com/heydamir, https://heydamir.design/unslop).
+License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit must travel with any
+copy or adaptation of it.
 
-Turns vibecoded, AI-looking UI into a designed interface with its own character: fixes
-spacing, color, icons, copy, type, layout, details, visuals and motion, in that order.
-frontend-agent runs it on the signature core-flow slice before handing it on to qa.
+A visual-slop fixer for UI that already looks AI-generated. frontend-agent reads
+`unslop/SKILL.md` straight from this folder (no install, so it adds no preload cost) and only
+when the design check finds the usual tells. See frontend-agent.md.
