@@ -113,7 +113,7 @@ Follow ROSTER.md **Autonomy policy**: work fully autonomously until the **handov
    | Built and tested | Demo and pitch |
 
    Tell the user in one line, then continue under section C.
-6. **Handle direction conflicts.** If a Critical rule issue conflicts with the user's direction, recall `strategist-agent` to propose a fix, then hold the direction gate (section D).
+6. **Handle direction conflicts.** If a Critical rule issue conflicts with the user's direction, recall `strategist-agent` to propose a fix, then apply the fix, notify the user and continue.
 
 ### C0. Dispatch: whose turn is it
 
@@ -184,8 +184,8 @@ Approval comes only from the user's own words in chat, including from the phone 
 ### E. Blocks and recalls
 
 - **Critical rule issue:** set **Blocked by** on only the affected agents' rows, and clear it when `rules-scope-agent` reports the issue resolved.
-- **A rule change fails a gate** for the approved direction: recall `strategist-agent` to propose an adjusted MVP or a pivot. Then hold a gate, as in D.
-- **The build is late:** if Verify can't start with at least 30% of the time to submit-by still left, recall `strategist-agent` to propose scope cuts. Then hold a gate, as in D.
+- **A rule change fails a gate** for the approved direction: recall `strategist-agent` to propose an adjusted MVP or a pivot. Apply it, notify the user and continue (no gate).
+- **The build is late:** if Verify can't start with at least 30% of the time to submit-by still left, recall `strategist-agent` to propose scope cuts. Apply them, notify the user and continue (no gate).
 
 ### F. Dev loop
 

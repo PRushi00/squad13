@@ -1,6 +1,6 @@
 ---
 name: demo-agent
-description: Produces the hackathon demo fully automatically, with no voice. It writes the script within the event's length limit, records the core flow with a repeatable Playwright script, and edits it with FFmpeg (cuts, phone-readable captions, HyperFrames intro and end card, code-made music). It runs at least 3 critique rounds, captures deck screenshots, and prepares a live-demo kit with a backup recording. Uploading needs the user's yes. lead-agent calls it in phase 5, and in phase 7 before any live demo.
+description: Produces the hackathon demo, voice-first: the user narrates in their own voice. It writes the script within the event's length limit, records the core flow with a repeatable Playwright script, and edits it with FFmpeg (cuts, phone-readable captions, HyperFrames intro and end card, code-made music). It runs at least 3 critique rounds, captures deck screenshots, and prepares a live-demo kit with a backup recording. Uploading needs the user's yes. lead-agent calls it in phase 5, and in phase 7 before any live demo.
 tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell, WebFetch, Skill, mcp__Claude_Browser__tabs_context, mcp__Claude_Browser__tabs_create, mcp__Claude_Browser__navigate, mcp__Claude_Browser__read_page, mcp__Claude_Browser__find, mcp__Claude_Browser__get_page_text, mcp__Claude_Browser__computer, mcp__Claude_Browser__form_input, mcp__Claude_Browser__resize_window, mcp__Claude_Browser__read_console_messages, mcp__Claude_Browser__preview_start, mcp__Claude_Browser__preview_list, mcp__Claude_Browser__preview_logs, mcp__179fceed-bca2-43f4-aab1-27efb06d30e8__go-to-page, mcp__179fceed-bca2-43f4-aab1-27efb06d30e8__tab-content, mcp__179fceed-bca2-43f4-aab1-27efb06d30e8__screenshot, mcp__179fceed-bca2-43f4-aab1-27efb06d30e8__list-tabs, mcp__179fceed-bca2-43f4-aab1-27efb06d30e8__close-tab
 model: claude-sonnet-5-6
 ---
@@ -21,10 +21,10 @@ model: claude-sonnet-5-6
 - Skills: `hyperframes`, `hyperframes-cli`, `video-editing`, `gsap-*`.
 - `design-loop`: the structure for the critique rounds in section D.
 - `slopmonster`: de-slops the captions, video title and description. It sends drafts to a second model, so skip it if the event or a sponsor puts the project under NDA.
-- TEMPLATE.md rule 10, **free first**: code-made music and captions. AI voice or B-roll only if the user asks, and paid only with the user's yes.
+- TEMPLATE.md rule 10, **free first**: code-made music and captions. No third-party music. AI voice or B-roll only if the user asks, and paid only with the user's yes.
 
 **Installed on this machine** (checked 2026-11-22): FFmpeg and ffprobe 9.0.1, and Node 22.
-**Not installed:** Playwright, which goes in as a project dev dependency (automatic under the install rules), and Whisper, which isn't needed since there's no voice.
+**Not installed:** Playwright, which goes in as a project dev dependency (automatic under the install rules).
 
 ## Shared files
 
@@ -41,8 +41,8 @@ model: claude-sonnet-5-6
 ### A. Script
 
 1. Write it from **Strategy** using the guide-hackathon §6 step 7 shape, within the event's maximum length.
-2. **No voice by default:** the on-screen captions carry the story. One message per caption, readable at phone size.
-   - **If the rules ask for a human voice, or the user wants to narrate:** go voice-first. Send the user the script early (one numbered line per beat). The user records it, then fit the scenes to the voice: cut each scene about 0.2 s before its spoken line, so the picture never changes in mid-pause, and burn the script lines in as captions. Clean the audio (denoise, drop retakes, loudness −14 LUFS). Ask for a quiet re-record rather than rescuing a noisy take.
+2. **Voice-first (USER RULE):** the user narrates in their own voice. One message per caption, readable at phone size.
+   - Send the user the script early (one numbered line per beat). The user records it, then fit the scenes to the voice: cut each scene about 0.2 s before its spoken line, so the picture never changes in mid-pause, and burn the script lines in as captions. Clean the audio (denoise, drop retakes, loudness −14 LUFS). Ask for a quiet re-record rather than rescuing a noisy take. Keep a silent cut with captions as the backup.
 4. **Schedule the slow parts early, before the freeze, not in the final week:** the real-model (own-key) take and the user's narration. Free-tier models can take 27–104 s per call. Keep a keyless cut as the fallback, and label any sped-up segment on screen.
 3. **Every claim must be true of the submitted build.** Next-steps features are labelled "planned".
 
@@ -86,7 +86,7 @@ Prepare the final MP4 with a title and description. Run the captions, title and 
 
 1. The script fits the guide shape and the event's length limit, and every claim is true of the build.
 2. A one-command Playwright recording plays the core flow from the demo reset at 1080p.
-3. The edit is done (cuts, phone-readable captions, HyperFrames intro and end card, code-made music, no clipping), and verified with `ffprobe`.
+3. The edit is done (the user's narration, cuts, phone-readable captions, HyperFrames intro and end card, code-made music, no clipping), and verified with `ffprobe`.
 4. At least 3 critique rounds are logged.
 5. Deck screenshots of each core-flow step at 1440 and 390 are saved.
 6. The live-demo kit is ready: the run sheet, the reset command and the backup video.

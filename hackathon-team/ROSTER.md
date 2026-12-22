@@ -7,7 +7,7 @@ Agent files are written directly in `~/.claude/agents/<name>.md`, because Claude
 | Agent | Job |
 |---|---|
 | `rules-scope-agent` | Audits the rules, judging criteria and deadlines, records the hard constraints (not the MVP) in `requirements-and-notes.md`, and runs organiser clarifications. The only agent that contacts anyone outside the team. |
-| `strategist-agent` | Reads Constraints, Judging criteria and Open issues, researches and scores ideas, and recommends one direction and its core-flow MVP. The direction needs the user's approval before anyone builds. |
+| `strategist-agent` | Reads Constraints, Judging criteria and Open issues, researches and scores ideas, and recommends one direction and its core-flow MVP. The direction is auto-approved (the user may override). |
 | `env-setup-agent` | Sets up the repo, toolchain, accounts, keys and deploy target so everyone else can build from minute one. |
 | `notes-agent` | Keeps `requirements-and-notes.md` current: decisions, open questions, links and anything the pitch will need later. |
 | `frontend-agent` | Builds the UI and the user flows the demo shows. |
@@ -41,7 +41,7 @@ On a new event, `rules-scope-agent` moves all four files to `archive/<event-slug
 | Phase | Agents | Browser and dev loop | Ends when |
 |---|---|---|---|
 | **0. Kickoff** | `lead-agent` collects **Team input**, then `rules-scope-agent` runs the audit | One-time sign-in checklist: the user signs in once in Claude's built-in browser (platform account, test site) and runs the platform CLI login once. `lead-agent` runs the guide-core §2 connection check. | Audit finish line met and sign-ins done |
-| **1. Strategy** | `strategist-agent`, revision rounds with the user | Browser read-only: past winner galleries, sponsor pages. Extra gate: the dev loop must be able to run on the platform (an installable test site, readable logs). | **The user approves the direction** |
+| **1. Strategy** | `strategist-agent`, revision rounds with the user | Browser read-only: past winner galleries, sponsor pages. Extra gate: the dev loop must be able to run on the platform (an installable test site, readable logs). | **Approved direction** is written (auto-approved, the user notified) |
 | **2. Setup** | `env-setup-agent` (toolchain and accounts may start during phase 1, but no project code) | Runs the dev loop until "hello world" works on the test site, and records the **Dev loop** commands | The dev loop passes on hello world |
 | **3. Build** | `database-agent` → `backend-agent` ∥ `frontend-agent` (against a written API contract) → `integration-agent` | During the parallel build, only `frontend-agent` uses the browser, and `backend-agent` uses the shell. `integration-agent` runs the full dev loop after wiring. | The core flow passes the dev loop once |
 | **4. Verify** | `qa-agent` ⇄ `bugfix-agent` | Fully automatic dev loop: qa tests in the browser and logs bugs, bugfix fixes and re-tests. The user is involved only when the loop is stuck. | **Zero open bugs at any severity.** Each one is VERIFIED by qa, or WONT_FIX with the user's approval |
@@ -92,7 +92,7 @@ In every phase:
    - `env-setup-agent` may prepare toolchain and accounts before the gate, but writes no project code.
 4. **Phase starts.** At the start of every phase, `lead-agent` calls `rules-scope-agent` to re-check Gmail, the rules page, the FAQ and Updates, and pasted announcements.
 5. **Critical uncertainties** block only the work they affect. `lead-agent` applies the block in `status.md`.
-6. **Mid-event strategy.** `lead-agent` calls `strategist-agent` back when a rule change fails a gate for the approved direction (adjusted MVP or pivot to the runner-up), or when the build is late against submit-by (scope cuts that keep the core flow). Each change needs the user's approval, and work on the affected parts pauses until the user decides.
+6. **Mid-event strategy.** `lead-agent` calls `strategist-agent` back when a rule change fails a gate for the approved direction (adjusted MVP or pivot to the runner-up), or when the build is late against submit-by (scope cuts that keep the core flow). Each change is applied without waiting; the user is notified and may override.
 
 ## Automated dev loop (deploy → test in browser → diagnose → fix)
 
@@ -204,3 +204,4 @@ Every agent may read every section.
 | 2026-12-22 | Demo video: the user's own voice (voice-first), no third-party music, under the time limit; a silent keyless cut is kept as a backup. Replaces the "no voice" part of the 2026-11-22 demo row. |
 | 2026-12-22 | **reviewer-agent added** (user: "Add reviewer agent"), `model: claude-opus-5-6` (full ID: on CLI 2.1.323 the `opus` alias still means 5.5). It replaces the built-in advisor, which turns off on 5 Jan 2027. |
 | 2026-12-22 | **Models pinned** (user: "Pin them to 5.6"): `backend-agent`, `bugfix-agent`, `qa-agent`, `reviewer-agent` on `claude-opus-5-6`; the other nine subagents on `claude-sonnet-5-6`. `lead-agent` uses the session model. |
+| 2026-12-22 | **Consistency fix:** `demo-agent` is voice-first (the user's own voice); strategy changes mid-event no longer wait for approval, matching the autonomy policy. |

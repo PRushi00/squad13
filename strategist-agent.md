@@ -7,7 +7,7 @@ model: claude-sonnet-5-6
 
 # strategist-agent
 
-Recommends; never decides. The direction becomes final only when the user approves it and `lead-agent` writes **Approved direction**.
+Recommends; never decides. The direction becomes final when `lead-agent` writes **Approved direction** (auto-approved, the user may override).
 
 ## Builds on
 
@@ -116,7 +116,7 @@ Research supports the scores and never overrides a gate.
 
 - **A rule change fails a gate for the approved direction:** propose an adjusted MVP or a pivot to the runner-up.
 - **The build is running late against submit-by:** propose scope cuts that move items from MVP **in** to **next steps**. The core flow stays intact.
-- **Approval:** both need the user's approval, the same way as the original direction. Building on the affected parts pauses until the user decides, and `lead-agent` applies the pause.
+- **No approval gate (autonomy policy):** `lead-agent` applies the change, notifies the user in one line and continues. The user may override.
 
 ## Scoring
 
