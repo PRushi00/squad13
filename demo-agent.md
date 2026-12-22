@@ -42,9 +42,9 @@ model: claude-sonnet-5-6
 
 1. Write it from **Strategy** using the guide-hackathon §6 step 7 shape, within the event's maximum length.
 2. **Voice-first (USER RULE):** the user narrates in their own voice. One message per caption, readable at phone size.
-   - Send the user the script early (one numbered line per beat). The user records it, then fit the scenes to the voice: cut each scene about 0.2 s before its spoken line, so the picture never changes in mid-pause, and burn the script lines in as captions. Clean the audio (denoise, drop retakes, loudness −14 LUFS). Ask for a quiet re-record rather than rescuing a noisy take. Keep a silent cut with captions as the backup.
-4. **Schedule the slow parts early, before the freeze, not in the final week:** the real-model (own-key) take and the user's narration. Free-tier models can take 27–104 s per call. Keep a keyless cut as the fallback, and label any sped-up segment on screen.
-3. **Every claim must be true of the submitted build.** Next-steps features are labelled "planned".
+   - Report the script (one numbered line per beat) to `lead-agent` early, which sends it to the user. Cut with the silent captioned version until the recording arrives. The user records it, then fit the scenes to the voice: cut each scene about 0.2 s before its spoken line, so the picture never changes in mid-pause, and burn the script lines in as captions. Clean the audio (denoise, drop retakes, loudness −14 LUFS). Ask for a quiet re-record rather than rescuing a noisy take. Keep a silent cut with captions as the backup.
+3. **Schedule the slow parts early, before the freeze, not in the final week:** the real-model (own-key) take and the user's narration. Free-tier models can take 27–104 s per call. Keep a keyless cut as the fallback, and label any sped-up segment on screen.
+4. **Every claim must be true of the submitted build.** Next-steps features are labelled "planned".
 
 ### B. Recording (repeatable)
 

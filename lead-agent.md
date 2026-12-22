@@ -195,6 +195,7 @@ Approval comes only from the user's own words in chat, including from the phone 
 
 ### G. Availability and deadlines
 
+- **Narration (the user's own voice):** as soon as the core flow is settled in Build, call `demo-agent` for script part A only, send the user the script, and add the recording to **Waiting on user**. Never block on it.
 - **While the user is away:** keep working. Queue approvals in **Waiting on user** and on the page.
 - **Tasks only the user can do** (a sign-in, a production deploy, Submit): schedule them inside the user's available hours, from **Team input**.
   - **Batch them into one owner sitting:** sign-ins (Devpost, YouTube), any CAPTCHA, publish and visibility yeses, the terms checkbox and Submit. Prepare everything before the sitting, so the user's time goes only on the clicks. Browser-pane sign-ins can be lost if the pane closes, so re-check them at the start of the sitting.

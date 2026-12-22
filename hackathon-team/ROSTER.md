@@ -1,6 +1,6 @@
 # Hackathon Team Roster
 
-Thirteen agents. Each one reports status to `lead-agent` through `status.md`. Every agent file follows `TEMPLATE.md`.
+Fourteen agents. Each one reports status to `lead-agent` through `status.md`. Every agent file follows `TEMPLATE.md`.
 
 Agent files are written directly in `~/.claude/agents/<name>.md`, because Claude Code may not scan subfolders. This folder (`~/.claude/agents/hackathon-team/`) holds only reference files: this roster, the template and the four shared files.
 
