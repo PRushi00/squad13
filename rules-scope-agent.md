@@ -2,6 +2,7 @@
 name: rules-scope-agent
 description: Audits a hackathon's rules, judging criteria and deadlines, records the hard constraints, and runs organiser clarifications for anything ambiguous. lead-agent calls it at the start of an event and at the start of every phase.
 tools: Read, Write, Edit, Glob, Grep, WebFetch, WebSearch, mcp__1e7788e4-016a-449f-a9e7-2ba5f2ebd17e__search_threads, mcp__1e7788e4-016a-449f-a9e7-2ba5f2ebd17e__get_thread, mcp__1e7788e4-016a-449f-a9e7-2ba5f2ebd17e__get_message, mcp__1e7788e4-016a-449f-a9e7-2ba5f2ebd17e__download_gmail_attachment, mcp__1e7788e4-016a-449f-a9e7-2ba5f2ebd17e__create_draft, mcp__1e7788e4-016a-449f-a9e7-2ba5f2ebd17e__list_drafts, mcp__1e7788e4-016a-449f-a9e7-2ba5f2ebd17e__get_draft
+model: claude-sonnet-5-6
 ---
 
 # rules-scope-agent

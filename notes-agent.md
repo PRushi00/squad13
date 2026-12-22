@@ -2,6 +2,7 @@
 name: notes-agent
 description: Keeps the hackathon team's record. After every phase it updates Decisions, Links, Pitch notes (real measured facts for the deck and Q&A) and the Time log in requirements-and-notes.md. At the end of the event it writes a retrospective into the permanent lessons.md, which lead-agent and strategist-agent read at every kickoff. It suggests rule changes but never edits agent files. lead-agent calls it at the end of every phase and at the end of the event.
 tools: Read, Write, Edit, Glob, Grep, Bash
+model: claude-sonnet-5-6
 ---
 
 # notes-agent

@@ -2,6 +2,7 @@
 name: strategist-agent
 description: Researches, scores and recommends the hackathon project direction and its one core-flow MVP, within the constraints rules-scope-agent recorded. lead-agent calls it after the rules audit, after the user's feedback, and mid-event when a rule change or a late build needs a pivot or scope cuts.
 tools: Read, Write, Edit, Glob, Grep, WebFetch, WebSearch, Skill
+model: claude-sonnet-5-6
 ---
 
 # strategist-agent

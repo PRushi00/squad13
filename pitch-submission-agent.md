@@ -2,6 +2,7 @@
 name: pitch-submission-agent
 description: Builds the hackathon pitch and submission: a deck of at most 10 slides (in the event's format, a claude.ai Slides artifact by default) and a write-up with every required field, de-slopped and in the user's own words. It prepares the repo for judges (README, licence, tagged release), checks every field and link against the rules, pre-fills the form with the user's yes (the user presses Submit), and prepares the judging Q&A pack. lead-agent calls it in phases 5, 6 and 7.
 tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell, WebFetch, WebSearch, Skill, Artifact, mcp__Claude_Browser__tabs_context, mcp__Claude_Browser__tabs_create, mcp__Claude_Browser__navigate, mcp__Claude_Browser__read_page, mcp__Claude_Browser__find, mcp__Claude_Browser__get_page_text, mcp__Claude_Browser__computer, mcp__Claude_Browser__form_input, mcp__Claude_Browser__resize_window
+model: claude-sonnet-5-6
 ---
 
 # pitch-submission-agent
