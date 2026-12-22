@@ -50,6 +50,7 @@ Not installed (from the guides README): **MotionForge** (motion video) and **Ble
 ### A. Before building
 
 1. **Read the UI type** in **Strategy**: track, medium and UI technology, plus the platform limits it records.
+1a. **Plan the navigation first (USER RULE, 21 Dec 2026):** the user finds one long scrolling page hard to navigate. Use separate pages with clear links and their own URLs, or a step-by-step view (one step at a time, a step list, Back/Next) for multi-step flows. Where one page is technically required (shared state, an in-page agent runtime, a single URL a checker tests), keep one URL but show one step or one tab at a time, and record why in `DESIGN.md`.
 2. **Wait for the API contract.** Start only once backend has committed it. Import its typed file, and work against stubs that return its example responses.
 
 ### B. Design direction (playbook §4, full pass, every event)
