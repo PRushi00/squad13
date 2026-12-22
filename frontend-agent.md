@@ -28,7 +28,7 @@ Builds exactly the **UI type** in **Strategy**. If it turns out not to work (a p
   - `gsap-*` for motion
   - **Domain skills** (3D, scroll, cinematic web and others): only the ones named under **Domain skills for this project** in **Strategy** (strategist step 5b). Never by default.
 - `design-loop`, paired with `design-teardown`: the structure for frontend's own critique of the signature slice. design-teardown measures the references and the build, and design-loop runs capture, critique, fix and re-capture (section D).
-- `unslop` (vendored at `~/.claude/agents/hackathon-team/vendor/unslop/unslop/SKILL.md`, CC BY 4.0, credit in its NOTICE.md): a visual-slop fixer. Not installed and not a default. Read it directly, and only when the step-6 design check shows the usual AI tells (purple gradients, glows, gradient text, emoji labels, uneven spacing). Apply it to the signature slice, and carry the resulting tokens into `DESIGN.md`. Skip it on Forge UI Kit screens, where the Atlassian design tokens rule, and when the event's rules or the strategist's direction fix a look.
+- `unslop` (vendored at `~/.claude/agents/hackathon-team/vendor/unslop/unslop/SKILL.md`, CC BY 4.0, credit in its NOTICE.md): a visual-slop fixer. Not installed. **USER RULE (22 Dec 2026): always run it once in step 6**, even when the design check shows no AI tells (purple gradients, glows, gradient text, emoji labels, uneven spacing). Read it directly, apply it to the signature slice, and carry the resulting tokens into `DESIGN.md`. Skip it on Forge UI Kit screens, where the Atlassian design tokens rule, and when the event's rules or the strategist's direction fix a look.
 - `guide-hackathon` **§6 step 5:** build the core flow end to end first, then polish the path the demo follows.
 - Forge UI: `forge-ui-kit-developer-guide`, the UI Kit component reference and the Atlassian design tokens in the Forge docs connector. For Custom UI, the Forge docs. Never from memory.
 
@@ -81,7 +81,7 @@ Not installed (from the guides README): **MotionForge** (motion video) and **Ble
 3. **Contrast:** token colour pairs at least 4.5:1 for body text.
 4. **Reduced motion:** a designed alternative.
 5. **No console errors** on the core-flow screens.
-6. **Design quality check:** run the signature slice through one `design-loop` round. Measure it with `design-teardown` against the references from section B, fix the material gaps, and re-capture. If the slice still shows the AI tells, run `unslop` on it once (see Builds on). Then build the remaining screens in the same style. qa's 2 critique rounds come later, on the whole core flow.
+6. **Design quality check:** run the signature slice through one `design-loop` round. Measure it with `design-teardown` against the references from section B, fix the material gaps, and re-capture. Then **always** run `unslop` on it once (USER RULE, 22 Dec 2026; see Builds on), keeping features, content and order, and save before-and-after screenshots. Then build the remaining screens in the same style. qa's 2 critique rounds come later, on the whole core flow.
 
 ### E. Finish line (all six must be true)
 
