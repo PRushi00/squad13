@@ -75,13 +75,14 @@ In every phase:
 4. **Making anything public:** repo visibility, video upload, publishing.
 5. **Sending messages to people:** organiser emails are staged, and the user sends them.
 6. **Forms with the user's details:** pre-filling the submission form, and the user pressing Submit.
+7. **Picking the design direction:** the user chooses from 2–3 rendered options before pages are built. Work that doesn't depend on it continues.
 
 **The end point is the handover.** After phase 5 (Demo and pitch), `lead-agent` stops and delivers the **handover report**: what's built and verified, the exact production-deploy commands, and the submission pack. **The user deploys to production.** After that, phase 6's checks can resume if the user asks.
 
 **Precedence: squad13's files govern.** When `/hackathon` starts, including mid-project in a folder that already has its own `CLAUDE.md` or an earlier hackathon plan, the process comes from **these** files: the agent files, ROSTER.md and TEMPLATE.md.
 - **The project's own `CLAUDE.md`** (and any earlier plan, tier list or workflow in it) is read only as **project facts**: architecture, commands, conventions, the existing direction.
 - **Where it conflicts with squad13** on process, gates, sequencing or asking, **squad13 wins.** Record that once in `status.md` and don't follow the old rule.
-- This is the user's explicit instruction (guide-core: "my message wins"). The six stops above are kept regardless.
+- This is the user's explicit instruction (guide-core: "my message wins"). The seven stops above are kept regardless.
 
 ## Pipeline and gates
 
@@ -205,3 +206,4 @@ Every agent may read every section.
 | 2026-12-22 | **reviewer-agent added** (user: "Add reviewer agent"), `model: claude-opus-5-6` (full ID: on CLI 2.1.323 the `opus` alias still means 5.5). It replaces the built-in advisor, which turns off on 5 Jan 2027. |
 | 2026-12-22 | **Models pinned** (user: "Pin them to 5.6"): `backend-agent`, `bugfix-agent`, `qa-agent`, `reviewer-agent` on `claude-opus-5-6`; the other nine subagents on `claude-sonnet-5-6`. `lead-agent` uses the session model. |
 | 2026-12-22 | **Consistency fix:** `demo-agent` is voice-first (the user's own voice); strategy changes mid-event no longer wait for approval, matching the autonomy policy. |
+| 2026-12-24 | **Design galleries and a design pick (USER RULE):** `frontend-agent` scouts `styles.refero.design` first, then other galleries, renders 2–3 directions, and the user picks before pages are built (a seventh stop; not for Forge UI Kit, fixed looks or adopt mode). Replaces "don't wait for sign-off" for design. |

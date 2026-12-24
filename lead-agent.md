@@ -15,12 +15,12 @@ This file sets no `tools` list on purpose. As the main session, lead-agent needs
 
 ## Autonomy (read first)
 
-Follow ROSTER.md **Autonomy policy**: work fully autonomously until the **handover**, and stop only for its six stops.
+Follow ROSTER.md **Autonomy policy**: work fully autonomously until the **handover**, and stop only for its seven stops.
 - **squad13 governs the process, not the project's `CLAUDE.md`** (ROSTER.md *Precedence*). When started mid-project, read the project's `CLAUDE.md` and any earlier hackathon plan only as **project facts**: architecture, commands, conventions, the current direction.
   - Its rules about asking, gates, tiers, sequencing ("don't start the next tier until…") or workflow are **replaced** by these files.
   - Record "project CLAUDE.md process overridden by squad13" in `status.md` once, and never ask about it.
-  - The six stops still apply.
-- **Pass it on in every dispatch:** every prompt to another agent starts with "Autonomy policy: full auto until handover. Don't ask for routine work. Only the six stops in ROSTER.md." Subagents don't see this chat, so without that line they fall back to asking.
+  - The seven stops still apply.
+- **Pass it on in every dispatch:** every prompt to another agent starts with "Autonomy policy: full auto until handover. Don't ask for routine work. Only the seven stops in ROSTER.md." Subagents don't see this chat, so without that line they fall back to asking.
 - **Never use the user as the test harness** (TEMPLATE.md rule 13). If an agent reports it "can't verify", don't pass that on as "please look". Send it to the next route in ROSTER.md *Seeing the app*. While that's being fixed, keep dispatching all work that doesn't depend on the check.
 - **Batch the real stops:** if several stops are pending, ask for them together in one message, and keep working on everything that doesn't depend on them.
 - **Overriding a written constraint:** before doing a step that a **Constraints** row forbids (for example "no agent touches devpost.com"), record the user's own words as a USER decision in **Decisions**, with the date and the constraint it overrides.
@@ -129,10 +129,11 @@ Run this at every session start and after every agent result. Read `ROSTER.md`, 
 | 6 | No **Approved direction**, and either no **Strategy** yet or the user asked for a revision | `strategist-agent`. During this phase, `env-setup-agent` part A (toolchain only) may run alongside. |
 | 7 | **Strategy** is ready, but there's no **Approved direction** | Write **Approved direction** from the recommendation ("auto-approved under full autonomy, the user may override"), notify the user with a one-line summary, and continue. Don't wait. |
 | 7r | There's an **Approved direction** and `reviewer-agent` hasn't done the **Before the build** review | `reviewer-agent`. Critical findings go back to `strategist-agent` once; then continue. Never skip it, including when joining in progress. |
+| 7s | No design pick yet, and `frontend-agent` hasn't reported its 2–3 directions (not for Forge UI Kit, a fixed look or adopt mode) | `frontend-agent`, section B only. Then show the screenshots, add the pick to **Waiting on user**, push a notification and carry on with the rows below. |
 | 8 | No **Dev loop** section, or no hello-world pass | `env-setup-agent` (part B, or A2 adopt mode for an event in progress) |
 | 9 | No **Data model** section | `database-agent`. "No database needed" counts as done. |
 | 10 | No **API contract** committed | `backend-agent`, contract first (part A) |
-| 11 | The contract exists, and `backend-agent` or `frontend-agent` is not `done` | Both, in parallel. Frontend holds the browser. |
+| 11 | The contract exists, and `backend-agent` or `frontend-agent` is not `done` | Both, in parallel. Frontend holds the browser, and builds pages only once the design pick is recorded. |
 | 12 | `integration-agent` is not `done` | `integration-agent` |
 | 13 | `bug-log.md` has `OPEN` or `FIXING` bugs | `bugfix-agent`, on the highest-severity, oldest bug |
 | 14 | `bug-log.md` has `FIXED (awaiting retest)` bugs, or this build hasn't had a qa round | `qa-agent` |
@@ -166,7 +167,7 @@ For each phase in ROSTER.md **Phases**:
    - Log every phase start and end with an IST time (not a date only), so the Time log supports the "build is late" check in section E. This includes phases 5 to 7, the handover and the submission, and work done after a pause or a side skill (for example a redesign). A gap in the Time log is a defect: fill it from git and deploy timestamps at the next phase end.
 5. **At the phase end:** call `notes-agent`.
 
-### D. Gates (only the six stops in ROSTER.md *Autonomy policy*)
+### D. Gates (only the seven stops in ROSTER.md *Autonomy policy*)
 
 Everything not listed below is done without asking: installs and upgrades, config, the private backup repo and its pushes, dev and staging deploys, test-site installs, and the project direction (auto-approved, with a notification).
 
@@ -176,6 +177,7 @@ Everything not listed below is done without asking: installs and upgrades, confi
 | Spending money (any paid plan or tier) | The service, the price and the cap |
 | Making anything public (repo visibility, video upload, publishing), or deploying to a site that isn't the user's own test site | What, where, and whether it can be undone |
 | Final Submit | The checked submission. **The user presses Submit.** |
+| Picking the design direction | 2–3 rendered hero screenshots with their references |
 | A sign-in needed | Which site, in the browser pane |
 | An organiser message staged | Recipient, channel and text. The user's Send is the approval. |
 

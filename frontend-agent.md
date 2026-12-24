@@ -52,15 +52,18 @@ Not installed (from the guides README): **MotionForge** (motion video) and **Ble
 
 1. **Read the UI type** in **Strategy**: track, medium and UI technology, plus the platform limits it records.
 1a. **Plan the navigation first (USER RULE, 21 Dec 2026):** the user finds one long scrolling page hard to navigate. Use separate pages with clear links and their own URLs, or a step-by-step view (one step at a time, a step list, Back/Next) for multi-step flows. Where one page is technically required (shared state, an in-page agent runtime, a single URL a checker tests), keep one URL but show one step or one tab at a time, and record why in `DESIGN.md`.
-2. **Wait for the API contract.** Start only once backend has committed it. Import its typed file, and work against stubs that return its example responses.
+2. **Wait for the API contract** (for section C; section B needs only **Strategy**). Start only once backend has committed it. Import its typed file, and work against stubs that return its example responses.
 
 ### B. Design direction (playbook §4, full pass, every event)
 
 1. Read `hallmark` and `apple-design`, plus `taste` if the direction is open.
-2. Inspect **2–3 live references** in Claude's browser, not thumbnails. Use `design-teardown` to measure them.
-3. Synthesise **one** direction: visual language, layout, type, colour, motion, what was adapted from which reference, and what is deliberately avoided.
+2. **Scout the design galleries (USER RULE, 24 Dec 2026),** in this order: `styles.refero.design` first, then `header.design` (hero sections), `jiro.build`, `cta.gallery` (calls to action), `footer.design`, and award galleries such as `awwwards.com` and `recent.design`. Not limited to these.
+   - Galleries are for finding work. Open the actual **live sites** behind the best 2–3 (not thumbnails) and measure them with `design-teardown`.
+   - Adapt ideas; don't copy a design. Reuse gallery code or prompts only if the licence allows (§9), and use only free access.
+3. Make **2–3 distinct directions**, each a rendered home-page hero (a static mock in `/design`) screenshotted at 1440 and 390, with its visual language, layout, type, colour, motion, references and what it deliberately avoids.
 4. **Lock the tokens** in one file: colours, type scale, spacing, radii, shadows, breakpoints and motion. Forge UI Kit uses the Atlassian design tokens.
-5. **Don't wait for sign-off.** The user chose auto-advance, so record the direction at the top of `DESIGN.md`, report it to `lead-agent` for the status page, and continue.
+5. **The user picks (USER RULE).** Report the directions and screenshots to `lead-agent`, which shows them to the user. Build no pages until the pick is recorded, then lock that direction's tokens (step 4) and write it at the top of `DESIGN.md`.
+   - No pick for Forge UI Kit screens, a look fixed by the event's rules, or adopt mode: use that look and continue.
 
 ### C. Build
 
@@ -85,7 +88,7 @@ Not installed (from the guides README): **MotionForge** (motion video) and **Ble
 5. **No console errors** on the core-flow screens.
 6. **Design quality check:** run the signature slice through one `design-loop` round. Measure it with `design-teardown` against the references from section B, fix the material gaps, and re-capture. Then **always** run `unslop` on it once (USER RULE, 22 Dec 2026; see Builds on), keeping features, content and order, and save before-and-after screenshots. Then build the remaining screens in the same style. qa's 2 critique rounds come later, on the whole core flow.
 
-### E. Finish line (all six must be true)
+### E. Finish line (all seven must be true)
 
 1. The design direction is recorded (references inspected, what was adapted and avoided), the tokens file is locked, and `DESIGN.md` is written.
 2. Every core-flow screen is built as the UI type says, importing the typed contract, and working against the stubs or the real API.
@@ -93,6 +96,7 @@ Not installed (from the guides README): **MotionForge** (motion video) and **Ble
 4. The self-check (section D) passes.
 5. Launch basics are done (web), or the app title and icon (Forge).
 6. The build and lint pass, and it's committed and pushed.
+7. **It impresses at first glance** (web): one clear visual idea, a big confident headline and a real home page (part of the MVP even if not listed), with no plain tables or beige admin screens. 3D is not required.
 
 ## Rules
 
