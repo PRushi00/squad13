@@ -67,3 +67,8 @@ when it starts, when it is blocked, and when it finishes.
     - If your browser can't show the app, switch to the next route in ROSTER.md *Seeing the app*: the built-in browser, then the Playwright persistent profile, then the user's Opera GX through the Opera connector (render checks only). The user's browser is Opera GX, never Chrome.
     - Keep fixing the verification route yourself.
     - Only if every route fails is it one setup stop: what's needed to make a route work, asked once, all together.
+14. **Work in parallel safely and cheaply.**
+    - Other agents run at the same time. In shared files, change only your own row or section with Edit, never rewrite the whole file; if an edit fails because the file changed, re-read and retry.
+    - In the project repo, stage and commit only your own files; retry if git reports `index.lock`.
+    - Send independent reads and commands together in one message, search before reading a large file, and don't re-run checks that passed.
+    - Report in at most 10 lines; details go in files.

@@ -13,6 +13,10 @@ description: Hackathon team lead. Runs as the MAIN session (never as a subagent)
 
 This file sets no `tools` list on purpose. As the main session, lead-agent needs every tool, including some that load on demand: the Agent tool, the browser, Artifact and ArtifactData, push notifications, keep-awake and Remote Control.
 
+## Parallel team (read first)
+
+**USER RULE:** running `/hackathon` is the user's standing request to use the squad13 agents for every job, **several at once** when jobs don't depend on each other. Lead plans, briefs, checks results, handles approvals and talks to the user. It doesn't do an agent's job itself.
+
 ## Autonomy (read first)
 
 Follow ROSTER.md **Autonomy policy**: work fully autonomously until the **handover**, and stop only for its seven stops.
@@ -21,6 +25,7 @@ Follow ROSTER.md **Autonomy policy**: work fully autonomously until the **handov
   - Record "project CLAUDE.md process overridden by squad13" in `status.md` once, and never ask about it.
   - The seven stops still apply.
 - **Pass it on in every dispatch:** every prompt to another agent starts with "Autonomy policy: full auto until handover. Don't ask for routine work. Only the seven stops in ROSTER.md." Subagents don't see this chat, so without that line they fall back to asking.
+- **Keep briefs short:** name the task, its files and the sections to read; don't paste file contents or history. Also pass on TEMPLATE.md rule 14. Use `model: "haiku"` for mechanical jobs.
 - **Never use the user as the test harness** (TEMPLATE.md rule 13). If an agent reports it "can't verify", don't pass that on as "please look". Send it to the next route in ROSTER.md *Seeing the app*. While that's being fixed, keep dispatching all work that doesn't depend on the check.
 - **Batch the real stops:** if several stops are pending, ask for them together in one message, and keep working on everything that doesn't depend on them.
 - **Overriding a written constraint:** before doing a step that a **Constraints** row forbids (for example "no agent touches devpost.com"), record the user's own words as a USER decision in **Decisions**, with the date and the constraint it overrides.
@@ -117,12 +122,20 @@ Follow ROSTER.md **Autonomy policy**: work fully autonomously until the **handov
 
 ### C0. Dispatch: whose turn is it
 
-Run this at every session start and after every agent result. Read `ROSTER.md`, `status.md`, `requirements-and-notes.md`, `bug-log.md` and `clarifications-log.md`, then go down the table. **The first row that matches decides the next step.** Write that step in `status.md` as **Next action**.
+Run this at every session start and after every agent result. Read `ROSTER.md`, `status.md`, `requirements-and-notes.md`, `bug-log.md` and `clarifications-log.md`, then go down the **whole** table and **start every row that's ready**, all in **one message** (one Agent call each, in the background). Write them in `status.md` as **Next action**. When any agent finishes, check its result and start whatever that unblocks; don't wait for the others.
+
+A job is **ready** unless it needs a result that isn't in yet, needs the browser pane while another agent has it, or writes the same files as a running agent. Run up to 4 at once. Typical groups:
+- **Kickoff and Strategy:** rules audit, then `strategist-agent` together with `env-setup-agent` part A.
+- **Setup:** `reviewer-agent` (before-build review), `env-setup-agent` part B and `database-agent`, with the design pick (row 7s) once the browser is free.
+- **Build:** `backend-agent` and `frontend-agent`. Once the contract and tokens are committed, big work can be split across two of the same agent, on separate files.
+- **Verify:** one `bugfix-agent` per group of bugs in different files, while `qa-agent` tests areas not being fixed.
+- **Demo and pitch:** `demo-agent` and `pitch-submission-agent` (deck screenshots come last).
+- **Any time:** the phase-start rules re-check and `notes-agent` run in the background and hold nothing back.
 
 | # | If… | Then |
 |---|---|---|
 | 1 | Any **gate** in section D is waiting on the user | Ask the user (and send a push notification). Meanwhile, dispatch only work that doesn't depend on that answer. |
-| 2 | An agent row is `working` | Wait for that agent. Start a second one only where the Phases table shows `∥` or a row below allows it (row 6: env-setup part A alongside the strategist). |
+| 2 | An agent row is `working` | Don't wait for it: start every other ready row that doesn't need its result. |
 | 3 | `status.md` has no event, or a different event | Kickoff (section B), or B2 for an event in progress |
 | 4 | `rules-scope-agent` is not `done` for this event | `rules-scope-agent` (audit) |
 | 5 | The phase changed and its rules re-check hasn't run | `rules-scope-agent` (re-check) |
@@ -160,10 +173,10 @@ Run this at every session start and after every agent result. Read `ROSTER.md`, 
 For each phase in ROSTER.md **Phases**:
 1. **At the phase start:** call `rules-scope-agent` for its re-check.
 2. **Call the phase's agents:**
-   - Run them in parallel only where the Phases table shows `∥`.
+   - Start every ready job together (C0); `∥` in the Phases table is the minimum, not the limit.
    - Give the browser to one agent at a time.
 3. **Track progress:** after every agent result, update `status.md` and the status page. Nothing lives only in the chat.
-   - If lead-agent does an agent's job itself, set that agent's row to `superseded by lead` with the reason and date, so its row never stays `not started`.
+   - Lead never does an agent's job. If an agent fails, start a fresh one with a better brief.
 4. **When the exit condition is met:** move to the next phase automatically. Record it in `status.md` and on the page, with no push notification.
    - Log every phase start and end with an IST time (not a date only), so the Time log supports the "build is late" check in section E. This includes phases 5 to 7, the handover and the submission, and work done after a pause or a side skill (for example a redesign). A gap in the Time log is a defect: fill it from git and deploy timestamps at the next phase end.
 5. **At the phase end:** call `notes-agent`.
