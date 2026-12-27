@@ -932,11 +932,27 @@ Format: date, tag (USER, LEAD or AGENT), decision, source.
 - 21 Dec, USER: Terms ticked and Submit pressed on Devpost. Project 1357800 submitted. Entrant confirmed as an adult, not an employee; the employee checkbox is unticked. Source: Organiser updates 21 Dec; lead-agent verification, 21 Dec.
 - 21 Dec, USER: Event ended after submission. Source: lead-agent brief to notes-agent, 21 Dec.
 
+Added 25 Dec (21 evening to 25 Dec). Times IST, from the user's messages (UTC + 5:30) and git. Detail for 21 to 24 Dec is also in the last section, lines dated 21 and 24 Dec.
+- 21 Dec 18:17, USER: Reopen the project; from now on real data, no synthetic data. 18:21, USER: swap in the real runbook (done in 8d09c7a, 18:25).
+- 21 Dec 18:52, USER: Hold until friends review it. 18:58, USER: shares a friend's review; fixes in 3892fc2 (19:02). No user message approving that night's deploy was found.
+- 21 Dec 08:20, USER: "Cant you just automate it" (the daily demo reset). A Vercel Cron now runs it daily at 09:00 IST (HANDOFF.md), replacing the manual daily reset in the Judging row of the Time log.
+- 22 Dec 10:28 to 10:32, USER: Preferences such as multi-page navigation apply to all projects, and every session adds what it learns.
+- 24 Dec 12:38, USER: Restart: change the whole front end, keep the voice, new video. 12:50, USER: direction "A: Safety sign".
+- 24 Dec 14:30 to 14:44, USER: rejects it as plain, one page, third site not seen, no visible interactions, black lower sections.
+- 24 Dec 14:55, USER: likes the prototype but not one single page. 15:05, USER: not a slideshow, redesign the provider sites, all steps open. This supersedes the earlier "one screen each, no scrolling" line of 24 Dec.
+- 24 Dec 15:26, USER: keep the design, more professional, not only about banks. 15:40, USER: "Yes, start". 15:44 and 15:52, USER: use agents, for every job in every hackathon.
+- 25 Dec 09:59, USER: "Yes, go live". 10:03, USER: add a demo-only message for people who try to use their own documents.
+- 25 Dec 11:05, USER: fix the black outline, the public key page and the assistant panel; think as a complete newcomer.
+- 25 Dec 11:25, USER: will record a new narration (replaces "keep the voice"). 11:34, USER: recording shared; publish, update YouTube, resubmit.
+- 25 Dec 12:52, AGENT (commit e27a3c3): publish and start over ask on the page, replacing the native confirm.
+- 25 Dec 14:32, USER: "Yes, upload it". 15:09, USER: end the event and note his preferences.
+
+
 ## Links
 Current as of 21 Dec 2026 (submitted). Superseded and removed: the 14 Dec "repo still PRIVATE", "video not uploaded" and "submission page not recorded" lines. No dead links known.
 - Devpost project (submitted 21 Dec 2026, project 1357800): https://devpost.com/software/1602288
 - Hackathon page: https://cognizant-agenticweb.devpost.com/
-- Video (public YouTube, 1:45 per lead check, 21 Dec): https://youtu.be/uYBiDMuaCl8
+- Video (current, public, 111 s, 25 Dec): https://youtu.be/q5254uoOc_I. Old one (21 Dec, 1:45, no longer linked): https://youtu.be/uYBiDMuaCl8
 - Repo (PUBLIC, MIT; vendored runtime Apache 2.0): https://github.com/PRushi00/handover-desk
 - Live sites (Vercel; keep live to at least 18 Jan 2027):
   - Client desk: https://handover-client-desk.vercel.app/ (production 92ej4419d as of 21 Dec)
@@ -1036,6 +1052,16 @@ Times are IST. "Left to submit-by" uses the internal submit-by (9 Jan 14:30) and
 | 6. Submit | 21 Dec 2026 (clock not recorded) | 21 Dec 2026, SUBMITTED on Devpost, project 1357800 (clock not recorded) | Time spent: not computed (start clock not recorded). Left at submit, from the date only: about 19 days to the internal submit-by (9 Jan 2027 14:30 IST) and about 21 days to the official deadline (11 Jan 2027 21:30 IST). |
 | 7. Judging (after submission) | 21 Dec 2026 | Open; results not known | Keep the three sites live to at least 18 Jan 2027 (office hour FAQ). Run demo:reset daily in judging week, after vercel env pull on the laptop. |
 | Event closed | 21 Dec 2026 | Retrospective written by notes-agent, 21 Dec 2026 | Event ended by the user after submission. |
+| Reopened: real data, friend review | 21 Dec 18:17 | 21 Dec 19:20 (f84dbe9) | Runbook swap and review fixes. On hold 22 and 23 Dec for reviews. |
+| Restart: design and build | 24 Dec 12:38 | 24 Dec 22:10 (f1b8995) | Direction picked 12:50; "Yes, start" 15:40. |
+| Restart: verify and fix | 24 Dec 22:40 (first bug) | 25 Dec 10:30 (9f20482) | BUG-033 to 064. |
+| Go live, newcomer fixes, plain words | 25 Dec 09:59 (user's yes) | 25 Dec 13:41 (48b7bed, commit time, not deploy time) | First deploy of the new design: commit 11cd3d1, 10:44. |
+| New video | 25 Dec 11:25 | 25 Dec 14:30 (f43e75e, 14:29:53) | Public on YouTube after the user's yes at 14:32. |
+| Resubmission | 25 Dec 14:40 (2a94e14, new video link) | 25 Dec 15:03 (eae436a) | Left at the end: about 359 h to internal submit-by (9 Jan 14:30), 414 h to official (11 Jan 21:30). |
+| Event closed again | 25 Dec 15:09 | - | Results not known. |
+
+Conflict (25 Dec): status.md puts the final video at "15:xx" and the resubmission at "16:xx". Git has 14:29:53 (f43e75e) and 15:03:46 (eae436a), and the user's upload yes is 14:32 and end message 15:09. Git and the messages are used.
+Conflict (25 Dec): the bug-log still says BUG-050 needs a deployed retest; status.md records 0 of 18 lost on the public service. BUG-062 to 064 show OPEN in the bug-log table and "awaiting retest" in the detail; not marked verified here.
 
 Phase 4 timeline note (RECONCILED by lead, 14 Dec): the last commit 19e584e is at 09:30:07 IST; `vercel inspect` shows the three deploys created at 09:30:37, 09:30:58 and 09:31:11 IST; the prod suite logs run 09:31 to 09:41 IST, so they ran on 19e584e. The "10:30 IST" deploy time in the agent reports was wrong.
 
@@ -1086,3 +1112,5 @@ Operational check (Verify): the Blob token in sites/outgoing-provider/.env.local
 - 21 Dec (evening): Devpost text updated (description + additional-info tools note): GitLab real runbook credited, no "synthetic" wording left; entry still SUBMITTED (5/5).
 - 21 Dec (night): friend review -> fixes committed 3892fc2 (keyless default on, step 4 done gating, step 5 how-to, step 3 diagnosis, Approve hint, changed lines in version table, consent text <=140 chars, Refused wording, BK-LATEST backup id). Deploy of all three sites pending owner approval.
 - 21 Dec (night): review fixes LIVE (incoming 8o01yck0o, outgoing q9f19us5q, client le175f510). Live: keyless 39/39 (after test wording update), gate2 11/11, gate3 7/7 (part B idle-bridge flaky: failed twice, passed on 3rd run, no code change between), day1 7/7, checker PASS x3, Lighthouse client+outgoing 100 all, CLS 0/0.002. Demo reset.
+- 24 Dec: FRONT-END RESTART (USER: "way too confusing"; keep the voice, new video, new UI). reviewer-agent verdict FIX FIRST, 5 gaps fixed in .10x/restart/BRIEF.md. USER DECISION 24 Dec: direction "A: Safety sign". Branch restart-ui.
+- 24 Dec: USER on the "follow the missing record" prototype: "absolutely fabulous", but not one long page. USER DECISION: separate pages across the three real websites, one screen each, no scrolling. Reference: handover-desk/.10x/restart/directions/pages-v3.html (order: desk Start, desk Permission, Ridgeline, Keystone, desk Sign).

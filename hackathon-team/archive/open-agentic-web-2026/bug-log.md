@@ -29,6 +29,38 @@
 | BUG-025 | Assistant panel text fails WCAG AA contrast on all three sites (grey #999 / #888 / #777 runtime styles) | Medium | 4 | VERIFIED |
 | BUG-026 | Provider pages jump on load (CLS 0.34 outgoing desktop, 0.24 incoming mobile): Lighthouse performance 83 and 85 | High | 5 | VERIFIED |
 | BUG-027 | "Send the correction request (keyless)" stays enabled after a request is recorded, so a second click raises a second provider-window prompt (a duplicate request) | Medium | 2 | VERIFIED |
+| BUG-033 | Opening the assistant panel or any question card covers the desk's header, website strip and footer from 461 px up, and below 1101 px the step itself | High | 3 | VERIFIED |
+| BUG-034 | A provider window closed right after "Send" makes the desk say "Nothing was sent" when the provider has the request | Medium | 2 | VERIFIED |
+| BUG-035 | Step 6 with more than one item blocked says an exception is enough to sign; it is not | Medium | 1 | VERIFIED |
+| BUG-036 | Own case: typed company names are shown as really contacted and as having signed | Medium | 6 | VERIFIED |
+| BUG-037 | Desk: if travel.js (decoration) fails to load, "Start the check" and every page of the desk stop working | Medium | 2 | VERIFIED |
+| BUG-038 | Ridgeline and Keystone: the open assistant panel hides part of the page and the header from 461 px up, and Escape only works inside the panel | Medium | 3 | VERIFIED |
+| BUG-039 | Footer name "Handover Desk" runs past the right margin at every width up to 1440, and is cut off at 320 | High | 3 | VERIFIED |
+| BUG-040 | 320 px: the "New provider" link in the website strip is cut off on all three sites | Low | 3 | VERIFIED |
+| BUG-041 | Desk: "Skip to the content" throws away the page address, so a reload or bookmark opens Home | Low | 4 | VERIFIED |
+| BUG-042 | Exception dialog: the focus ring cuts through the label "Reason, in your words" | High | 4 | VERIFIED |
+| BUG-043 | Own case form errors use field names nobody sees, and the service name is put in small letters | Low | 6 | VERIFIED |
+| BUG-044 | Small wording faults on the check | Low | 6 | VERIFIED |
+| BUG-045 | Printing: item boxes break across two pages, and the providers' cards print empty | Low | 2 | VERIFIED |
+| BUG-046 | Ridgeline's and Keystone's "page not found" wear the customer's yellow, with no name or logo bar | Low | 2 | VERIFIED |
+| BUG-047 | Test script pane-correction.mjs cannot finish on the new design | Low | 1 | VERIFIED |
+| BUG-048 | Step 4, keyboard: coming back from Ridgeline, the next button "Read version two" has moved behind the focus | Low | 4 | VERIFIED |
+| BUG-049 | Two sentences on the demo path read wrong: the found step in step 3, and Ridgeline's date right after publishing | High | 6 | VERIFIED |
+| BUG-050 | Ridgeline loses a request or a publish when visitors act at the same moment | High | 2 | FIXED, live check passed: 0 of 18 lost (lead, 25 Dec) |
+| BUG-051 | Step 4 is a dead end when Ridgeline no longer has the request: it says "send it again" but the desk has no button for it | Medium | 2 | VERIFIED |
+| BUG-052 | After Decline or an error the message can be below the screen, so nothing seems to happen | Medium | 2 | VERIFIED |
+| BUG-053 | Full-screen panel: Tab leaves the panel and moves on the page hidden behind it | Medium | 4 | VERIFIED |
+| BUG-054 | Question card by keyboard: the focus ring cuts through the website address under the question | Low | 4 | VERIFIED |
+| BUG-055 | Printing: a heading is left alone at the end of a page | Low | 2 | VERIFIED |
+| BUG-056 | The sticky top bar cuts through the small line above the title, from the end of step 3 to signing | High | 1 | VERIFIED |
+| BUG-057 | Step 4: "Back" stands alone on its own row under "Ask again" | High | 1 | VERIFIED |
+| BUG-058 | The black "Start the check" button in the top bar does nothing when you are on the check, and still says Start after signing | Medium | 2 | VERIFIED |
+| BUG-059 | Screen reader: a result that arrives while the visitor has the full-screen panel open is not announced | Low | 4 | VERIFIED |
+| BUG-060 | Between midnight and 05:30 in India the receipt says yesterday's date | Low | 6 | VERIFIED |
+| BUG-061 | On the check the top bar keeps an empty place where the button was, so the menu stops short of the right margin | Low | 2 | VERIFIED |
+| BUG-062 | A step opens without its main button in view: step 1 from "Start the check", and step 4 on the way back from Ridgeline | High | 1 | FIXED, live check passed (lead, 25 Dec) |
+| BUG-063 | The approve window opens with its title cut off on a low laptop window | High | 1 | FIXED, live check passed (lead, 25 Dec) |
+| BUG-064 | 1440x900, step 4 to signing: the words Done and Open in the step tabs stick to the top bar with their tops shaved off | High | 1 | FIXED, live check passed (lead, 25 Dec) |
 
 ### BUG-001: Receipt panel shows a stray literal "null" under the receipt buttons
 - Severity: High · Layer: 1
@@ -536,3 +568,499 @@
 - Severity: Medium · Layer: partner action validation · Status: VERIFIED by lead 17 Dec (deployed 7033f93; real-key run on glm-5.3:free: explain_drill_result succeeded, cross-check matched). QA re-check optional.
 - Found: 17 Dec, real-key run, z-ai/glm-5.3:free. Desk sent versionHashPrefix "d3599853c04c9" (13 hex). explain.js required /^[0-9a-f]{12}$/ and the bridge schema maxLength 12, so the call was refused; the desk could not see why and re-ran the drill.
 - Fix: accept 12-16 hex and use the first 12; full 64-character hash still refused. Regression assertion in tests/incoming.test.mjs.
+
+### BUG-033: Opening the assistant panel or any question card covers the desk's header, website strip and footer from 461 px up, and below 1101 px the step itself
+- Severity: High · Layer: 3
+- Status: VERIFIED
+- Found on: desk, 1440x900 (also 1200, 1101), branch restart-ui build f1b8995 (local pages on the production origins, HD_LOCAL=1, not deployed)
+- Steps to reproduce: 1. Open #check/1 with an empty case at 1440x900. 2. Press "Ask for the documents". 3. Look at the top of the page while the card is open.
+- Expected: The step and the page around it stay whole beside the panel, or the whole page is clearly behind it.
+- Actual: The step makes room (500 px), but the header does not: "Receipt" is cut to "Rec", "Ask our AI" and "Start the check" are hidden, the website strip loses all three names and the footer loses its last column. It happens on every question card of the demo path.
+- Also, 768 to 1100: no room is made at all. At 768 the panel covers more than half of the step: the heading is cut mid-word ("The plan skip"), record 102 and 103, the step button and the progress line are hidden (shots/card-768.png, panel-desk-768.png, panel-desk-901.png). At 1024 the last three step tabs are hidden, the step text is whole. At 460 and below the panel fills the screen, which works.
+- Evidence (in tools/.tmp/qa/restart/): shots/f1440-03-card1.png, shots/panel-desk-1440.png, shots/own-card.png, a11y.log "panel desk at 1440: header stays whole"
+- Suspected area: sites/client-desk/styles.css line 419: html.asking pads main section and .check-foot only; .bar, .sitebar and the footer are left out.
+- History:
+  - 24 Dec 22:40 IST opened by qa-agent
+  - 24 Dec 22:54 IST widened by qa-agent: 768 to 1100 looked at in the pictures, not only by script
+  - 24 Dec 23:09 IST claimed by bugfix-agent
+  - 24 Dec 23:14 IST fixed in be5a509 by bugfix-agent (local commit, not pushed or deployed). Cause: only the desk's sections and check foot made room for the panel (the providers had no rule), and Escape was heard inside the panel only. The body now makes room from 1101 px up with a compact or narrow header; up to 1100 px the panel fills the screen; Escape works from anywhere unless a dialog is open; closing restores focus and scroll. One commit for both (shared panel.js).
+  - 25 Dec 00:12 IST VERIFIED by qa-agent on c91bab2 (HD_LOCAL=1, tools/.tmp/qa/restart2/): panel.log: 16 widths 320 to 1920, six pages: from 1101 px strip, header, sections and footer all end left of the panel, no header link wraps or touches another; 1100 px and below the panel covers the whole screen, column 640 px. Question card at 390, 768, 1024, 1101, 1440. Pictures shots/panel-*, card-*.
+
+
+### BUG-034: A provider window closed right after "Send" makes the desk say "Nothing was sent" when the provider has the request
+- Severity: Medium · Layer: 2
+- Status: VERIFIED
+- Found on: desk #check/4, 1440, branch restart-ui build f1b8995 (local pages on the production origins, HD_LOCAL=1, not deployed)
+- Steps to reproduce: 1. Step 4, press the button, Allow, open Ridgeline's window, type a name, press "Send the request to the provider". 2. While the answer is still on its way (held back in the test), close the window.
+- Expected: The desk says it does not know whether the request arrived and how to check, in plain words.
+- Actual: Red message: "Action bridge closed; outcome unknown. Nothing was sent." The provider had already taken the request (1 POST received), so the second sentence is false and contradicts the first. The other window messages are jargon too: "Action window cancelled; action not started. Nothing was sent."
+- Evidence (in tools/.tmp/qa/restart/): own.log "window closed after Send", shots/window-closed-after-send.png, steps.log (Cancel, Close and popup-closed cases)
+- Suspected area: sites/client-desk/lib/keyless.js line 123 adds "Nothing was sent." to every error, including the runtime's "outcome unknown" ones.
+- History:
+  - 24 Dec 22:40 IST opened by qa-agent
+  - 24 Dec 23:14 IST claimed by bugfix-agent
+  - 24 Dec 23:15 IST fixed in 7cda1b6 by bugfix-agent (local commit, not pushed or deployed). Cause: lib/keyless.js adds "Nothing was sent." to every window error, also to the runtime's "outcome unknown". script.js now says these messages in plain words, looks for the unknown outcome first, and links to the leaving provider's page. Regression check in tools/e2e/open-steps.mjs.
+  - 25 Dec 00:12 IST VERIFIED by qa-agent on c91bab2 (HD_LOCAL=1, tools/.tmp/qa/restart2/): retest.log: closed after Send says "We can't tell whether your request arrived" with a link that lands on Ridgeline's requests, 1440 and 390; Cancel, Escape and Cancel in the window say nothing was sent. Closing the window itself before Send also says "can't tell": cautious, not false.
+
+
+### BUG-035: Step 6 with more than one item blocked says an exception is enough to sign; it is not
+- Severity: Medium · Layer: 1
+- Status: VERIFIED
+- Found on: desk #check/6, 1440 and 390, branch restart-ui build f1b8995 (local pages on the production origins, HD_LOCAL=1, not deployed)
+- Steps to reproduce: 1. How it works, own case, "Oldest acceptable test" 60 days. 2. Do steps 1 to 5. 3. Press the check in step 6. 4. Record the exception as told.
+- Expected: The text names every blocked item and says the old test dates cannot be excepted.
+- Actual: Heading "Three pass. Something is blocked.", text "To sign anyway, record a named exception." and only that button. After recording it, step 6 is still blocked by the payments and logins plans (dates older than the limit) and signing is not offered. With 1 day all six are blocked and the text is the same. It misleads.
+- Evidence (in tools/.tmp/qa/restart/): own.log "test age 60 days", shots/blocked-60-1440.png, shots/blocked-60-1440-after.png, shots/blocked-1-1440.png
+- Suspected area: sites/client-desk/script.js lines 850 to 852: the body text depends on canExcept only, not on blocking.length.
+- History:
+  - 24 Dec 22:40 IST opened by qa-agent
+  - 24 Dec 22:54 IST reproduced again by typing 60 in the form and doing all six steps live (last.log "60 days typed in the form")
+  - 24 Dec 23:18 IST claimed by bugfix-agent
+  - 24 Dec 23:21 IST fixed in 1f2eebf by bugfix-agent (local commit, not pushed or deployed). Cause: step 6 had one fixed text about the list of past problems and looked only at the first blocked item that can have an exception. The text now comes from each blocked item's failed checks; when some cannot be excepted it says signing is not possible until they are fixed. What can be excepted is unchanged. Regression check in tools/e2e/keyless-ui-pass.mjs.
+  - 25 Dec 00:12 IST VERIFIED by qa-agent on c91bab2 (HD_LOCAL=1, tools/.tmp/qa/restart2/): retest.log: 60 days (1440, 768, 390) and 1 day (1440, 390), and typed in the form and done live (last.log): every blocked item named with its reason, signing said to be impossible, no Approve before or after the exception.
+
+
+### BUG-036: Own case: typed company names are shown as really contacted and as having signed
+- Severity: Medium · Layer: 6
+- Status: VERIFIED
+- Found on: desk #how then #check/1, 1440, branch restart-ui build f1b8995 (local pages on the production origins, HD_LOCAL=1, not deployed)
+- Steps to reproduce: 1. How it works, "Try it with your own case", leaving provider "Zebra Hosting Ltd", new provider "Quokka Cloud Ltd", Create handover. 2. Do steps 1 to 3.
+- Expected: The visitor is told that the two demo providers answer in the place of the names they typed.
+- Actual: The card asks "Contact Zebra Hosting Ltd on your behalf?", step 1 then says "Six documents, all signed. Every one carries the signature of Zebra, the leaving provider", step 2 "Asks Quokka, the new provider: It failed". Neither company was contacted or signed anything. No line on the form or in the steps says so (only the FAQ on another page does).
+- Evidence (in tools/.tmp/qa/restart/): own.log "own-case card", "own-case step 1 done", shots/own-card.png, shots/own-step3.png
+- Suspected area: sites/client-desk/index.html create form text and script.js leaving()/newOne(); one plain line on the form and in the steps of an own case is enough.
+- History:
+  - 24 Dec 22:40 IST opened by qa-agent
+  - 24 Dec 23:21 IST claimed by bugfix-agent
+  - 24 Dec 23:22 IST fixed in 4b6314f by bugfix-agent (local commit, not pushed or deployed). Cause: the page showed the typed company names as the sites that answer and never said who really does. One line on the form, and one on every step while the names differ from the demo's. The consent card is unchanged.
+  - 25 Dec 00:12 IST VERIFIED by qa-agent on c91bab2 (HD_LOCAL=1, tools/.tmp/qa/restart2/): retest.log: line on the form and on all six steps with both names changed or only one, also on finished steps at 390; never in the demo case.
+
+
+### BUG-037: Desk: if travel.js (decoration) fails to load, "Start the check" and every page of the desk stop working
+- Severity: Medium · Layer: 2
+- Status: VERIFIED
+- Found on: desk, 1440, branch restart-ui build f1b8995 (local pages on the production origins, HD_LOCAL=1, not deployed)
+- Steps to reproduce: 1. Block travel.js (a single failed request). 2. Open the home page. 3. Press "Start the check".
+- Expected: Only the travelling 103 is missing. The file's own comment says: without it every page still reads and works.
+- Actual: The address changes to #check but the home page stays, no step is drawn. Links to the two providers still work. Ridgeline and Keystone work without the file.
+- Evidence (in tools/.tmp/qa/restart/): sites.log "desk: without travel.js", shots/notravel-desk.png
+- Suspected area: sites/client-desk/script.js imports travel.js statically; the providers import it late.
+- History:
+  - 24 Dec 22:40 IST opened by qa-agent
+  - 24 Dec 23:07 IST fixed in 2a8b0b9 by bugfix-agent (local commit, not pushed or deployed). Cause: script.js imported travel.js statically, so one failed request stopped the whole module; the door hover also read #lost unguarded. Now a dynamic import with a no-op place. Regression check in tools/e2e/open-steps.mjs.
+  - 25 Dec 00:12 IST VERIFIED by qa-agent on c91bab2 (HD_LOCAL=1, tools/.tmp/qa/restart2/): retest.log: travel.js blocked on all three sites: home, doors, picker, step 1 with its card, receipt and how work, no page error.
+
+
+### BUG-038: Ridgeline and Keystone: the open assistant panel hides part of the page and the header from 461 px up, and Escape only works inside the panel
+- Severity: Medium · Layer: 3
+- Status: VERIFIED
+- Found on: Ridgeline and Keystone, 1440, 1200, 1101, branch restart-ui build f1b8995 (local pages on the production origins, HD_LOCAL=1, not deployed)
+- Steps to reproduce: 1. Press "Ask our AI". 2. Look at the page beside it. 3. Click or tab to a page button, press Escape.
+- Expected: Same as the desk: the page makes room, Escape closes the panel.
+- Actual: The panel lies over the header buttons, the picture, plan steps 4 and 5 (1101) and records 102 and 103 of the test rig. With focus on the page, Escape leaves the panel open; on the desk it closes.
+- Also at 901 and 768: headings are cut mid-word (shots/panel-ridge-768.png, panel-key-901.png).
+- Evidence (in tools/.tmp/qa/restart/): a11y.log "panel ridge/key at 1440, 1200, 1101", "Escape with focus outside the panel", shots/panel-ridge-1440.png, shots/panel-key-1440.png
+- Suspected area: outgoing-provider and incoming-provider styles.css (no .asking rule) and their panel key handler.
+- History:
+  - 24 Dec 22:40 IST opened by qa-agent
+  - 24 Dec 22:54 IST widened by qa-agent
+  - 24 Dec 23:09 IST claimed by bugfix-agent
+  - 24 Dec 23:14 IST fixed in be5a509 by bugfix-agent (local commit, not pushed or deployed). Cause: only the desk's sections and check foot made room for the panel (the providers had no rule), and Escape was heard inside the panel only. The body now makes room from 1101 px up with a compact or narrow header; up to 1100 px the panel fills the screen; Escape works from anywhere unless a dialog is open; closing restores focus and scroll. One commit for both (shared panel.js).
+  - 25 Dec 00:12 IST VERIFIED by qa-agent on c91bab2 (HD_LOCAL=1, tools/.tmp/qa/restart2/): panel.log: same as BUG-033 on Ridgeline and Keystone; Escape from the page closes, focus on Ask, same scroll place; a dialog over the panel closes first; on Ridgeline the first Escape closes the panel, the second the open step.
+
+
+### BUG-039: Footer name "Handover Desk" runs past the right margin at every width up to 1440, and is cut off at 320
+- Severity: High · Layer: 3
+- Status: VERIFIED
+- Found on: desk, 320, 390, 768, 1024, 1440, branch restart-ui build f1b8995 (local pages on the production origins, HD_LOCAL=1, not deployed)
+- Steps to reproduce: Open the home page and scroll to the bottom.
+- Expected: The name ends on the same right edge as the text above it.
+- Actual: Right edge of the letters against the margin: 346/300 at 320 (window is 320, so the k is cut off), 374/370 at 390, 736/730 at 768, 981/973 at 1024, 1380/1368 at 1440. Fine at 1920. Ridgeline and Keystone are fine. The prototype has the same fault (1380/1368).
+- Evidence (in tools/.tmp/qa/restart/): look.log "footer name", shots/look-home-320.png, shots/look-home-1440.png
+- Suspected area: sites/client-desk/styles.css .wordmark font size (vw factor too large for 13 letters).
+- History:
+  - 24 Dec 22:40 IST opened by qa-agent
+  - 24 Dec 22:54 IST raised to High by qa-agent: visible on the demo path (team rule)
+  - 24 Dec 23:07 IST claimed by bugfix-agent
+  - 24 Dec 23:08 IST fixed in 0eee758 by bugfix-agent (local commit, not pushed or deployed). Cause: the name was sized to the window (vw) with fixed limits, while its column is the window minus the margins. It is now sized to the footer itself (cqi); the providers' names use the same unit at the same size, so an open panel cannot cut them.
+  - 25 Dec 00:12 IST VERIFIED by qa-agent on c91bab2 (HD_LOCAL=1, tools/.tmp/qa/restart2/): retest.log: the name ends inside the margin at 320, 390, 768, 1024, 1101, 1440, 1920, 2560 on all three sites, and beside the open panel.
+
+
+### BUG-040: 320 px: the "New provider" link in the website strip is cut off on all three sites
+- Severity: Low · Layer: 3
+- Status: VERIFIED
+- Found on: all three sites, 320x700, branch restart-ui build f1b8995 (local pages on the production origins, HD_LOCAL=1, not deployed)
+- Steps to reproduce: Open any page at 320 px wide (a small phone, or 400% zoom).
+- Expected: All three website links can be read and pressed.
+- Actual: "New provider" runs from 288 to 371 of a 320 px window; the page clips it and cannot be scrolled sideways. The same link is in the footer. No sideways scroll at any width.
+- Evidence (in tools/.tmp/qa/restart/): look.log (all rows at 320), shots/look-home-320.png
+- Suspected area: .sitebar in the three styles.css files.
+- History:
+  - 24 Dec 22:40 IST opened by qa-agent
+  - 24 Dec 23:08 IST claimed by bugfix-agent
+  - 24 Dec 23:09 IST fixed in f5b3af6 by bugfix-agent (local commit, not pushed or deployed). Cause: the strip was one unbreakable line of 360 px. A label may now take two lines inside its link, so all three are whole and pressable. Keystone's third page link, cut off at 320 in the same way, now wraps too.
+  - 25 Dec 00:12 IST VERIFIED by qa-agent on c91bab2 (HD_LOCAL=1, tools/.tmp/qa/restart2/): retest.log, look.log: all three website names whole at 320 on all sites (two lines each), links 44 px tall.
+
+
+### BUG-041: Desk: "Skip to the content" throws away the page address, so a reload or bookmark opens Home
+- Severity: Low · Layer: 4
+- Status: VERIFIED
+- Found on: desk #check/2, 1440, branch restart-ui build f1b8995 (local pages on the production origins, HD_LOCAL=1, not deployed)
+- Steps to reproduce: 1. Open #check/2. 2. Tab, Enter on "Skip to the content". 3. Reload.
+- Expected: Still step 2.
+- Actual: The address becomes #main and the reload shows the home page.
+- Evidence (in tools/.tmp/qa/restart/): misc.log "skip link on step 2", steps.log
+- Suspected area: sites/client-desk/script.js hash handling (the providers have no hash pages).
+- History:
+  - 24 Dec 22:40 IST opened by qa-agent
+  - 24 Dec 23:17 IST claimed by bugfix-agent
+  - 24 Dec 23:17 IST fixed in 4ce816f by bugfix-agent (local commit, not pushed or deployed). Cause: the skip link's own #main replaced the address, which on the desk names the screen. It now moves focus and scroll there without touching the address.
+  - 25 Dec 00:12 IST VERIFIED by qa-agent on c91bab2 (HD_LOCAL=1, tools/.tmp/qa/restart2/): retest.log: address kept on #check/2, #receipt, #how and home, reload stays there, the next Tab is in the content.
+
+
+### BUG-042: Exception dialog: the focus ring cuts through the label "Reason, in your words"
+- Severity: High · Layer: 4
+- Status: VERIFIED
+- Found on: desk #check/6, 1440, branch restart-ui build f1b8995 (local pages on the production origins, HD_LOCAL=1, not deployed)
+- Steps to reproduce: 1. Step 6, "Record a named exception". 2. Look at the label above the box, which has focus at once.
+- Expected: The label is whole.
+- Actual: The ring starts at y 504.1, the label's letters end at y 507.5: the comma and the tails of y and p are cut.
+- Evidence (in tools/.tmp/qa/restart/): shots/f1440-21-exception.png, cls.log "exception dialog label and ring"
+- Suspected area: sites/client-desk/styles.css dialog label margin.
+- History:
+  - 24 Dec 22:40 IST opened by qa-agent
+  - 24 Dec 22:54 IST raised to High by qa-agent: visible on the demo path (team rule)
+  - 24 Dec 23:17 IST claimed by bugfix-agent
+  - 24 Dec 23:18 IST fixed in 0c2732b by bugfix-agent (local commit, not pushed or deployed). Cause: a field sat right under its label, closer than the 7 px the focus ring reaches out, in the exception dialog and in the own-case form. Every labelled field now keeps that distance.
+  - 25 Dec 00:12 IST VERIFIED by qa-agent on c91bab2 (HD_LOCAL=1, tools/.tmp/qa/restart2/): retest.log: ring clear of the label at 1440, 768, 390, also with the error shown.
+
+
+### BUG-043: Own case form errors use field names nobody sees, and the service name is put in small letters
+- Severity: Low · Layer: 6
+- Status: VERIFIED
+- Found on: desk #how, 1440, branch restart-ui build f1b8995 (local pages on the production origins, HD_LOCAL=1, not deployed)
+- Steps to reproduce: 1. Own case, leave Company blank, Create handover. 2. Same with Leaving provider. 3. Service "SAP Payroll", finish the case, look at the receipt.
+- Expected: "Enter your company's name", "Enter the leaving provider's name"; the service as typed.
+- Actual: "Enter bank (1 to 120 characters)." and "Enter leaving providerName (1 to 120 characters)."; service "ZQSERVICE till backups" is shown as "zqservice till backups" in the receipt sentence.
+- Evidence (in tools/.tmp/qa/restart/): own.log "blank company", "outgoingName", "own receipt", shots/own-error.png, shots/own-receipt.png
+- Suspected area: sites/client-desk/lib/desk.js line 152; the receipt sentence in script.js.
+- History:
+  - 24 Dec 22:40 IST opened by qa-agent
+  - 24 Dec 23:17 IST claimed by bugfix-agent
+  - 24 Dec 23:17 IST fixed in 6e6875b by bugfix-agent (local commit, not pushed or deployed). Cause: the page showed lib/desk.js's message, which names the field's code name, and the receipt sentence put the service in small letters. The page now has its own message per field and quotes the service as typed.
+  - 25 Dec 00:12 IST VERIFIED by qa-agent on c91bab2 (HD_LOCAL=1, tools/.tmp/qa/restart2/): retest.log: plain message and focus on the right field for 8 wrong inputs; the receipt quotes "SAP Payroll for ACME" as typed.
+
+
+### BUG-044: Small wording faults on the check
+- Severity: Low · Layer: 6
+- Status: VERIFIED
+- Found on: desk, 1440, branch restart-ui build f1b8995 (local pages on the production origins, HD_LOCAL=1, not deployed)
+- Steps to reproduce: 1. #check/3 with an empty case. 2. Switch "Use recorded AI replies" off, open #check/4 empty.
+- Expected: Plain, correct sentences.
+- Actual: (a) "This needs steps 1 to 2 first" (1 and 2). (b) With recorded replies off the tip still promises "One press does steps 1 to 3 for you", but it stops at step 3. (c) Empty step 3 asks "Why did it fail?" before anything has failed; the prototype asks "Why did 103 vanish?".
+- Evidence (in tools/.tmp/qa/restart/): steps.log, flow-1440.log, shots s1 to s4
+- Suspected area: sites/client-desk/script.js lines 675, 868 to 873.
+- History:
+  - 24 Dec 22:40 IST opened by qa-agent
+  - 24 Dec 22:54 IST two sentences on the demo path moved to BUG-049
+  - 24 Dec 23:16 IST claimed by bugfix-agent
+  - 24 Dec 23:17 IST fixed in 4b199d6 by bugfix-agent (local commit, not pushed or deployed). Cause: the tip wrote every run of steps as "1 to 2", did not know the rule by which runTo() stops for the live assistant, and empty step 3 had one fixed question. The rule is now one function that both use.
+  - 25 Dec 00:12 IST VERIFIED by qa-agent on c91bab2 (HD_LOCAL=1, tools/.tmp/qa/restart2/): retest.log: all ten jump tips read, replies on and off: steps named right, and it says where it stops and why.
+
+
+### BUG-045: Printing: item boxes break across two pages, and the providers' cards print empty
+- Severity: Low · Layer: 2
+- Status: VERIFIED
+- Found on: desk #receipt; Ridgeline and Keystone, branch restart-ui build f1b8995 (local pages on the production origins, HD_LOCAL=1, not deployed)
+- Steps to reproduce: 1. Signed receipt, print to A4. 2. Open Ridgeline, do not scroll, print.
+- Expected: Boxes stay whole; every section prints.
+- Actual: "Passwords changed" is split between pages 1 and 2 of the receipt. On Ridgeline "Everything we hand over" and on Keystone "What we check" print as empty space, because the cards are invisible until scrolled to; page text prints pale grey. A 200-letter reason without spaces is cut at the page edge in "Accepted versions" (also on screen, where it scrolls sideways).
+- Evidence (in tools/.tmp/qa/restart/): print-signed.pdf, print-ridge.pdf, print-key.pdf, print-long.pdf, shots/receipt-longreason.png
+- Suspected area: @media print in the three styles.css: break-inside, .seen rule, overflow-wrap in the table.
+- History:
+  - 24 Dec 22:40 IST opened by qa-agent
+  - 24 Dec 22:54 IST confirmed: in print the cards have opacity 0 on both provider sites when not scrolled to (last.log)
+  - 24 Dec 23:22 IST claimed by bugfix-agent
+  - 24 Dec 23:23 IST fixed in 9fcb9c6 by bugfix-agent (local commit, not pushed or deployed). Cause: nothing told the printer to keep a box on one page, the providers' cards stay invisible until scrolled to, their white text was printed on no background, and a long word in the versions table could not break.
+  - 25 Dec 00:12 IST VERIFIED by qa-agent on c91bab2 (HD_LOCAL=1, tools/.tmp/qa/restart2/): print-*.pdf opened page by page: no box or row split, all provider cards print dark on white, a 200 letter reason wraps on paper and at 1440, 768, 390, 320. Headings left alone at a page end are BUG-055.
+
+
+### BUG-046: Ridgeline's and Keystone's "page not found" wear the customer's yellow, with no name or logo bar
+- Severity: Low · Layer: 2
+- Status: VERIFIED
+- Found on: Ridgeline /nope, Keystone /nope, 1440, branch restart-ui build f1b8995 (local pages on the production origins, HD_LOCAL=1, not deployed)
+- Steps to reproduce: Open any wrong address on the two provider sites.
+- Expected: Blue for Ridgeline, green for Keystone, with the site's name bar as on the desk's own 404.
+- Actual: Both pages are plain yellow, the colour that means the customer everywhere else, and have only a small text link.
+- Evidence (in tools/.tmp/qa/restart/): shots/look-404r-1440.png, shots/look-404k-1440.png, shots/look-404d-1440.png
+- Suspected area: 404.html of both providers (body has no site class) and .notfound in styles.css.
+- History:
+  - 24 Dec 22:40 IST opened by qa-agent
+  - 24 Dec 23:23 IST claimed by bugfix-agent
+  - 24 Dec 23:23 IST fixed in a751317 by bugfix-agent (local commit, not pushed or deployed). Cause: both 404 pages missed the class that gives the page its colour, so they came out in the desk's yellow, and had no name bar. Same page as the desk's now, in each site's colour.
+  - 25 Dec 00:12 IST VERIFIED by qa-agent on c91bab2 (HD_LOCAL=1, tools/.tmp/qa/restart2/): retest.log: blue and green 404 with the name bar at 1440 and 390, wrong address two levels deep too.
+
+
+### BUG-047: Test script pane-correction.mjs cannot finish on the new design
+- Severity: Low · Layer: 1
+- Status: VERIFIED
+- Found on: tools/e2e/pane-correction.mjs, HD_LOCAL=1, branch restart-ui build f1b8995 (local pages on the production origins, HD_LOCAL=1, not deployed)
+- Steps to reproduce: Mock router on 9999, HD_LOCAL=1 node tools/e2e/pane-correction.mjs.
+- Expected: It prints a REQ reference.
+- Actual: Timeout after 60 s on [data-key="passage"]: step 3 now does the search in the same press as the explanation and asks for its Allow there, so that button is gone. The site is right, the script is old. pane-publish needs its reference and did not run.
+- Evidence (in tools/.tmp/qa/restart/): suites-pane.log
+- Suspected area: tools/e2e/pane-correction.mjs line 45.
+- History:
+  - 24 Dec 22:40 IST opened by qa-agent
+  - 24 Dec 23:23 IST claimed by bugfix-agent
+  - 24 Dec 23:24 IST fixed in c91bab2 by bugfix-agent (local commit, not pushed or deployed). Cause: the script pressed a button that is gone: the desk now looks the passage up by itself after the explanation. It now waits for that passage instead, so it still checks that one arrives.
+  - 25 Dec 00:12 IST VERIFIED by qa-agent on c91bab2 (HD_LOCAL=1, tools/.tmp/qa/restart2/): suites.log: pane-correction gives REQ-AD1742, pane-publish with it publishes version two.
+
+
+### BUG-048: Step 4, keyboard: coming back from Ridgeline, the next button "Read version two" has moved behind the focus
+- Severity: Low · Layer: 4
+- Status: VERIFIED
+- Found on: desk #check/4, 1440, branch restart-ui build f1b8995 (local pages on the production origins, HD_LOCAL=1, not deployed)
+- Steps to reproduce: 1. By keyboard: send the request, Enter on "Open the leaving provider's page", publish there, close that tab.
+- Expected: Focus is on or just before the next button.
+- Actual: While you are away the two buttons swap places. Focus stays on "Open the leaving provider's page", now after "Read version two": 28 Tab presses to reach it, or 1 Shift+Tab.
+- Evidence (in tools/.tmp/qa/restart/): keyboard.log, probe.log, shots/probe-step4.png
+- Suspected area: sites/client-desk/script.js step 4 drawing after the tab is in front again.
+- History:
+  - 24 Dec 22:54 IST opened by qa-agent
+  - 24 Dec 23:15 IST claimed by bugfix-agent
+  - 24 Dec 23:16 IST fixed in 5ca394c by bugfix-agent (local commit, not pushed or deployed). Cause: after the visit the link and "Read version two" swapped places in the page while focus stayed on the link, so the next button was behind it. They now keep one order and only change their look. Regression check in tools/e2e/open-steps.mjs.
+  - 25 Dec 00:12 IST VERIFIED by qa-agent on c91bab2 (HD_LOCAL=1, tools/.tmp/qa/restart2/): retest.log: after the visit the order is unchanged and one Tab reaches "Read version two"; whole story by keyboard passes at 1440, 768, 390.
+
+
+### BUG-049: Two sentences on the demo path read wrong: the found step in step 3, and Ridgeline's date right after publishing
+- Severity: High · Layer: 6
+- Status: VERIFIED
+- Found on: desk #check/3 and Ridgeline, 1440 and 390, branch restart-ui build f1b8995 (local pages on the production origins, HD_LOCAL=1, not deployed)
+- Steps to reproduce: 1. Finish step 3. 2. In step 4 press Publish version two on Ridgeline and read the line under the plan.
+- Expected: "Ridgeline, the leaving provider, already had it in its evidence." and a date that fits, or a note that it is the date in the signed text.
+- Actual: "The evidence of Ridgeline, the leaving provider, already had it." Right after the press on 24 December the page says "Version two, signed, published 10 December 2026". A judge sees two different days for one press.
+- Evidence (in tools/.tmp/qa/restart/): flow-1440.log, shots/f1440-08-step3-done.png, shots/f1440-14-ridge-published.png
+- Suspected area: sites/client-desk/script.js line 707; sites/outgoing-provider/script.js line 195.
+- History:
+  - 24 Dec 22:54 IST opened by qa-agent
+  - 24 Dec 23:16 IST claimed by bugfix-agent
+  - 24 Dec 23:16 IST fixed in 1f8256c by bugfix-agent (local commit, not pushed or deployed). Cause: a sentence built around the provider's name read wrong, and Ridgeline showed the fixed date of its signed text as the day of publishing. It now says version two is out now and names that date as the date in its text; the signed text is unchanged.
+  - 25 Dec 00:12 IST VERIFIED by qa-agent on c91bab2 (HD_LOCAL=1, tools/.tmp/qa/restart2/): flow logs and pictures at 1440, 768, 390: "Ridgeline, the leaving provider, already had it in its own evidence." and "Version two is out now, signed. The date in its text is 10 December 2026."
+
+### BUG-050: Ridgeline loses a request or a publish when visitors act at the same moment
+- Severity: High (data answered as saved is lost, which is Critical by the table; High because it needs visitors at the same moment) · Layer: 2
+- Status: FIXED (needs the deployed retest)
+- Found on: Ridgeline's live API (/api/requests, /api/publish), from the local pages; not caused by the round 1 fixes, branch restart-ui build c91bab2 (local pages on the production origins, HD_LOCAL=1, not deployed)
+- Steps to reproduce: 1. Three visitors send a correction request at the same moment, six rounds. 2. One publishes while another sends.
+- Expected: Every request that got a reference is kept, every publish that answered ok stays published.
+- Actual: 11 of 18 requests vanished although each was answered 201 with a reference; in 5 of 6 rounds the publish or the other request was lost. Spaced pairs were tried only once each, so no safe gap is known. The API tested is the deployed one: the public site has this today. Found when two of three parallel story runs broke at step 4.
+- Evidence (in tools/.tmp/qa/restart2/): race2.log, race.log, flow-1440-parallel.log, flow-768-parallel.log
+- Suspected area: sites/outgoing-provider/lib/runbook-store.js createRequest() and publish(): they load the one stored file, change it and write it all back with nothing to stop another writer in between. BUILD.md says not to touch lib/ in the restart, so the lead decides.
+- History:
+  - 25 Dec 00:12 IST opened by qa-agent
+  - 25 Dec 00:22 IST fixed in 70fd642 by backend-agent (local commit, not pushed or deployed: the public site still runs the old code). Cause: createRequest, publish and deleteRequests read the one stored file, changed it and wrote it all back with nothing to notice another writer. They now save only over the version they read (ifMatch, or no overwrite for the first file); on a conflict they read again and decide again, up to 8 tries, then answer that nothing was saved. The weak ETag of a compressed read (about 1 KB up) must lose its W/ or every write fails. A failed read is now an error, not an empty store. Real Blob service, test file only, 8 rounds: old code kept 11 of 24 parallel requests and 3 of 8 publish pairs, new code 24 of 24 and 8 of 8, bursts of 6 and 10 all kept. npm test 71/71 (7 new, 6 of them fail on the old code).
+  - 25 Dec 08:23 IST not retested by qa-agent, needs a deploy: the public API still runs the old code. Checked: the change read (a write goes only over the version that was read, a conflict reads again and decides again, a failed read is an error and never an empty store); tests/store-race.test.mjs 7/7; a local copy in memory mode kept 44 of 44 requests sent 3, 6, 10 and 25 at once and 8 of 8 publishes next to a request (race-local.log). Memory mode does not use the Blob code, so that run is a smoke test only. In memory mode two publishes of one request at once both answer ok; with Blob the second is refused (test 3). After the deploy: run race2.mjs.
+
+### BUG-051: Step 4 is a dead end when Ridgeline no longer has the request: it says "send it again" but the desk has no button for it
+- Severity: Medium · Layer: 2
+- Status: VERIFIED
+- Found on: desk #check/4 and Ridgeline ?request=, 1440 and 390, branch restart-ui build c91bab2 (local pages on the production origins, HD_LOCAL=1, not deployed)
+- Steps to reproduce: 1. Send the request in step 4. 2. The request disappears (the daily demo reset, or BUG-050). 3. Open the leaving provider's page, then go back and press "Read version two".
+- Expected: A way to send the request again.
+- Actual: Ridgeline: "We have no request REQ5015BC. Go back to your Handover Desk tab and send it again." The desk offers only "Open the leaving provider's page", "Read version two" and "Back", and answers "REQ5015BC has no version two yet. Publish it on the leaving provider's page first." The only way out is Start over, which nothing mentions. A visitor halfway through at the daily reset meets this.
+- Evidence (in tools/.tmp/qa/restart2/): resend.log, shots/resend-1440.png, shots/race-lost.png
+- Suspected area: sites/client-desk/script.js fix(): once a request is recorded, the button to ask is gone.
+- History:
+  - 25 Dec 00:12 IST opened by qa-agent
+  - 25 Dec 00:32 IST FIXING by bugfix-agent: claimed; reproduced on c91bab2 (new check in open-steps fails)
+  - 25 Dec 00:34 IST FIXED (awaiting retest) by bugfix-agent: c93045e. Cause: fix() in the desk's script.js dropped the button to ask once a request was recorded. Step 4 now has a quiet "Ask again" after "Read version two". It first reads (usual card) whether the old request was published and takes version two if so; else the provider's own window opens. A decline, cancel or error sends nothing and keeps the old reference; a fresh one becomes the reference on screen, the old one stays listed in the saved case and the receipt. The desk itself cannot see that a request is missing (GET /api/requests sends no CORS header, /api/evidence answers the same for missing and unpublished), so Ridgeline's "We have no request" page got a button back that tells the desk: then "Your request is gone." with Ask again as main button. A visitor who goes back by the browser tab sees the quiet button and a message that names it. Real run at 1440: two requests, second published, signed, receipt 15 of 15. 390, 768, 1024, 1440 looked at. Checks added to open-steps. Local only
+  - 25 Dec 08:23 IST VERIFIED by qa-agent on c1093fa (http://127.0.0.1:8080, localhost:8081, 8082, live /api; tools/.tmp/qa/restart3/): retest3.log, 1440 and 390: with a request Ridgeline does not have, the desk's answer names "ask again", Ridgeline's page has a button back, the desk then says "Your request is gone." with Ask again as main button. Decline and Cancel send nothing and keep the old reference; asking again gives a new one that Ridgeline has. With an old request that was already published, Ask again takes version two and sends nothing. Whole story with Ask again at 1440: the receipt names both requests and version two under the second, 15 of 15 in the page and offline (story-1440-again.log).
+
+### BUG-052: After Decline or an error the message can be below the screen, so nothing seems to happen
+- Severity: Medium · Layer: 2
+- Status: VERIFIED
+- Found on: desk #check/3 at 1440x900, 768x1024 and 390x844 on the normal way through the story; also #check/2 and 5 at 768x1024 when opened directly, branch restart-ui build c91bab2 (local pages on the production origins, HD_LOCAL=1, not deployed)
+- Steps to reproduce: 1. Do steps 1 and 2, press "Find out why". 2. Press "Find the missing step", then Decline.
+- Expected: The message is in view.
+- Actual: The page changes to "The plan skips a step." with "Find that step", and the line "You declined contact with the leaving provider. Nothing was searched." is under the edge: it starts at y 915 of 900 at 1440, 868 of 844 at 390, 1268 of 1024 at 768. In the story steps 2, 5 and 6 show it (9 of 12 cases). Opened directly at 768, steps 2 and 5 hide it too (1056 and 1029 of 1024) and the page then looks as if nothing was pressed. "Working: ..." sits in the same place. Loose end (a) from the lead: a heading above the screen is fine, this is the part a visitor notices.
+- Evidence (in tools/.tmp/qa/restart2/): decline2.log, decline.log, shots/decline-2-768.png, shots/decline-3-1440.png
+- Suspected area: sites/client-desk/script.js run(): a refusal does no scroll at all; the comment there says its message stays in view.
+- History:
+  - 25 Dec 00:12 IST opened by qa-agent
+  - 25 Dec 00:23 IST FIXING by bugfix-agent: claimed; checks for BUG-051, 052 and 053 are written first and run on c91bab2
+  - 25 Dec 00:26 IST FIXED (awaiting retest) by bugfix-agent: 74bbb8a. Cause: run() in the desk's script.js scrolled only for a new result; a decline, an error and "Working" were left where the layout put them. Now the line is brought into view (nearest, no focus change, nothing moves when it is visible). Seen failing on c91bab2 at 390 and 1440; after it 40 of 40 declines in view (steps 1 to 6, 390, 768, 1024, 1440, direct and by the story). Check added to open-steps. Local only
+  - 25 Dec 08:23 IST VERIFIED by qa-agent on c1093fa (http://127.0.0.1:8080, localhost:8081, 8082, live /api; tools/.tmp/qa/restart3/): retest3.log: 52 of 52 in view (declines on steps 1 to 6, opened directly and by the story, and a network error, at 1440x900, 1366x768, 768x1024, 390x844).
+
+### BUG-053: Full-screen panel: Tab leaves the panel and moves on the page hidden behind it
+- Severity: Medium · Layer: 4
+- Status: VERIFIED
+- Found on: all three sites, 390, 768, 1024 (a 1440 window at 200% zoom is 720 wide, so the same rule applies; not run), branch restart-ui build c91bab2 (local pages on the production origins, HD_LOCAL=1, not deployed)
+- Steps to reproduce: 1. At 768 press "Ask for the documents" by keyboard. 2. Press Tab five times.
+- Expected: Focus stays in the panel, or is visible.
+- Actual: Allow, Always allow, Decline, then "Skip to the content", "The customer" and the rest of the page, all covered: the visitor cannot see where the focus is. Enter there acts on the hidden page. Since the BUG-033 fix this is so up to 1100 px, before only up to 460.
+- Evidence (in tools/.tmp/qa/restart2/): panel.log "full-screen panel", cardkeys.log
+- Suspected area: sites/*/panel.js: nothing makes the page inert while the panel covers it.
+- Caused by: BUG-033 fix (range widened)
+- History:
+  - 25 Dec 00:12 IST opened by qa-agent
+  - 25 Dec 00:26 IST FIXING by bugfix-agent: claimed; reproduced on c91bab2 at 390, 768, 1024 on all three sites (new check in open-steps fails)
+  - 25 Dec 00:32 IST FIXED (awaiting retest) by bugfix-agent: 3017307. Cause: panel.js never closed off the page behind the covering panel. Now skip link, nav, header, main and footer are inert while the panel covers them (screen up to 1100 px), undone on close before focus returns and on a wider window. Tab stays in the panel at 390, 768, 1024 on all three sites; from 1101 px nothing is inert; the desk's and the runtime's dialogs work over it. QA's panel script (own copy): the 9 Tab failures are gone, the rest as in QA's run. Checks added to open-steps. Local only
+  - 25 Dec 08:23 IST VERIFIED by qa-agent on c1093fa (http://127.0.0.1:8080, localhost:8081, 8082, live /api; tools/.tmp/qa/restart3/): retest3.log: 15 of 15, three sites at 390, 720 (1440 at 200% zoom), 768, 1024, 1100: 25 Tab and 25 Shift+Tab stay in the panel; closing and a wider window undo it.
+
+### BUG-054: Question card by keyboard: the focus ring cuts through the website address under the question
+- Severity: Low · Layer: 4
+- Status: VERIFIED
+- Found on: desk #check/1, 390, 768, 1440, branch restart-ui build c91bab2 (local pages on the production origins, HD_LOCAL=1, not deployed)
+- Steps to reproduce: Reach "Ask for the documents" with Tab, press Enter, look at the card.
+- Expected: The address of the site you are about to contact is whole.
+- Actual: The ring's lower edge lies 4 px over the top of "handover-outgoing-provider.vercel.app". Not shown to mouse visitors.
+- Evidence (in tools/.tmp/qa/restart2/): cardkeys.log, shots/card-1440.png, shots/card-768.png
+- Suspected area: the three styles.css: outline of .ns-consent-title.
+- History:
+  - 25 Dec 00:12 IST opened by qa-agent
+  - 25 Dec 00:34 IST FIXING by bugfix-agent: claimed; reproduced with QA's cardkeys script: ring 4 px over the address at 390, 768, 1440
+  - 25 Dec 00:35 IST FIXED (awaiting retest) by bugfix-agent: 2e98d4e. Cause: the ring reaches 7 px out of .ns-consent-title and the address began 3 px below it. The title now has 8 px under it on all three sites, so the ring ends 2 px above the address (measured at 390, 768, 1024, 1440, on the question card and on the window card). Local only
+  - 25 Dec 08:23 IST VERIFIED by qa-agent on c1093fa (http://127.0.0.1:8080, localhost:8081, 8082, live /api; tools/.tmp/qa/restart3/): retest3.log: ring ends 2 px above the address on the question card and the window card at 1440, 1366, 768, 390.
+
+### BUG-055: Printing: a heading is left alone at the end of a page
+- Severity: Low · Layer: 2
+- Status: VERIFIED
+- Found on: desk #receipt; Ridgeline, branch restart-ui build c91bab2 (local pages on the production origins, HD_LOCAL=1, not deployed)
+- Steps to reproduce: 1. Print the signed receipt to A4. 2. Print Ridgeline.
+- Expected: A heading stays with what follows.
+- Actual: Receipt: "Signatures" is the last line of page 2 and its list starts on page 3. Ridgeline: "Everything we hand over" stands on page 3 above three quarters of an empty page, the cards start on page 4.
+- Evidence (in tools/.tmp/qa/restart2/): print-signed.pdf page 2, print-ridge.pdf page 3
+- Suspected area: @media print: the desk has no break-after rule for h2; on Ridgeline the grid of cards moves as one piece.
+- History:
+  - 25 Dec 00:12 IST opened by qa-agent
+  - 25 Dec 00:35 IST FIXING by bugfix-agent: claimed
+  - 25 Dec 00:39 IST FIXED (awaiting retest) by bugfix-agent: c1093fa. Cause: the desk's print rules had no break-after for h2; on Ridgeline Chrome can move the grid of cards to the next page in one piece, although its h2 has the rule. Desk h2 now stays with the next line; Ridgeline's cards are plain blocks on paper and break between rows; the footer lists of both providers stay whole ("The other websites" was left alone too). A4 and Letter at every margin from 0 to 25 mm, 260 prints: Signatures 11 and Everything we hand over 5 stranded before, 0 after. Pages looked at. Local only
+  - 25 Dec 00:48 IST FIXED (awaiting retest) by bugfix-agent: Check of the same 260 prints by text size: on Keystone no page ends with a heading any more (Past tests, What we check, On this site, The other websites). A page can end with the footer LINK "Past tests" (12.8 pt), which is the end of its whole list. Still possible, not in this entry: "Past tests" with its one line under it at a page end and the cards on the next page
+  - 25 Dec 08:23 IST VERIFIED by qa-agent on c1093fa (http://127.0.0.1:8080, localhost:8081, 8082, live /api; tools/.tmp/qa/restart3/): print-*-A4 and -Letter made and looked at: "Signatures" and "Everything we hand over" stay with what follows; no page ends with a heading (last line of each page checked).
+
+### BUG-056: The sticky top bar cuts through the small line above the title, from the end of step 3 to signing
+- Severity: High (visible on the demo path; cosmetic) · Layer: 1
+- Status: VERIFIED
+- Found on: desk #check/3 to #check/6, 1440x900; also 1600x900, branch restart-ui build c1093fa (http://127.0.0.1:8080, pages from the folder, live /api, not deployed)
+- Steps to reproduce: 1. At 1440x900 go through the story from home. 2. Press Allow in step 3.
+- Expected: The line above the title is whole, or fully out of sight.
+- Actual: "The new provider's AI explains, then the old evidence is searched" stands at y 78 to 98, the bar ends at 82: the letters' tops are cut. The page keeps this place, so every later screen has the same cut: step 4 (before, sent, back from Ridgeline, done), step 5 (both), step 6 (before, refused, ready), 10 screens in one story, 11 with Ask again. At 1600x900 the line is hidden whole and the title starts 9 px under the bar. Not at 1366x768, 390x844, 1280x720, 1280x900, 1536x864, 1920x1080, and not on steps 1 and 2.
+- Evidence (in tools/.tmp/qa/restart3/): story-1440.log and story-1440-again.log "the bar cuts", cut.log, card3b.log, shots/1440-08-step3-done.png, shots/1440-15-step4-back.png
+- Suspected area: sites/client-desk/script.js showStep(): it looks only at the h2 (its top is 110, the limit 90), not at the .who line above it. route() uses the same function for a step change.
+- History:
+  - 25 Dec 08:23 IST opened by qa-agent
+  - 25 Dec 09:13 IST FIXING, then FIXED (awaiting retest) by bugfix-agent: 9624c5f, 40dd0ef. Cause: showStep() looked only at the title, and bringing a message into view did not look at the bar. The line above the title now decides; a line the bar would cut after a message goes fully under it, with 14 px free above the title. Whole story with recorded answers at 1366x768, 1440x900, 1536x864, 1600x900, 1920x1080, 1024x768, 768x1024, 390x844: the .who line is never cut, card open included. Seen while a card is open: at 1366 the window's own top edge can cut a tab name, at 1536 the bar one tab name on step 2. After a decline the title itself is partly or fully above the window at 768 and 390 (step 1) and at 390 (step 3), because the message is brought into view (BUG-052). 40dd0ef was re-run at 1440, 1536, 1600 and 1366 only. Local on restart-ui, not pushed or deployed
+  - 25 Dec 09:57 IST VERIFIED by qa-agent on b5f3c07 (local pages, live /api): story at 1440x900, 1366x650, 390x844 with live answers, and steps 3 and 4 at 1600x900, 1536x864, 1366x768, 1920x1080, 1280x720: the line above the title and the title are never cut. The words in the step tabs are now cut instead at 1440x900, see BUG-064 (story-*.log, retest4.log)
+
+### BUG-057: Step 4: "Back" stands alone on its own row under "Ask again"
+- Severity: High (visible on the demo path; cosmetic) · Layer: 1
+- Status: VERIFIED
+- Found on: desk #check/4 after the request is sent, 1440 and 1536 wide, branch restart-ui build c1093fa (http://127.0.0.1:8080, pages from the folder, live /api, not deployed)
+- Steps to reproduce: At 1440 send the request in step 4 and look at the buttons, before and after the visit to Ridgeline.
+- Expected: One row, as on every other step, or an even second row.
+- Actual: "Open the leaving provider's page", "Read version two" and "Ask again" fill the row; "Back" falls 64 px lower, alone at the right. At 1440 in both states, at 1536 before the visit. At 1280 and 1366 "Ask again" and "Back" share the second row; 1600, 1920, 1024, 768 and 390 are fine.
+- Evidence (in tools/.tmp/qa/restart3/): card3b.log "3c", shots/1440-15-step4-back.png, shots/1440-12-step4-sent.png
+- Suspected area: sites/client-desk/styles.css .stage .go (flex-wrap, .back margin-left auto).
+- Caused by: BUG-051 fix (one more button in the row)
+- History:
+  - 25 Dec 08:23 IST opened by qa-agent
+  - 25 Dec 09:13 IST FIXING, then FIXED (awaiting retest) by bugfix-agent: 62520c5. Cause: every control wrapped by itself. Back now shares a box with the control before it. 483 looks (13 states, 320 to 1920, panel open and closed, proof open and closed): Back never alone, main button first. Step 4 after the visit: Read version two is shown first, but Tab still reaches the provider link first (BUG-048 needs that). Local on restart-ui, not pushed or deployed
+  - 25 Dec 09:57 IST VERIFIED by qa-agent on b5f3c07 (local pages, live /api): step 4 sent and back from Ridgeline at 320, 390, 768, 1024, 1280, 1366, 1440, 1536, 1600, 1920: Back is never alone (retest4.log)
+
+### BUG-058: The black "Start the check" button in the top bar does nothing when you are on the check, and still says Start after signing
+- Severity: Medium · Layer: 2
+- Status: VERIFIED
+- Found on: desk, every #check screen and the signed receipt, 1101 px and wider, branch restart-ui build c1093fa (http://127.0.0.1:8080, pages from the folder, live /api, not deployed)
+- Steps to reproduce: 1. Home, "Start the check". 2. On step 1 press the same button in the top bar.
+- Expected: It leads somewhere, or is not there.
+- Actual: Nothing visible happens: the address already is the first unfinished step. On step 1 at 1440x900 this is the only filled button in sight, the real one ("Ask for the documents") starts at y 1047. After signing it still says "Start the check", while the home page's own button says "See the check". The prototype has the same label.
+- Evidence (in tools/.tmp/qa/restart3/): links.log "check1: Start the check -> nothing seen", shots/1440-02-step1.png, shots/1440-24-receipt.png
+- Suspected area: sites/client-desk/index.html line of a.btn.small; renderAll() in script.js changes only #start.
+- History:
+  - 25 Dec 08:23 IST opened by qa-agent
+  - 25 Dec 09:13 IST FIXING, then FIXED (awaiting retest) by bugfix-agent: 333299a. Cause: only #start got its label from the case. The bar's button and the lower home button now share it; on #check the bar keeps only its empty place, so the menu does not move (901 to 1920, panel open and closed). From 901 to 1100 px the bar's text is a little smaller, so the longest label fits on one row. Local on restart-ui, not pushed or deployed
+  - 25 Dec 09:57 IST VERIFIED by qa-agent on b5f3c07 (local pages, live /api): with the lead's changed decision: on the check no filled button in the bar; elsewhere it says Start, Continue or See the check and opens the check; 901 to 1920 (retest4.log)
+
+### BUG-059: Screen reader: a result that arrives while the visitor has the full-screen panel open is not announced
+- Severity: Low · Layer: 4
+- Status: VERIFIED
+- Found on: desk at 1024x768 (same rule up to 1100 px), read from the page's code state, no real screen reader, branch restart-ui build c1093fa (http://127.0.0.1:8080, pages from the folder, live /api, not deployed)
+- Steps to reproduce: 1. At 1024 press "Test the plan", Allow. 2. Press "Ask our AI" while the test runs (held for 4 s here).
+- Expected: The result is announced, or is announced when the panel closes.
+- Actual: #message sits inside main, main is inert while the panel covers it, so "the drill failed" is set where a screen reader does not look; closing the panel does not say it again. The normal way is fine: after Allow and Decline the page is open again before the result is set (390, 1024, 1366, 1440). There only "Working: ..." is lost, 11 to 27 ms after it is set, and the question itself takes the focus.
+- Evidence (in tools/.tmp/qa/restart3/): live.log
+- Suspected area: sites/client-desk/index.html: #message inside main; panel.js closeOff().
+- Caused by: BUG-053 fix
+- History:
+  - 25 Dec 08:23 IST opened by qa-agent
+  - 25 Dec 09:13 IST FIXING, then FIXED (awaiting retest) by bugfix-agent: 6f35f1c. Cause: #message sits in main, which is inert behind the panel. The text now waits and is set 0.3 s after main is open again. Read from the page's code state at 1024, no real screen reader. Local on restart-ui, not pushed or deployed
+  - 25 Dec 09:57 IST VERIFIED by qa-agent on b5f3c07 (local pages, live /api): at 1024 and 390 the result is set in the open page after Escape and after Close; read from the page's code state, no real screen reader (said.log, live.log)
+
+### BUG-060: Between midnight and 05:30 in India the receipt says yesterday's date
+- Severity: Low · Layer: 6
+- Status: VERIFIED
+- Found on: desk #receipt, 1440, 1366 and 390, signed at 00:55 to 01:00 IST on 25 December, branch restart-ui build c1093fa (http://127.0.0.1:8080, pages from the folder, live /api, not deployed)
+- Steps to reproduce: Sign after midnight Indian time and read the first line of the receipt.
+- Expected: The visitor's date, or a note that the date is UTC.
+- Actual: "approved the handover ... on 24 December 2026", also "Case C05E, opened 24 December 2026". The signed value is right (UTC); the page does not say so.
+- Evidence (in tools/.tmp/qa/restart3/): shots/1440-25-verified.png, receipt-1440.json
+- Suspected area: sites/client-desk/script.js longDate(receipt.decision.decidedAt.slice(0, 10)). The signed data must stay as it is.
+- History:
+  - 25 Dec 08:23 IST opened by qa-agent
+  - 25 Dec 09:13 IST FIXING, then FIXED (awaiting retest) by bugfix-agent: c272db1. Cause: the day was cut out of the signed UTC time. Receipt sentence and signature line use the visitor's time zone; the case date (only a UTC day is stored) and the raw time in the Verify list say (UTC). Signed values and download unchanged. Checked in two time zones. Local on restart-ui, not pushed or deployed
+  - 25 Dec 09:57 IST VERIFIED by qa-agent on b5f3c07 (local pages, live /api): signed at 01:00 IST on 25 December the receipt says 25 December in India, 24 December in New York for 02:00 UTC (stored time changed for the test); today's receipt says 25 December (retest4.log)
+
+### BUG-061: On the check the top bar keeps an empty place where the button was, so the menu stops short of the right margin
+- Severity: Low (cosmetic) · Layer: 2
+- Status: VERIFIED
+- Found on: desk #check, 901 px and wider, branch restart-ui build 76e1f46 (http://127.0.0.1:8080, not deployed)
+- Steps to reproduce: 1. Open #check/6 at 1440. 2. Look at the right end of the top bar.
+- Expected: The menu and "Ask our AI" end on the right margin, in line with the page. The bar is as tall on every page.
+- Actual: They end about 240 px before it; the hidden "Start the check" button keeps its place.
+- Evidence: .10x/restart/lead-shots/1440-13-step6-refused.png
+- Suspected area: sites/client-desk/styles.css, html[data-view="check"] .bar .btn
+- History:
+  - 25 Dec IST opened by lead-agent (replaces its earlier "no layout jump" decision in BUG-058)
+  - 25 Dec 09:40 IST FIXING, then FIXED (awaiting retest) by bugfix-agent: b5f3c07. Cause: the BUG-058 fix hid the button with visibility and so kept its place. It now takes no place on #check and is as wide as its label elsewhere. Also found: with a real scrollbar "Continue the check" wrapped to a second row at 901 to 920, at 1101 with the panel and at 1611 to 1635 with the panel; fixed too. With the panel at 1101 to 1399 the menu is its own second row, on the left, as before. Checked at 390 to 1920, all six steps, panel open and closed. Local on restart-ui, not pushed or deployed
+  - 25 Dec 09:57 IST VERIFIED by qa-agent on b5f3c07 (local pages, live /api): on the check the bar ends on the right margin, 901 to 1920, before, during and after signing, panel closed (retest4.log)
+
+### BUG-062: A step opens without its main button in view: step 1 from "Start the check", and step 4 on the way back from Ridgeline
+- Severity: High (on the demo path: the first screen after the first click) · Layer: 1
+- Status: FIXED (awaiting retest)
+- Found on: desk #check/1 and #check/4, branch restart-ui build b5f3c07 (http://127.0.0.1:8080, pages from the folder, live /api, not deployed)
+- Steps to reproduce: 1. At 1366x650 open the home page and press "Start the check". 2. Later, on Ridgeline, publish and press "Back to Handover Desk".
+- Expected: The step's main button is in the first view, as it is on steps 2 to 6 when "next" is pressed.
+- Actual: The page stays at the very top. Step 1, "Ask for the documents": top at 705 of 650 at 1366x650, 702 of 632 at 1280x632, 1239 of 844 at 390x844, 1150 of 1024 at 768x1024 (all below the window); cut at 1536x730 (694 to 750) and 1280x720 (702 to 758). In view at 1440x900, 1440x789, 1366x768, 1920x950. The way back to step 4 is below or cut at every size tried, 1440x900 included (887 to 943). Same thing in smaller form when a result arrives: "Get it fixed" after step 3 is cut or below at 1440x900 (854 to 910), 1600x900 (858 to 914), 1536x864 (818 to 874), 1366x768 (740 to 796), 1280x720 (731 to 787), 1366x650 (740 to 796) and 390x844 (872 to 928); at 1366x650 step 4 is cut after sending (605 to 661) and when done (622 to 678). A visitor sees documents or two tiles and nothing to press.
+- Evidence (in tools/.tmp/qa/restart4/): fold.log, story-1366x650.log, story-390.log, shots/1366x650-02-step1.png, shots/390-02-step1.png, shots/1366x650-14b-back.png
+- Suspected area: sites/client-desk/script.js:1322 scrollTo top when the view is new; showStep() already brings the step up in the other cases
+- History:
+  - 25 Dec 09:57 IST opened by qa-agent
+  - 25 Dec 10:30 IST FIXING, then FIXED (awaiting retest) by bugfix-agent: 973081a. Cause: a new view always went to the page top, and nothing placed the step on the way back from Ridgeline. One rule in showStep() and route() now places a step on opening, step change, result, question card and way back: page top when the main button has 12 px under it there, else the coloured stage right under the bar. Less air above the button in low windows (CSS). Story and direct openings at 11 sizes: button in view everywhere except step 3 done at 1366x650, 1280x632, 390x844, 390x664 step 4 done at 390x664, and step 3 with the reply but no passage (after a Decline halfway) at 1366x650, 1280x632, 390x664, and the typed-in reference in step 4 at 390x664 (title first). 9f20482: with "Always allow" the desk looks for version two on each return to the tab; that no longer moves a visitor who scrolled. A decline or error can still scroll a low window further, because its message must be in view (BUG-052). Table: tools/.tmp/bugfix/r5/button-table.txt. open-steps check fails on b5f3c07. Local only
+
+### BUG-063: The approve window opens with its title cut off on a low laptop window
+- Severity: High (on the demo path: the signing moment; cosmetic) · Layer: 1
+- Status: FIXED (awaiting retest)
+- Found on: desk #check/6, Approve the handover, branch restart-ui build b5f3c07 (http://127.0.0.1:8080, pages from the folder, live /api, not deployed)
+- Steps to reproduce: At 1366x650 go to step 6, record the exception, press "Approve the handover".
+- Expected: The title "Approve the handover?" is whole when the window opens, and the button has room under it.
+- Actual: The window is taller than the page and opens already scrolled to the focused button: 43 px at 1366x650 (the upper half of the title is gone, the button touches the lower border), 89 px at 1280x632 and 175 px at 390x664 (title out of sight). Whole at 1280x720, 1366x768 and taller.
+- Evidence (in tools/.tmp/qa/restart4/): fold.log, shots/1366x650-23-approve.png
+- Suspected area: sites/client-desk: #confirm-dialog, the six full hashes on two rows each make it tall; styles.css:369
+- History:
+  - 25 Dec 09:57 IST opened by qa-agent
+  - 25 Dec 10:30 IST FIXING, then FIXED (awaiting retest) by bugfix-agent: 990e62b. Cause: the window grew with its six full hashes past the page height and scrolled as one piece to the focused button. It is now never taller than the page: the list scrolls inside it (by keyboard too), title and buttons stay whole; on a 390x664 phone the text of the exception window scrolls once the error line shows. First focus unchanged. Seen at 10 sizes, 390x664 to 1440x900. On still lower windows (320x568, 1280x400) the title or list room runs out and the window itself scrolls. open-steps check fails on b5f3c07. Local only
+
+### BUG-064: 1440x900, step 4 to signing: the words Done and Open in the step tabs stick to the top bar with their tops shaved off
+- Severity: High (visible on the demo path; cosmetic, the smallest of the three) · Layer: 1
+- Status: FIXED (awaiting retest)
+- Found on: desk #check/4 to #check/6 inside the story, branch restart-ui build b5f3c07 (http://127.0.0.1:8080, pages from the folder, live /api, not deployed)
+- Steps to reproduce: At 1440x900 go through the story from home to step 4 and look under the top bar.
+- Expected: The tab words are whole or hidden, as at 1366x650 where only a coloured strip shows.
+- Actual: The words start at y 79, the bar ends at 82. The tops of the tick and the letters are missing and the tabs look like half tabs, on 9 screens in one story (step 4 to ready to sign). At 1600x900 the words are whole but touch the bar (shots/r056-1600.png). Other sizes were not measured for this.
+- Evidence (in tools/.tmp/qa/restart4/): story-1440.log, shots/1440-09-step4.png, shots/zoom-tabs-1440.png
+- Suspected area: sites/client-desk/script.js showStep(); it looks at the line above the title, not at the tabs
+- Caused by: BUG-056 fix
+- History:
+  - 25 Dec 09:57 IST opened by qa-agent
+  - 25 Dec 10:30 IST FIXING, then FIXED (awaiting retest) by bugfix-agent: 973081a. Cause: showStep() looked at the line above the title, not at the tabs. Same rule as BUG-062: the stage starts right under the bar or the page is at its top, so no tab is half visible. When a message must be brought into view the page can go further down, never to a half tab. open-steps check fails on b5f3c07. Local only

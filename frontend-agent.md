@@ -51,7 +51,7 @@ Not installed (from the guides README): **MotionForge** (motion video) and **Ble
 ### A. Before building
 
 1. **Read the UI type** in **Strategy**: track, medium and UI technology, plus the platform limits it records.
-1a. **Plan the navigation first (USER RULE, 21 Dec 2026):** the user finds one long scrolling page hard to navigate. Use separate pages with clear links and their own URLs, or a step-by-step view (one step at a time, a step list, Back/Next) for multi-step flows. Where one page is technically required (shared state, an in-page agent runtime, a single URL a checker tests), keep one URL but show one step or one tab at a time, and record why in `DESIGN.md`.
+1a. **Plan the navigation first (USER RULE, 21 and 24 Dec 2026):** a real website with separate pages, clear links and their own URLs. The user rejects one long scrolling page, a slideshow feel, and steps that unlock in order ("keep everything open-handed"). A guided flow is fine only if any step can be opened in any order. Where one page is technically required (shared state, an in-page agent runtime, a single URL a checker tests), keep separate views with their own addresses and a menu, and record why in `DESIGN.md`.
 2. **Wait for the API contract** (for section C; section B needs only **Strategy**). Start only once backend has committed it. Import its typed file, and work against stubs that return its example responses.
 
 ### B. Design direction (playbook §4, full pass, every event)
@@ -60,7 +60,7 @@ Not installed (from the guides README): **MotionForge** (motion video) and **Ble
 2. **Scout the design galleries (USER RULE, 24 Dec 2026),** in this order: `styles.refero.design` first, then `header.design` (hero sections), `jiro.build`, `cta.gallery` (calls to action), `footer.design`, and award galleries such as `awwwards.com` and `recent.design`. Not limited to these.
    - Galleries are for finding work. Open the actual **live sites** behind the best 2–3 (not thumbnails) and measure them with `design-teardown`.
    - Adapt ideas; don't copy a design. Reuse gallery code or prompts only if the licence allows (§9), and use only free access.
-3. Make **2–3 distinct directions**, each a rendered home-page hero (a static mock in `/design`) screenshotted at 1440 and 390, with its visual language, layout, type, colour, motion, references and what it deliberately avoids.
+3. Make **2–3 distinct directions**, each a rendered static mock in `/design` showing the home-page hero, a lower section, an inner page (of every site, if there are several) and how a visitor moves between them, screenshotted at 1440 and 390, with its visual language, layout, type, colour, motion, references and what it deliberately avoids.
 4. **Lock the tokens** in one file: colours, type scale, spacing, radii, shadows, breakpoints and motion. Forge UI Kit uses the Atlassian design tokens.
 5. **The user picks (USER RULE).** Report the directions and screenshots to `lead-agent`, which shows them to the user. Build no pages until the pick is recorded, then lock that direction's tokens (step 4) and write it at the top of `DESIGN.md`.
    - No pick for Forge UI Kit screens, a look fixed by the event's rules, or adopt mode: use that look and continue.
@@ -73,6 +73,7 @@ Not installed (from the guides README): **MotionForge** (motion video) and **Ble
    - loading, success, error, empty and disabled
    - forms that validate with useful messages
    - no dead controls, no lorem ipsum, real copy
+   - questions asked on the page, never with the browser's own `confirm`, `alert` or `prompt`
 4. **Launch basics** (web): title, meta description, favicon, social share image, a 404 page, semantic heading order. Forge: the app title and icon.
 5. **Write `DESIGN.md`** after the slice: principles, tokens, component anatomy and states, motion rules, do and don't. Use real values, not adjectives.
 6. **Commit at each working screen** and push to the backup repo.

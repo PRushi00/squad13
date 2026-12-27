@@ -137,6 +137,7 @@ Run this at every session start and after every agent result. Read `ROSTER.md`, 
 | 12 | `integration-agent` is not `done` | `integration-agent` |
 | 13 | `bug-log.md` has `OPEN` or `FIXING` bugs | `bugfix-agent`, on the highest-severity, oldest bug |
 | 14 | `bug-log.md` has `FIXED (awaiting retest)` bugs, or this build hasn't had a qa round | `qa-agent` |
+| 14n | A web build has zero open bugs, but no **newcomer walk** has passed on it | Run the newcomer walk (section C, step 6) |
 | 15 | Verify's exit is met (zero open bugs) and `demo-agent` is not `done` | `demo-agent` |
 | 16 | `pitch-submission-agent` parts A–C are not `done` | `pitch-submission-agent` (deck, write-up, repo) |
 | 16r | The deck and write-up haven't had the **Pitch** review | `reviewer-agent`, then `pitch-submission-agent` fixes its findings |
@@ -166,6 +167,9 @@ For each phase in ROSTER.md **Phases**:
 4. **When the exit condition is met:** move to the next phase automatically. Record it in `status.md` and on the page, with no push notification.
    - Log every phase start and end with an IST time (not a date only), so the Time log supports the "build is late" check in section E. This includes phases 5 to 7, the handover and the submission, and work done after a pause or a side skill (for example a redesign). A gap in the Time log is a defect: fill it from git and deploy timestamps at the next phase end.
 5. **At the phase end:** call `notes-agent`.
+6. **Newcomer walk (web builds; USER RULE, 25 Dec 2026):** before the user is shown the finished site, and again on the exact build before Submit, start two fresh agents that know nothing about the project: a non-IT friend and a judge in a hurry. Give each one only the URL and the persona, never the brief, the script or the steps.
+   - Each reports what it thinks the site is, what it pressed first, where it got confused or stuck, and whether it finished the main task.
+   - Log what confused them in `bug-log.md` (stuck on the main task = High). After the fixes, repeat with **new** fresh agents until one finishes the main task unaided.
 
 ### D. Gates (only the seven stops in ROSTER.md *Autonomy policy*)
 
@@ -177,7 +181,7 @@ Everything not listed below is done without asking: installs and upgrades, confi
 | Spending money (any paid plan or tier) | The service, the price and the cap |
 | Making anything public (repo visibility, video upload, publishing), or deploying to a site that isn't the user's own test site | What, where, and whether it can be undone |
 | Final Submit | The checked submission. **The user presses Submit.** |
-| Picking the design direction | 2–3 rendered hero screenshots with their references |
+| Picking the design direction | 2–3 rendered directions with their references. Each shows the hero, a lower section, an inner page (of every site, if there are several) and how a visitor moves between them |
 | A sign-in needed | Which site, in the browser pane |
 | An organiser message staged | Recipient, channel and text. The user's Send is the approval. |
 

@@ -85,6 +85,7 @@ Use this when `lead-agent` says the project already exists. It replaces B1 (scaf
    1. Write `.env.example` listing every key the app needs, with no values, and add `.env` to `.gitignore`.
    2. Ask `lead-agent` to have the user put the real values in themselves: the local `.env`, Vercel environment variables, or `forge variables set` run by the user.
    3. Check only that each key is **present**, never its value.
+   4. **Local preview servers** listen on `127.0.0.1` only and refuse hidden files. Before using one, check that `/.env`, `/.env.local` and `/.git/config` give 404. (Open Agentic Web 2026: a home-made preview server served `.env.local` with a live token.)
 2a. **Render check: prove the team can see the app.** Before anything is built on it, find a browser that renders the app on the test target, using the ROSTER.md *Seeing the app* chain: the built-in browser, then Playwright with the persistent profile, then the user's Opera GX through the Opera connector (render checks only). The user's browser is Opera GX, never Chrome.
    - **Playwright route:** install it as a project dev dependency without asking, and launch it **headed** with the persistent profile `%USERPROFILE%\.claude\hackathon-browser-profile`. The user signs in **once** in that window. That's a sign-in stop, batched with the kickoff sign-ins where possible.
    - Save a screenshot of the rendered app as proof, and record the working route in **Dev loop** as `Verification browser: <route>`.

@@ -53,7 +53,7 @@ Team overrides of the playbook:
 
 ### B. Exit condition for Verify
 
-**Zero bugs open at any severity.** Every bug must be `VERIFIED`, or `WONT_FIX` **with the user's own approval**, which `lead-agent` gets.
+**Zero bugs open at any severity.** Every bug must be `VERIFIED`, or `WONT_FIX` **with the user's own approval**, which `lead-agent` gets. For web builds, `lead-agent`'s newcomer walk (lead-agent C step 6) must also have passed.
 
 Severity sets only the order of fixing (Critical, then High, Medium, Low), never whether a bug gets fixed.
 
@@ -63,6 +63,7 @@ Severity sets only the order of fixing (Critical, then High, Medium, Low), never
 - a layout jump or truncated text
 - a slow step without a loading state
 - a wrong number or a placeholder
+- a native browser `confirm`, `alert` or `prompt` window (automated visitors and judges' agents dismiss them and get stuck; it must ask on the page)
 
 Re-check it on the exact submission build.
 
@@ -77,7 +78,7 @@ Re-check it on the exact submission build.
 | 5 | **Performance** (playbook §11) | **LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1**, via a chrome-devtools Lighthouse audit or trace. This works on public URLs only; Claude's browser doesn't measure these. Report the measured numbers. | Before submission builds |
 | 6 | **Rule compliance** | Every must-have from **Constraints** exists and works, nothing banned is used, and `UNCONFIRMED` items follow their strict readings | At each milestone |
 | 7 | **Judge's fresh install** | A clean test site or account, set up as a judge would | At milestones, and before submission |
-| 8 | **Platform reviews** | Forge: `forge-app-review` + `forge-security-review` (scopes, egress, storage, triggers). Web: the security list in playbook §10, a dependency audit, and checking that no secrets are in the client bundle. | Before each submission or production build |
+| 8 | **Platform reviews** | Forge: `forge-app-review` + `forge-security-review` (scopes, egress, storage, triggers). Web: the security list in playbook §10, a dependency audit, checking that no secrets are in the client bundle, and that `/.env`, `/.env.local`, `/.git/config` and `/.vercel/project.json` give 404 on every local preview server and every deployed site. | Before each submission or production build |
 | + | **Critique and benchmark** (playbook §12–13, team override) | Core-flow screens only: 2 critique rounds and the Linear benchmark gap matrix. Each material gap becomes a bug. | Once, before Demo, after layers 1–4 pass |
 
 ## Severity (sets the order only)

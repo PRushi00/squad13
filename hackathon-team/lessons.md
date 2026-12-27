@@ -121,5 +121,39 @@ Project: Handover Desk. Submitted on Devpost 21 Dec 2026 (project 1357800). Inte
 
 **User lesson (21 Dec 2026, after submission):** "This time, I made a mistake using synthetic data. From next time, I'm going to not repeat this." Applied as a standing rule in strategist-agent (2a) and database-agent (seed step): real public, licensed data first; synthetic only with the user's yes. Partly fixed here: R-07 restore steps adapted from GitLab's real MIT runbook. Event ON HOLD until friends/students review it; then finish once and for all.
 
+## Open Agentic Web Challenge, part 2: restart and resubmission, 21 to 25 Dec 2026
+Project: Handover Desk. Reopened 21 Dec, front end restarted 24 Dec, resubmitted 25 Dec (commit eae436a, 15:03 IST). Results not known. Backend, data and rules were kept (lead's brief).
+### Top 3 lessons
+1. Have people or fresh agents who know nothing about the product walk it before the first submission: the first design passed its live suites in the end, yet most people shown it still found it confusing and the front end was rebuilt after submitting.
+2. Never put a browser confirm, alert or prompt on the judge's path: on 25 Dec automated browsers dismissed the native publish confirm and a newcomer walk got stuck. On 14 Dec we had noted it only as missing from the video.
+3. A design pick made from first screens is not enough: show the lower sections, the inner pages of every site and how you move between them before building, or the user rejects them one by one.
+### What worked / what didn't
+- Worked: three rendered directions, user picked "Safety sign" 24 Dec 12:50 IST (status.md, user message).
+- Worked: newcomer walks; round 3 finished all six steps (status.md 25 Dec).
+- Worked: parallel QA runs exposed lost writes (BUG-050); fixed in 70fd642, 0 of 18 lost on the public service (bug-log, status.md).
+- Worked: new narration transcribed and checked; the false "with an AI key" was cut (status.md 25 Dec).
+- Worked: final public checks, checker PASS x3, keyless 42/42, open 44/44, gate 2 11/11, gate 3 7/7, layout 25/25 (status.md); unit 71/71 (BUG-050 history).
+- Didn't: design attempts rejected in turn as plain, one long page, then slideshow with locked steps (user messages 24 Dec 14:30 to 15:05 IST). Accepted: real website, separate pages, open steps, visible interactions, one bright idea (user 15:26; lead's brief).
+- Didn't: a preview server served .env.local with a short-lived Vercel token until closed 25 Dec 08:25 IST (status.md). No value is recorded here.
+- Didn't: the prepared Devpost tools note answered "tools used"; the field asks for tools you built (lead's brief; submission.md). Each Devpost page goes live when saved (eae436a).
+- Didn't: YouTube silently ignored the custom cover, and the browser upload limit was 10 MB, so a 9.2 MB copy of the 111 s video went up (lead's brief; ffprobe).
+- Not tested: real AI key on the new design, real phone, Safari, screen reader (status.md).
+### Stuck loops
+- Newcomer stuck at publish → native confirm dismissed by automation (lead's brief) → on-page dialog (e27a3c3).
+- Fixes causing new bugs: BUG-051 led to 057, 033 to 053 to 059, 056 to 064 → linked by the bug log's "Caused by" lines → 062 and 064 got one placement rule for steps (973081a); 062 to 064 had no qa retest recorded; the lead re-ran their checks on the live site at closing, all pass (open-steps 44/44).
+- Newcomer "dead button" → two controls with the same words → renamed (status.md, c64c5bb, 0367d2f).
+- Keystone checker failed once ("no model request within 15 s") → cause unknown → 3 of 3 PASS on repeat (status.md).
+### Suggested rule changes
+**All six APPROVED and APPLIED, 25 Dec 2026 (user: "Yes, add them").**
+
+| Agent file | Change | Reason |
+|---|---|---|
+| `lead-agent.md` and `qa-agent.md` | Newcomer walk (non-IT friend, hurried judge) before the user sees the site and before Submit. In learnings.md, not in these files | Top lesson 1 |
+| `frontend-agent.md`, `qa-agent.md` | No native confirm, alert or prompt on the demo path; ask on the page | Top lesson 2 |
+| `frontend-agent.md` | Design options include inner pages of every site. Step 1a: steps stay open, no locked slideshow | Top lesson 3; step 1a still offers a one-step-at-a-time view |
+| `demo-agent.md` | Transcribe the user's take and check every statement against the product before editing | One false statement was recorded |
+| `pitch-submission-agent.md` | Devpost edits go live on save; "tools" means tools built; confirm the YouTube cover really changed | 25 Dec resubmission |
+| `env-setup-agent.md`, `qa-agent.md` | Local preview servers refuse hidden files and bind to loopback; test that /.env.local gives 404 | Token exposed on the preview server |
+
 ## Rule change (lead-agent, 22 Dec 2026) — APPLIED 22 Dec on the user's words "Keep it as a rule"
 - frontend-agent step 6: USER said "Always run unslop" for ContextCon (22 Dec). Suggest making unslop an always-on pass on the signature slice in frontend-agent.md (and ROSTER decision log), instead of only when AI tells remain. Needs the user's yes to apply permanently.

@@ -45,6 +45,7 @@ model: claude-sonnet-5-6
 ### B. Write-up (phase 5)
 
 1. **Draft every required field** listed in **Constraints**, within its character limit.
+   - Read each question on the form itself before writing the answer. Devpost's "tools" question asks for tools you **built**, not tools you used.
 2. **Use the user's own words** from **Team input** and **Approved direction** where possible.
 3. **De-slop** it with `slopmonster`, unless there's an NDA.
 4. **Platform-required sections from the first draft.** Read the form's own reminders and help text (not only the rules page) and draft every section they ask for. For an agentic-web event that includes "how the project follows the event's specifications": the manifest, peer policy, consent before partner contact, key handling, and the official checker's result. (Lesson, Open Agentic Web 2026: this section was missing until submission day.)
@@ -70,9 +71,10 @@ model: claude-sonnet-5-6
 
 1. **Pre-fill the form** in Claude's browser, with the user's yes through `lead-agent`. Never type passwords or codes.
    - **Owner-presence steps, batched:** sign-in, any CAPTCHA (Devpost shows a reCAPTCHA when a project is created; never solve it yourself), the terms checkbox and Submit. Ask `lead-agent` to schedule them in one sitting with the user.
-   - **YouTube (if the video goes there):** answer the "altered or synthetic content / AI use" question deliberately (it is blank by default); on the subtitles page, untick "make this the default for my channel" before confirming the video language; tell the user that description links stay unclickable until the channel completes phone verification.
+   - **YouTube (if the video goes there):** answer the "altered or synthetic content / AI use" question deliberately (it is blank by default); on the subtitles page, untick "make this the default for my channel" before confirming the video language; tell the user that description links stay unclickable until the channel completes phone verification. After saving, reopen the page and confirm that the cover, category and subtitles really changed.
 2. **The user presses Submit** before the submit-by time.
 3. After the user submits, **screenshot the confirmation page** as proof, and record it in **Submission**.
+4. **Editing a submitted Devpost entry:** each page goes live as soon as it is saved, and there is no second Submit. Get the user's yes before the first save, and read the public page in full afterwards.
 
 ### F. Judging Q&A pack (phase 7)
 
