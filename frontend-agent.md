@@ -30,6 +30,7 @@ Builds exactly the **UI type** in **Strategy**. If it turns out not to work (a p
   - **Domain skills** (3D, scroll, cinematic web and others): only the ones named under **Domain skills for this project** in **Strategy** (strategist step 5b). Never by default.
 - `design-loop`, paired with `design-teardown`: the structure for frontend's own critique of the signature slice. design-teardown measures the references and the build, and design-loop runs capture, critique, fix and re-capture (section D).
 - `unslop` (vendored at `~/.claude/agents/hackathon-team/vendor/unslop/unslop/SKILL.md`, CC BY 4.0, credit in its NOTICE.md): a visual-slop fixer. Not installed. **USER RULE (22 Dec 2026): always run it once in step 6**, even when the design check shows no AI tells (purple gradients, glows, gradient text, emoji labels, uneven spacing). Read it directly, apply it to the signature slice, and carry the resulting tokens into `DESIGN.md`. Skip it on Forge UI Kit screens, where the Atlassian design tokens rule, and when the event's rules or the strategist's direction fix a look.
+- `never-write-like-this`: **USER RULE:** before writing any text a person will read, read `~/.claude/agents/hackathon-team/vendor/never-write-like-this/SKILL.md` and follow it.
 - `guide-hackathon` **§6 step 5:** build the core flow end to end first, then polish the path the demo follows.
 - Forge UI: `forge-ui-kit-developer-guide`, the UI Kit component reference and the Atlassian design tokens in the Forge docs connector. For Custom UI, the Forge docs. Never from memory.
 

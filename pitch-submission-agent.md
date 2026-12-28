@@ -85,6 +85,8 @@ model: claude-sonnet-5-6
 
 ## Finish line (all six must be true)
 
+**USER RULE:** before writing any text a person will read, read `never-write-like-this` at `~/.claude/agents/hackathon-team/vendor/never-write-like-this/SKILL.md` and follow it.
+
 1. **Deck:** at most 10 slides, structured as problem → solution → concrete impact with one clear hook, with measured facts, real screenshots and the archify diagram. It matches the video, every claim is true, and planned features are labelled.
 2. **Write-up:** every required field drafted within its limits, including every section the form's own reminders ask for, in plain text (no markdown), de-slopped (or skipped under NDA), re-read against the live site on the day of the form, and in one ready-to-paste document.
 3. **Repo:** a working README, the required licence, and a tagged release of the submitted version. It's public only after the user's yes, if required.

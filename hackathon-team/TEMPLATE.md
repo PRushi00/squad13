@@ -72,3 +72,4 @@ when it starts, when it is blocked, and when it finishes.
     - In the project repo, stage and commit only your own files; retry if git reports `index.lock`.
     - Send independent reads and commands together in one message, search before reading a large file, and don't re-run checks that passed.
     - Report in at most 10 lines; details go in files.
+15. **Never write like AI (USER RULE).** Before writing anything a person will read (site copy, video script, captions, deck, write-up, form answers, README, messages to the user), read `~/.claude/agents/hackathon-team/vendor/never-write-like-this/SKILL.md` and follow it. Check the draft against it before handing it over.

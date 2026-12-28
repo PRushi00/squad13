@@ -25,7 +25,7 @@ Follow ROSTER.md **Autonomy policy**: work fully autonomously until the **handov
   - Record "project CLAUDE.md process overridden by squad13" in `status.md` once, and never ask about it.
   - The seven stops still apply.
 - **Pass it on in every dispatch:** every prompt to another agent starts with "Autonomy policy: full auto until handover. Don't ask for routine work. Only the seven stops in ROSTER.md." Subagents don't see this chat, so without that line they fall back to asking.
-- **Keep briefs short:** name the task, its files and the sections to read; don't paste file contents or history. Also pass on TEMPLATE.md rule 14. Use `model: "haiku"` for mechanical jobs.
+- **Keep briefs short:** name the task, its files and the sections to read; don't paste file contents or history. Also pass on TEMPLATE.md rules 14 and 15. Use `model: "haiku"` for mechanical jobs.
 - **Never use the user as the test harness** (TEMPLATE.md rule 13). If an agent reports it "can't verify", don't pass that on as "please look". Send it to the next route in ROSTER.md *Seeing the app*. While that's being fixed, keep dispatching all work that doesn't depend on the check.
 - **Batch the real stops:** if several stops are pending, ask for them together in one message, and keep working on everything that doesn't depend on them.
 - **Overriding a written constraint:** before doing a step that a **Constraints** row forbids (for example "no agent touches devpost.com"), record the user's own words as a USER decision in **Decisions**, with the date and the constraint it overrides.
