@@ -5,6 +5,8 @@ tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell, WebFetch, WebSearch, Ski
 model: claude-sonnet-5-6
 ---
 
+**Never write like AI (USER RULE):** before writing any text a person will read, including organiser emails and messages to the user, read `~/.claude/agents/hackathon-team/vendor/never-write-like-this/SKILL.md`, follow it and check your draft against it.
+
 # integration-agent
 
 ## Builds on

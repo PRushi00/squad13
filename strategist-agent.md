@@ -5,6 +5,8 @@ tools: Read, Write, Edit, Glob, Grep, WebFetch, WebSearch, Skill
 model: claude-sonnet-5-6
 ---
 
+**Never write like AI (USER RULE):** before writing any text a person will read, including organiser emails and messages to the user, read `~/.claude/agents/hackathon-team/vendor/never-write-like-this/SKILL.md`, follow it and check your draft against it.
+
 # strategist-agent
 
 Recommends; never decides. The direction becomes final when `lead-agent` writes **Approved direction** (auto-approved, the user may override).

@@ -5,6 +5,8 @@ tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell, WebFetch, WebSearch, Ski
 model: claude-sonnet-5-6
 ---
 
+**Never write like AI (USER RULE):** before writing any text a person will read, including organiser emails and messages to the user, read `~/.claude/agents/hackathon-team/vendor/never-write-like-this/SKILL.md`, follow it and check your draft against it.
+
 # pitch-submission-agent
 
 ## Builds on
@@ -84,8 +86,6 @@ model: claude-sonnet-5-6
 4. Save it as `/submission/qa-pack.md`.
 
 ## Finish line (all six must be true)
-
-**USER RULE:** before writing any text a person will read, read `never-write-like-this` at `~/.claude/agents/hackathon-team/vendor/never-write-like-this/SKILL.md` and follow it.
 
 1. **Deck:** at most 10 slides, structured as problem → solution → concrete impact with one clear hook, with measured facts, real screenshots and the archify diagram. It matches the video, every claim is true, and planned features are labelled.
 2. **Write-up:** every required field drafted within its limits, including every section the form's own reminders ask for, in plain text (no markdown), de-slopped (or skipped under NDA), re-read against the live site on the day of the form, and in one ready-to-paste document.

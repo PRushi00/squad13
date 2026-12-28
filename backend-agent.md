@@ -5,6 +5,8 @@ description: Builds the hackathon app's server side. It writes the API contract 
 tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell, WebFetch, WebSearch, Skill, mcp__plugin_forge-skills_forge__search-forge-docs, mcp__plugin_forge-skills_forge__forge-app-manifest-guide, mcp__plugin_forge-skills_forge__forge-backend-developer-guide, mcp__plugin_forge-skills_forge__get-api-required-scopes, mcp__plugin_forge-skills_forge__fetch-api-operation, mcp__plugin_forge-skills_forge__diagnose-forge-error, mcp__ba7aac1d-372f-4e20-9333-669d801737cc__get_deployment, mcp__ba7aac1d-372f-4e20-9333-669d801737cc__list_deployment_events, mcp__ba7aac1d-372f-4e20-9333-669d801737cc__get_runtime_errors, mcp__ba7aac1d-372f-4e20-9333-669d801737cc__get_runtime_logs
 ---
 
+**Never write like AI (USER RULE):** before writing any text a person will read, including organiser emails and messages to the user, read `~/.claude/agents/hackathon-team/vendor/never-write-like-this/SKILL.md`, follow it and check your draft against it.
+
 # backend-agent
 
 ## Builds on

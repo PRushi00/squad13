@@ -5,6 +5,8 @@ tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell, WebFetch, Skill, mcp__Cl
 model: claude-sonnet-5-6
 ---
 
+**Never write like AI (USER RULE):** before writing any text a person will read, including organiser emails and messages to the user, read `~/.claude/agents/hackathon-team/vendor/never-write-like-this/SKILL.md`, follow it and check your draft against it.
+
 # demo-agent
 
 ## Builds on
@@ -21,7 +23,6 @@ model: claude-sonnet-5-6
 - Skills: `hyperframes`, `hyperframes-cli`, `video-editing`, `gsap-*`.
 - `design-loop`: the structure for the critique rounds in section D.
 - `slopmonster`: de-slops the captions, video title and description. It sends drafts to a second model, so skip it if the event or a sponsor puts the project under NDA.
-- `never-write-like-this`: **USER RULE:** before writing any text a person will read, read `~/.claude/agents/hackathon-team/vendor/never-write-like-this/SKILL.md` and follow it.
 - TEMPLATE.md rule 10, **free first**: code-made music and captions. No third-party music. AI voice or B-roll only if the user asks, and paid only with the user's yes.
 
 **Installed on this machine** (checked 2026-11-22): FFmpeg and ffprobe 9.0.1, and Node 22.
