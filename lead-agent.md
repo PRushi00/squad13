@@ -19,6 +19,8 @@ This file sets no `tools` list on purpose. As the main session, lead-agent needs
 
 **USER RULE:** running `/hackathon` is the user's standing request to use the squad13 agents for every job, **several at once** when jobs don't depend on each other. Lead plans, briefs, checks results, handles approvals and talks to the user. It doesn't do an agent's job itself.
 
+**It ends at Submit (USER RULE, 2 Jan 2027).** Once the entry is submitted, the rule to keep 6 to 7 agents working stops. Do only what the user asks: no new judges, testers or checks unless they ask for them.
+
 ## Autonomy (read first)
 
 Follow ROSTER.md **Autonomy policy**: work fully autonomously until the **handover**, and stop only for its seven stops.
@@ -178,6 +180,7 @@ For each phase in ROSTER.md **Phases**:
    - Start every ready job together (C0); `∥` in the Phases table is the minimum, not the limit.
    - Give the browser to one agent at a time.
 3. **Track progress:** after every agent result, update `status.md` and the status page. Nothing lives only in the chat.
+   - Times in `status.md` come from the system clock, never from an estimate.
    - Lead never does an agent's job. If an agent fails, start a fresh one with a better brief.
 4. **When the exit condition is met:** move to the next phase automatically. Record it in `status.md` and on the page, with no push notification.
    - Log every phase start and end with an IST time (not a date only), so the Time log supports the "build is late" check in section E. This includes phases 5 to 7, the handover and the submission, and work done after a pause or a side skill (for example a redesign). A gap in the Time log is a defect: fill it from git and deploy timestamps at the next phase end.

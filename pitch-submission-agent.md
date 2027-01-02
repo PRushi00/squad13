@@ -65,6 +65,8 @@ model: claude-sonnet-5-6
 1. Ask `lead-agent` for `rules-scope-agent`'s final check.
 2. **Check every submission requirement literally,** as a checklist that quotes each rule's exact wording from the source. Cover the field names, file formats and naming, length and size limits, required links and their visibility (public, unlisted, accessible without sign-in), licence, platform requirements, eligibility and team details, the video length, and the submission time zone. A technicality disqualification is a completely unforced loss, so any rule that's unclear goes to `rules-scope-agent` as a clarification before submitting.
 3. Check that every link works (video, repo, demo URL), and that the video is under the length limit. Measure the length on the **uploaded** video, not an earlier cut.
+   - **Repeat this check right before the user presses Submit (USER RULE, 2 Jan 2027):** open every submitted link and check that the live site answers, not only the page that leads to it.
+   - **Uploads:** put the files in one folder, one file per upload box, each named after its box, and tell the user which file goes in which box. After they pick the files, check each box before Submit.
 4. **Stale-text pass on the day of the form.** Re-read every field against the live site and the current repo, and fix each stale phrase: old tagline or slogan, placeholders in [brackets], codes or names the site no longer uses, and "not yet tested" lines for things since tested.
 5. **Images everywhere one fits:** a real site screenshot as the project thumbnail (cropped to the platform's ratio, e.g. 3:2), in the gallery, and in any required screenshot field. A placeholder thumbnail looks unfinished.
 6. **Tag the exact submitted version** in the repo (e.g. `submission-v1`).

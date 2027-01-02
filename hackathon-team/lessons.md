@@ -157,3 +157,44 @@ Project: Handover Desk. Reopened 21 Dec, front end restarted 24 Dec, resubmitted
 
 ## Rule change (lead-agent, 22 Dec 2026) — APPLIED 22 Dec on the user's words "Keep it as a rule"
 - frontend-agent step 6: USER said "Always run unslop" for ContextCon (22 Dec). Suggest making unslop an always-on pass on the signature slice in frontend-agent.md (and ROSTER decision log), instead of only when AI tells remain. Needs the user's yes to apply permanently.
+
+## ContextCon: Remember Everything, 21 Dec 2026 to 2 Jan 2027 (submitted 2 Jan; judging 18 to 24 Jan; result not known)
+Project: Modus, Challenge 3. Published on HackerEarth 2 Jan 10:20 IST, editable until 17 Jan 23:00 IST. All judges, testers and attackers named below were AI playing a part.
+### Top 3 lessons
+1. Sign in and open the real submission form at kickoff and list every required upload: the source code zip was first seen on 2 Jan 10:09, eleven minutes before Submit.
+2. Open every submitted link in the last minutes before Submit: the go-online window had been closed and the site was offline, and only that last check found it (10:15).
+3. After Submit, do only what was asked: the lead started judges and checks nobody needed and the user had to stop them.
+### What worked / what didn't
+- Worked: pass rule and predictions committed before any blind text (36dad11); the one scored run was published as a miss, 3 of 8 attacks paused where 6 were needed, 1 of 8 before the new device where 5 were needed.
+- Worked: fresh AI walks changed the product: the memory now changes the advice during the call, and the practice judge reached it unaided (28 Dec, 1 Jan).
+- Worked: one folder with two clearly named files for the two upload boxes.
+- Worked: finished 12 days ahead of the internal submit-by.
+- Didn't: 12 of 43 blind calls were read wrong; live reading was changed afterwards and measured separately.
+- Didn't: file picking by pasted path confused the user, who first put the two files in each other's boxes.
+- Didn't: CLR-001 to 004 were never recorded as sent (the send-status rule from Codegeist was not followed).
+- Not tested: a real restart with auto start, hibernation, Safari, a real second phone after the last changes, real keys for the five AI companies.
+### Stuck loops
+- Undo changed nothing and gave a false reason (26 Dec) -> rooms began with an example card -> rooms start empty.
+- Practice judge's "memory changed it" was not clean (1 Jan) -> testers shared one browser room -> redone one at a time.
+- BUG-035 fix (7da78e3) broke the phone talk buttons, BUG-036 High -> two functions placing the same buttons -> e5726bc, verified.
+- BUG-038 reopened as half fixed, BUG-039 found -> 172f0ea and 7a1a412, 425 tests pass -> QA never retested them.
+- The user's own shell could not see the Python environment (1 Jan) -> it sat in the Claude app's private AppData copy -> new one at the user's home folder.
+- Film upload stopped at 73% -> laptop restarted overnight -> picked again.
+- Edge on the laptop blocked the tunnel address -> not worked around; tested on the phone.
+### Rule issues and organiser answers
+- No organiser answer to anything. Deadline zone stayed on the earlier reading (17 Jan 23:00 IST).
+- The form required a source code upload that the landing page and Submission Guide, as captured 21 Dec, did not list; the site terms assign posted content to HackerEarth. The user chose to upload the full zip.
+### Judges' view (if known)
+- Not known. Judging 18 to 24 Jan 2027.
+### Suggested rule changes
+**All APPROVED and APPLIED, 2 Jan 2027 (user: "Yes, add them").**
+
+| Agent file | Change | Reason |
+|---|---|---|
+| `rules-scope-agent.md` | At kickoff, ask the user to sign in and open the real form; record every field and upload | Source zip seen on the last day |
+| `pitch-submission-agent.md` | Repeat the link check just before the user presses Submit, including that the site answers | Site offline at 10:15 |
+| `pitch-submission-agent.md` | For uploads, make one folder with one file per box, each named after its box | Pasted paths, swapped files |
+| `lead-agent.md` | The 6 to 7 agents rule ends at Submit; after that, do only what the user asks | Unwanted checks after Submit |
+| `lead-agent.md` | Times in status.md come from the system clock, never estimated | 1 Jan times up to about 2.5 h off git |
+| `qa-agent.md` | Each practice visitor gets a fresh room or browser profile | Shared room spoiled one walk |
+| `learnings.md` (user's file) | Amend "submit links, never paste code": some forms require a code upload, so raise the ownership terms early | This form |
