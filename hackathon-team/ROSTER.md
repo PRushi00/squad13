@@ -255,3 +255,4 @@ Every agent may read every section.
 | 2026-12-28 | **never-write-like-this added** (user: install it in squad13): vendored in `vendor/never-write-like-this/`; TEMPLATE rule 15, and named in `pitch-submission-agent`, `demo-agent` and `frontend-agent`. |
 | 2026-12-28 | **never-write-like-this in every agent** (user: use it for all hackathon text and organiser mail): one rule line in all 14 agent files, and in `rules-scope-agent`'s message drafting step. |
 | 2027-01-02 | **`lessons.md` merged here and removed** (user): all its lessons are in **Lessons** above; the per-event tables stay in git history. |
+| 2027-01-02 | **Sculta added for 3D modelling** (user): vendored in `vendor/sculta/`, run with Node, used by `frontend-agent`. |
