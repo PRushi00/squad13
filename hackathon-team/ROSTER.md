@@ -32,9 +32,52 @@ Agent files are written directly in `~/.claude/agents/<name>.md`, because Claude
 
 On a new event, `rules-scope-agent` moves all four files to `archive/<event-slug>/` and starts them fresh.
 
-| Permanent file | Purpose |
-|---|---|
-| `lessons.md` | **Never archived or reset.** `notes-agent` appends a retrospective per event. `lead-agent` and `strategist-agent` read its Top 3 lessons at every kickoff. Suggested rule changes need the user's approval. |
+## Lessons
+
+Permanent, never archived or reset. Every lesson from past events. `lead-agent` and `strategist-agent` read it at each kickoff; each agent follows the lines that touch its job. `notes-agent` adds new lines at the end of an event and never rewrites old ones.
+
+**Before building**
+- Critique everything first (USER, 11 Dec 2026): a hostile judge-style round on the idea, real-world need, why this platform, technical claims (real proof or theatre), security (prompt injection, trust, the hostile party), demo feasibility, reuse value and pitch wording. Resolve every point before any build agent starts; repeat a shorter round after Build and before Demo and pitch.
+- Real public, licensed data first; synthetic only with the user's yes (USER, 21 Dec 2026).
+- A design pick needs more than first screens: show lower sections, inner pages of every site and how you move between them. Plain pages, one long page and locked-step slideshows were rejected; a real site with separate open pages, visible interactions and one bright idea was accepted.
+
+**Rules, forms and records**
+- Sign in and open the real submission form at kickoff; list every required upload, and raise the site's ownership terms early (a source zip surfaced eleven minutes before Submit).
+- Read the rules first-hand. Record every organiser message as sent or not sent (missed in two events).
+- Before overriding a written constraint, record the user's decision first.
+- Record clock times at every phase start and end, from the system clock. When sources disagree, record both.
+
+**Building and testing**
+- Check the environment before the code: a blank Forge panel with no resolver logs was local DNS refusing `*.cdn.prod.atlassian-dev.net`.
+- Test the judge's path on a fresh site, on the exact production build, early.
+- Newcomers who know nothing walk the product before the first submission, each in a fresh room or browser profile.
+- Never put a browser confirm, alert or prompt on the judge's path; ask on the page.
+- Do not give two controls the same words. Two functions placing the same buttons broke them.
+- Fixes cause new bugs: note "Caused by" in the bug log and have qa retest every fix, including half-fixed ones.
+- Write the commit hash and deploy ids at the top of every production test log.
+- Preview servers refuse hidden files and bind to loopback; test that /.env.local gives 404.
+- Run security reviews before the freeze: cross-tenant and read-by-id leaks were found late.
+- Deploy from a clean LF copy when a check compares file bytes (a CRLF checkout failed a gate).
+- Long-context agents stall after restarts: start fresh agents with tight briefs.
+- Free model tiers can take 27 to 104 s on a first call; check it against the app's own time limits, and test that a weak model copies required fields.
+- A program installed from the Claude app may sit in its private AppData copy where the user's shell cannot see it: install under the user's home folder.
+- If the built-in browser cannot render something (Forge iframes), use the other browser routes.
+- Keep-awake and Remote Control are optional when auto mode denies them.
+
+**Demo, pitch and Submit**
+- Take the real-model run and the narration early, with the user present; check every spoken statement against the product.
+- Quote the video length from the uploaded file; label sped-up segments.
+- Re-read every form field against the live site on the day: stale taglines, placeholders and "untested" lines slip through. "Tools" may mean tools you built.
+- Right before Submit, open every submitted link and check the live site answers.
+- Uploads: one folder, one file per box, each named after its box; check each box after the user picks.
+- Devpost: the user solves the reCAPTCHA; each page goes live when saved. YouTube: untick the subtitles default, confirm the cover really changed, upload limit 10 MB.
+- Batch the steps that need the user into one sitting.
+- After Submit, do only what the user asks.
+
+**Still open (drop each line after its date)**
+- Codegeist app (Forge): keep the production app working through 3 Feb 2027.
+- Handover Desk: keep the public site and agent-manifest.json live to at least 18 Jan 2027.
+- Modus (ContextCon): entry editable until 17 Jan 2027 23:00 IST; judging 18 to 24 Jan.
 
 ## Phases
 
@@ -211,3 +254,4 @@ Every agent may read every section.
 | 2026-12-27 | **Parallel team (USER RULE):** `lead-agent` starts every ready job at once (up to 4) instead of one row at a time; TEMPLATE rule 14 covers safe shared-file and git use and token saving. |
 | 2026-12-28 | **never-write-like-this added** (user: install it in squad13): vendored in `vendor/never-write-like-this/`; TEMPLATE rule 15, and named in `pitch-submission-agent`, `demo-agent` and `frontend-agent`. |
 | 2026-12-28 | **never-write-like-this in every agent** (user: use it for all hackathon text and organiser mail): one rule line in all 14 agent files, and in `rules-scope-agent`'s message drafting step. |
+| 2027-01-02 | **`lessons.md` merged here and removed** (user): all its lessons are in **Lessons** above; the per-event tables stay in git history. |

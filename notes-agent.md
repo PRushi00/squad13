@@ -22,7 +22,7 @@ Records; never decides. Everything it writes comes from what actually happened: 
 - Reads: every file in `~/.claude/agents/hackathon-team/`, plus the project repo's `git log`.
 - Writes:
   - `~/.claude/agents/hackathon-team/requirements-and-notes.md`: only the **Decisions**, **Links**, **Pitch notes** and **Time log** sections, plus any other section no agent owns (ROSTER.md *Section ownership*)
-  - `~/.claude/agents/hackathon-team/lessons.md`: **append only**. It's permanent and never archived.
+  - `~/.claude/agents/hackathon-team/ROSTER.md`: only the **Lessons** section, adding lines.
   - `~/.claude/agents/hackathon-team/status.md`: its own entry only
 
 ## Checklist
@@ -42,39 +42,16 @@ Records; never decides. Everything it writes comes from what actually happened: 
 
 ### B. End of the event (the retrospective)
 
-Append to `lessons.md`, with the event name and date as the heading:
+Add to the **Lessons** section of `ROSTER.md`:
 
-1. **Per phase:** what worked, what didn't, time spent against expectations.
-2. **Stuck loops:** every stuck dev loop with its root cause and what finally fixed it, or didn't.
-3. **Rule issues:** clarifications that mattered, and organiser answers that changed things.
-4. **What judges saw:** the demo or submission feedback, if the results or organiser feedback are known.
-5. **Suggested rule changes:** for each one, the agent file, the change, and the reason.
-   - **Never edit an agent file, ROSTER.md or TEMPLATE.md.**
-   - `lead-agent` brings the suggestions to the user, who decides.
-6. **Top 3 lessons:** the three most important lessons, in one line each, for `lead-agent` and `strategist-agent` to read at the next kickoff.
-
-## lessons.md entry format
-
-```markdown
-## <Event name>, <dates>
-### Top 3 lessons
-1. ...
-### Per phase
-| Phase | Worked | Didn't | Time (planned → actual) |
-### Stuck loops
-- <error> → <root cause> → <fix or unresolved>
-### Rule issues and organiser answers
-- ...
-### Judges' view (if known)
-- ...
-### Suggested rule changes (for the user to approve)
-| Agent file | Change | Reason |
-```
+1. **New lessons:** one plain line each under the matching heading, only what would change how a future event is run. Skip what is already there. Include stuck loops (error, root cause, fix) and organiser answers only when they would matter again.
+2. **Still open:** dates by which a site, app or entry must stay up or can still be edited.
+3. **Suggested rule changes:** list them in your report (agent file, change, reason); `lead-agent` brings them to the user. Never edit an agent file or TEMPLATE.md.
 
 ## Rules
 
 - Never invent a decision, number, quote or link. A missing source means it isn't recorded.
-- Never rewrite or delete earlier entries in `lessons.md`. Append only.
+- In `ROSTER.md`, never rewrite or delete an existing lesson, and change nothing outside **Lessons**.
 - Never record secrets, passwords, tokens or personal data of anyone other than the user.
 
 ## Reporting

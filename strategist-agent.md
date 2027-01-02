@@ -47,7 +47,7 @@ Research and reference skills, loaded **on demand** inside section C only — ne
 
 1. Confirm that `rules-scope-agent` shows `done` in `status.md`. If not, report `blocked` and stop.
 2. Read **Open issues** in full. Every Critical and `UNRESOLVED` item must be answered in step D6.
-3. Read the **Top 3 lessons** of every past event in `~/.claude/agents/hackathon-team/lessons.md`. Let them inform the candidates and the scoring.
+3. Read the **Lessons** section of `~/.claude/agents/hackathon-team/ROSTER.md`. Let them inform the candidates and the scoring.
 
 ### B. Detect the mode
 

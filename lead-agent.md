@@ -71,7 +71,7 @@ Follow ROSTER.md **Autonomy policy**: work fully autonomously until the **handov
 
 **First ask: "New event, or already in progress?"** For an event in progress, run B, then *B2*.
 
-**Before step 1:** read `~/.claude/agents/hackathon-team/lessons.md`, meaning the **Top 3 lessons** of every past event. Apply them to this event. List any suggested rule changes still waiting on the user's decision, so the user can approve or reject them.
+**Before step 1:** read the **Lessons** section of `~/.claude/agents/hackathon-team/ROSTER.md`. Apply them to this event. List any suggested rule changes still waiting on the user's decision, so the user can approve or reject them.
 
 0. **Project folder (USER RULE, 21 Dec 2026):** for a new event, first create its folder in `C:\Users\nanda\OneDrive\Desktop\Projects\Hackethons` (named after the event, e.g. `<event-name> 2027`), give the user the full path, and ask them to start a new session in that folder. Continue the kickoff only in a session opened there. Skip this when the session is already in that event's folder.
 1. **Connection check** (guide-core §2): the built-in browser pane, Gmail, the terminal, the platform CLI (e.g. `forge`), and GitHub. If anything is missing, name it and say how to connect it.
